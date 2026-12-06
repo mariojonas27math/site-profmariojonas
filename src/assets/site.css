@@ -85,8 +85,8 @@ img,svg{max-width:100%}
 .conta .katex-display{margin:4px 0}
 .resposta{border-top:1px solid var(--linha-forte);margin-top:16px;padding-top:12px}
 .resposta strong{font-family:Lexend,sans-serif}
-.cuidado{background:var(--manteiga);border-radius:16px;padding:20px 24px;margin:32px 0}
-.cuidado h3{font-size:20px;margin-bottom:4px}
+.cuidado,.dica{background:var(--manteiga);border-radius:16px;padding:20px 24px;margin:32px 0}
+.cuidado h3,.dica h3{font-size:20px;margin-bottom:4px}
 .nota{display:inline-block;transform:rotate(-1.5deg);margin:4px 0 12px}
 
 /* exercício */

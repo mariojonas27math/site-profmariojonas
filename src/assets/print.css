@@ -29,7 +29,7 @@
   .figura{margin:4pt 0}
   .figura svg{width:50%;height:auto}
   .exemplo .figura svg{width:38%}
-  .definicao,.exemplo,.cuidado,.figura{break-inside:avoid}
+  .definicao,.exemplo,.cuidado,.dica,.figura{break-inside:avoid}
   .definicao{margin:6pt 0;padding:7pt 9pt}
   .exemplo{margin:5pt 0;padding:7pt 9pt;border-radius:9pt}
   .exemplo .enun{margin-bottom:4pt}
@@ -37,7 +37,17 @@
   .conta{margin:1pt 0 4pt;overflow:visible}
   .conta .katex-display{margin:2pt 0}
   .katex{font-size:1.04em}
-  .resposta{margin-top:5pt;padding-top:4pt}
+  .resposta{margin-top:4pt;padding-top:3pt}
+  .pg-linha{font-size:9.6pt;line-height:1.32}
+  .pg-linha .figura svg{width:40%}
+  .pg-linha .exemplo .figura svg{width:30%}
+  .pg-linha .nota{display:none}
+  .pg-linha h2{font-size:12pt;margin:6pt 0 4pt}
+  .pg-linha .definicao,.pg-linha .exemplo{padding:5pt 8pt;margin:4pt 0}
+  .pg-linha .passo{margin:3pt 0 1pt}
+  .pg-linha .conta .katex-display{margin:1pt 0}
+  .dica{margin:6pt 0;padding:7pt 9pt}
+  .dica h3{font-size:10.5pt;margin-bottom:2pt}
   .cuidado{margin:6pt 0;padding:8pt 10pt}
   .cuidado h3{font-size:10.5pt}
   .nota{margin:2pt 0 5pt;transform:none;font-size:12pt}

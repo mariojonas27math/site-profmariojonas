@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teorema de Pitágoras: como achar o lado que falta · Prof. Mário Jonas</title>
+<title>Sabe dois lados? Então você já sabe o terceiro · Prof. Mário Jonas</title>
 <meta name="description" content="Teorema de Pitágoras explicado passo a passo: a ideia, dois exemplos resolvidos e um exercício com dicas.">
 <meta name="theme-color" content="#FFFCF6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -18,8 +18,8 @@
     <div class="cont leitura">
       <div class="trilha"><a href="/">Blog</a> › Geometria</div>
       <div class="etiquetas"><span class="etq borda">Teoria e exercício</span><span class="etq">9º ano</span></div>
-      <h1>Teorema de Pitágoras: <span class="marca-texto">como achar o lado que falta</span></h1>
-      <p class="apoio">Se você conhece dois lados de um triângulo retângulo, descobre o terceiro. Eu mostro a ideia, resolvo dois exemplos e deixo um para você.</p>
+      <h1>Sabe dois lados? Então você já sabe <span class="marca-texto">o terceiro</span></h1>
+      <p class="apoio">Teorema de Pitágoras: a regra que relaciona os três lados de um triângulo retângulo. Eu mostro a ideia, resolvo dois exemplos, dou uma dica de ouro e deixo um exercício para você.</p>
       <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 6 min de leitura</span></div>
     </div>
   </section>
@@ -28,7 +28,7 @@
 
     <!-- 1. TEORIA -->
     <div class="pg-linha">
-    <div class="pg-teoria">
+    <div class="pg-col">
     <h2 id="ideia">A ideia</h2>
     <p>Triângulo retângulo é o que tem um ângulo reto, de 90°. Os lados têm nomes:</p>
     <p>a <strong>hipotenusa</strong> é o lado de frente para o ângulo reto, e é sempre o maior lado; os outros dois são os <strong>catetos</strong>.</p>
@@ -50,15 +50,13 @@
     </div>
     <p class="mao nota">antes de qualquer conta: marque quem é a hipotenusa!</p>
 
-    </div>
 
-    <!-- 2. EXEMPLOS -->
-    <div class="pg-exemplos">
+    <!-- 2. EXEMPLO 1 (abaixo da teoria, na mesma coluna) -->
     <h2 id="exemplos">Exemplos resolvidos</h2>
 
     <div class="exemplo">
-      <span class="rotulo">Exemplo 1 · achar a hipotenusa</span>
-      <p class="enun">Os catetos de um triângulo retângulo medem 3&nbsp;m e 4&nbsp;m. Qual é o valor de \(x\)?</p>
+      <span class="rotulo">Exemplo 1</span>
+      <p class="enun">Os catetos de um triângulo retângulo medem 3&nbsp;m e 4&nbsp;m. Determine a medida \(x\) da hipotenusa.</p>
       <div class="figura">
         <svg viewBox="0 0 250 190" width="250" height="190" role="img" aria-label="Triângulo retângulo com catetos de 3 m e 4 m e hipotenusa x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M50 150 L50 30 L210 150 Z"/><path d="M50 136 H64 V150"/>
@@ -69,31 +67,36 @@
       </div>
       <div class="passo"><span class="num">I)</span><span>O lado \(x\) fica de frente para o ângulo reto: é a hipotenusa. Então \(a = x\), \(b = 3\) e \(c = 4\).</span></div>
       <div class="passo"><span class="num">II)</span><span>Aplique o teorema:</span></div>
-      <div class="conta">\[ \begin{aligned} x^2 &= 3^2 + 4^2 \\ x^2 &= 9 + 16 \\ x^2 &= 25 \\ x &= \pm\sqrt{25} = \pm 5 \end{aligned} \]</div>
-      <div class="passo"><span class="num">III)</span><span>Como \(x\) é uma medida, \(x = -5\) não convém. Logo, \(x = 5\).</span></div>
+      <div class="conta">\[ \begin{aligned} x^2 &= 3^2 + 4^2 \\ x^2 &= 9 + 16 \\ x^2 &= 25 \\ \sqrt{x^2} &= \sqrt{25} \\ |x| &= 5 \\ x &= -5 \ \text{ou}\ x = 5 \end{aligned} \]</div>
+      <div class="passo"><span class="num">III)</span><span>Como \(\sqrt{x^2} = |x|\), a equação \(x^2 = 25\) tem duas soluções. Mas \(x\) é uma medida de comprimento, então \(x > 0\) e \(x = -5\) não convém.</span></div>
       <p class="resposta"><strong>Resposta:</strong> \(x = 5\ \text{m}\).</p>
     </div>
 
     </div>
-    </div>
 
-    <div class="pg-linha">
-    <div class="pg-ex2">
+    <div class="pg-col">
     <div class="exemplo">
-      <span class="rotulo">Exemplo 2 · achar um cateto</span>
+      <span class="rotulo">Exemplo 2</span>
       <p class="enun">Num triângulo retângulo, a hipotenusa mede 13&nbsp;cm e um dos catetos mede 5&nbsp;cm. Quanto mede o outro cateto?</p>
       <div class="passo"><span class="num">I)</span><span>Agora quem falta é um cateto. Chame-o de \(c\): \(a = 13\) e \(b = 5\).</span></div>
       <div class="passo"><span class="num">II)</span><span>Aplique o teorema e isole \(c^2\):</span></div>
-      <div class="conta">\[ \begin{aligned} 13^2 &= 5^2 + c^2 \\ 169 &= 25 + c^2 \\ c^2 &= 169 - 25 \\ c^2 &= 144 \\ c &= \pm\sqrt{144} = \pm 12 \end{aligned} \]</div>
-      <div class="passo"><span class="num">III)</span><span>Medida não é negativa: \(c = -12\) não convém. Logo, \(c = 12\).</span></div>
+      <div class="conta">\[ \begin{aligned} 13^2 &= 5^2 + c^2 \\ 169 &= 25 + c^2 \\ c^2 &= 169 - 25 \\ c^2 &= 144 \\ \sqrt{c^2} &= \sqrt{144} \\ |c| &= 12 \\ c &= -12 \ \text{ou}\ c = 12 \end{aligned} \]</div>
+      <div class="passo"><span class="num">III)</span><span>Como \(c\) é uma medida, \(c > 0\). Logo, \(c = 12\).</span></div>
       <p class="resposta"><strong>Resposta:</strong> o outro cateto mede 12&nbsp;cm.</p>
     </div>
 
+
+    <div class="dica">
+      <h3>Dica: pule a conta grande</h3>
+      <p style="margin:0">Em vez de calcular \(13^2 - 5^2 = 169 - 25\), use a diferença de quadrados, \(a^2 - b^2 = (a - b)(a + b)\):</p>
+      <div class="conta">\[ c^2 = 13^2 - 5^2 = (13 - 5)(13 + 5) = 8 \cdot 18 = 144 \]</div>
+      <p style="margin:0">Com números maiores, essa conta de cabeça economiza tempo. <span class="mao">em breve: um post só sobre produtos notáveis</span></p>
     </div>
 
     <div class="cuidado">
       <h3>Cuidado</h3>
       <p style="margin:0">Quando o lado que falta é um cateto, a hipotenusa continua sozinha de um lado do igual: \(13^2 = 5^2 + c^2\). O erro mais comum é escrever \(c^2 = 13^2 + 5^2\). Confira sempre: o cateto tem que dar menos que 13, porque a hipotenusa é o maior lado.</p>
+    </div>
     </div>
     </div>
   </div>
@@ -150,8 +153,8 @@
         <div data-aberta hidden>
           <div class="passo"><span class="num">I)</span><span>Muro, chão e escada formam um triângulo retângulo, com o ângulo reto entre o muro e o chão. A escada é a hipotenusa.</span></div>
           <div class="passo"><span class="num">II)</span><span>Aplique o teorema com \(a = 2{,}5\), \(b = h\) e \(c = 1{,}5\):</span></div>
-          <div class="conta">\[ \begin{aligned} 2{,}5^2 &= h^2 + 1{,}5^2 \\ 6{,}25 &= h^2 + 2{,}25 \\ h^2 &= 6{,}25 - 2{,}25 \\ h^2 &= 4 \\ h &= \pm\sqrt{4} = \pm 2 \end{aligned} \]</div>
-          <div class="passo"><span class="num">III)</span><span>Como \(h\) é uma medida, \(h = -2\) não convém. Logo, \(h = 2\).</span></div>
+          <div class="conta">\[ \begin{aligned} 2{,}5^2 &= h^2 + 1{,}5^2 \\ 6{,}25 &= h^2 + 2{,}25 \\ h^2 &= 6{,}25 - 2{,}25 \\ h^2 &= 4 \\ \sqrt{h^2} &= \sqrt{4} \\ |h| &= 2 \\ h &= -2 \ \text{ou}\ h = 2 \end{aligned} \]</div>
+          <div class="passo"><span class="num">III)</span><span>Como \(h\) é uma medida, \(h > 0\) e \(h = -2\) não convém. Logo, \(h = 2\).</span></div>
           <p class="mao nota">atalho: 1,5; 2; 2,5 é o triângulo 3, 4, 5 pela metade!</p>
           <p class="resposta"><strong>Resposta:</strong> a escada toca o muro a <span class="marca-texto">2&nbsp;m do chão</span> (alternativa C).</p>
         </div>
