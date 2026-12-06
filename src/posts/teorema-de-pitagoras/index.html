@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teorema de Pitágoras: como achar o lado que falta · Prof. Mário Jonas</title>
+<meta name="description" content="Teorema de Pitágoras explicado passo a passo: a ideia, dois exemplos resolvidos e um exercício com dicas.">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<!--topo:Blog-->
+<main id="conteudo" class="post">
+  <section class="faixa">
+    <div class="cont leitura">
+      <div class="trilha"><a href="/">Blog</a> › Geometria</div>
+      <div class="etiquetas"><span class="etq borda">Teoria e exercício</span><span class="etq">9º ano</span></div>
+      <h1>Teorema de Pitágoras: <span class="marca-texto">como achar o lado que falta</span></h1>
+      <p class="apoio">Se você conhece dois lados de um triângulo retângulo, descobre o terceiro. Eu mostro a ideia, resolvo dois exemplos e deixo um para você.</p>
+      <div class="autor"><span class="foto">[sua foto]</span><span><strong>Prof. Mário Jonas</strong> · [X] min de leitura</span></div>
+    </div>
+  </section>
+
+  <div class="cont leitura">
+
+    <!-- 1. TEORIA -->
+    <h2 id="ideia">A ideia</h2>
+    <p>Triângulo retângulo é o que tem um ângulo reto, de 90°. Os lados têm nomes:</p>
+    <p>a <strong>hipotenusa</strong> é o lado de frente para o ângulo reto, e é sempre o maior lado; os outros dois são os <strong>catetos</strong>.</p>
+
+    <div class="figura">
+      <svg viewBox="0 0 260 200" width="260" height="200" role="img" aria-label="Triângulo retângulo com catetos b (vertical) e c (horizontal) e hipotenusa a" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 160 L60 40 L220 160 Z"/><path d="M60 146 H74 V160"/>
+        <g font-family="Caveat" font-size="28" fill="#2B59C3" stroke="none">
+          <text x="36" y="108">b</text><text x="134" y="190">c</text><text x="144" y="92">a</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="definicao">
+      <span class="rotulo">Teorema de Pitágoras</span>
+      <p style="margin:0">Em todo triângulo retângulo, o quadrado da hipotenusa é igual à soma dos quadrados dos catetos:</p>
+      <div class="conta">\[ a^2 = b^2 + c^2 \]</div>
+      <p style="margin:0">em que \(a\) é a hipotenusa e \(b\) e \(c\) são os catetos.</p>
+    </div>
+    <p class="mao nota">antes de qualquer conta: marque quem é a hipotenusa!</p>
+
+    <!-- 2. EXEMPLOS -->
+    <h2 id="exemplos">Exemplos resolvidos</h2>
+
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 1 · achar a hipotenusa</span>
+      <p class="enun">Os catetos de um triângulo retângulo medem 3&nbsp;m e 4&nbsp;m. Qual é o valor de \(x\)?</p>
+      <div class="figura">
+        <svg viewBox="0 0 250 190" width="250" height="190" role="img" aria-label="Triângulo retângulo com catetos de 3 m e 4 m e hipotenusa x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 150 L50 30 L210 150 Z"/><path d="M50 136 H64 V150"/>
+          <g font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none">
+            <text x="10" y="98">3 m</text><text x="116" y="180">4 m</text><text x="136" y="82">x</text>
+          </g>
+        </svg>
+      </div>
+      <div class="passo"><span class="num">I)</span><span>O lado \(x\) fica de frente para o ângulo reto: é a hipotenusa. Então \(a = x\), \(b = 3\) e \(c = 4\).</span></div>
+      <div class="passo"><span class="num">II)</span><span>Aplique o teorema:</span></div>
+      <div class="conta">\[ \begin{aligned} x^2 &= 3^2 + 4^2 \\ x^2 &= 9 + 16 \\ x^2 &= 25 \\ x &= \pm\sqrt{25} = \pm 5 \end{aligned} \]</div>
+      <div class="passo"><span class="num">III)</span><span>Como \(x\) é uma medida, \(x = -5\) não convém. Logo, \(x = 5\).</span></div>
+      <p class="resposta"><strong>Resposta:</strong> \(x = 5\ \text{m}\).</p>
+    </div>
+
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 2 · achar um cateto</span>
+      <p class="enun">Num triângulo retângulo, a hipotenusa mede 13&nbsp;cm e um dos catetos mede 5&nbsp;cm. Quanto mede o outro cateto?</p>
+      <div class="passo"><span class="num">I)</span><span>Agora quem falta é um cateto. Chame-o de \(c\): \(a = 13\) e \(b = 5\).</span></div>
+      <div class="passo"><span class="num">II)</span><span>Aplique o teorema e isole \(c^2\):</span></div>
+      <div class="conta">\[ \begin{aligned} 13^2 &= 5^2 + c^2 \\ 169 &= 25 + c^2 \\ c^2 &= 169 - 25 \\ c^2 &= 144 \\ c &= \pm\sqrt{144} = \pm 12 \end{aligned} \]</div>
+      <div class="passo"><span class="num">III)</span><span>Medida não é negativa: \(c = -12\) não convém. Logo, \(c = 12\).</span></div>
+      <p class="resposta"><strong>Resposta:</strong> o outro cateto mede 12&nbsp;cm.</p>
+    </div>
+
+    <div class="cuidado">
+      <h3>Cuidado</h3>
+      <p style="margin:0">Quando o lado que falta é um cateto, a hipotenusa continua sozinha de um lado do igual: \(13^2 = 5^2 + c^2\). O erro mais comum é escrever \(c^2 = 13^2 + 5^2\). Confira sempre: o cateto tem que dar menos que 13, porque a hipotenusa é o maior lado.</p>
+    </div>
+  </div>
+
+  <!-- 3. EXERCÍCIO: questão à esquerda, resolução à direita -->
+  <div class="cont">
+    <div class="leitura">
+      <p class="mao" style="margin:64px 0 0">agora é com você</p>
+      <h2 id="exercicio" style="margin-top:0">Tente resolver</h2>
+      <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+    </div>
+
+    <div class="exercicio" id="ex1" data-certa="C">
+      <div class="questao">
+        <div class="etiquetas"><span class="etq">Pitágoras</span><span class="etq menta">9º ano</span></div>
+        <p>Uma escada de 2,5&nbsp;m está apoiada num muro vertical. O pé da escada está a 1,5&nbsp;m do muro, no chão plano. A que altura \(h\) do chão a escada toca o muro?</p>
+        <div class="figura" style="margin:12px 0">
+          <svg viewBox="0 0 240 230" width="240" height="230" role="img" aria-label="Muro vertical, chão horizontal e escada de 2,5 m apoiada no muro; o pé da escada está a 1,5 m do muro; a altura h é desconhecida" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M70 200 V40" stroke-width="4"/><path d="M30 200 H220"/>
+            <path d="M70 80 L160 200"/><path d="M70 186 H84 V200"/>
+            <g font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none">
+              <text x="46" y="146">h</text><text x="96" y="224">1,5 m</text><text x="124" y="126">2,5 m</text>
+            </g>
+          </svg>
+        </div>
+        <div class="alts" role="group" aria-label="Alternativas">
+          <button class="alt" data-alt="A"><b>A</b> 1 m</button>
+          <button class="alt" data-alt="B"><b>B</b> 4 m</button>
+          <button class="alt" data-alt="C"><b>C</b> 2 m</button>
+          <button class="alt" data-alt="D"><b>D</b> cerca de 2,9 m</button>
+        </div>
+        <div class="acoes">
+          <button class="bt bt-travei" data-acao="dica">Travei</button>
+          <button class="bt" data-acao="recomecar">Recomeçar</button>
+        </div>
+        <div class="retorno" aria-live="polite"></div>
+
+        <!-- textos do tutor (o script mostra um de cada vez) -->
+        <template data-tutor="A"><p>Você chegou em 1&nbsp;m. Como chegou nesse valor? Se foi \(2{,}5 - 1{,}5\), lembre: no teorema entram os <strong>quadrados</strong> dos lados, não os lados.</p></template>
+        <template data-tutor="B"><p>Como você chegou em 4? Repare: a conta dá \(h^2 = 4\). Isso é \(h\) ou \(h^2\)?</p></template>
+        <template data-tutor="D"><p>Como você chegou nesse valor? Se somou \(2{,}5^2 + 1{,}5^2\), pense: qual lado fica de frente para o ângulo reto, entre o muro e o chão?</p></template>
+        <template data-tutor="C"><p>Isso! Agora me diga: como você sabe que a escada é a hipotenusa? A resolução completa está ao lado.</p></template>
+        <template data-dica="1"><p>Muro, chão e escada formam um triângulo. Onde está o ângulo reto?</p></template>
+        <template data-dica="2"><p>O ângulo reto fica entre o muro e o chão. A escada fica de frente para ele, então é a hipotenusa: \(2{,}5^2 = h^2 + 1{,}5^2\).</p></template>
+        <template data-dica="3"><p>Calcule os quadrados: \(2{,}5^2 = 6{,}25\) e \(1{,}5^2 = 2{,}25\). Quanto vale \(h^2\)? E \(h\)?</p></template>
+      </div>
+
+      <div class="resolucao">
+        <span class="rotulo">Resolução</span>
+        <div class="fechada">
+          <span class="cadeado">A resolução aparece aqui quando você acertar.</span>
+          <button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button>
+        </div>
+        <div data-aberta hidden>
+          <div class="passo"><span class="num">I)</span><span>Muro, chão e escada formam um triângulo retângulo, com o ângulo reto entre o muro e o chão. A escada é a hipotenusa.</span></div>
+          <div class="passo"><span class="num">II)</span><span>Aplique o teorema com \(a = 2{,}5\), \(b = h\) e \(c = 1{,}5\):</span></div>
+          <div class="conta">\[ \begin{aligned} 2{,}5^2 &= h^2 + 1{,}5^2 \\ 6{,}25 &= h^2 + 2{,}25 \\ h^2 &= 6{,}25 - 2{,}25 \\ h^2 &= 4 \\ h &= \pm\sqrt{4} = \pm 2 \end{aligned} \]</div>
+          <div class="passo"><span class="num">III)</span><span>Como \(h\) é uma medida, \(h = -2\) não convém. Logo, \(h = 2\).</span></div>
+          <p class="mao nota">atalho: 1,5; 2; 2,5 é o triângulo 3, 4, 5 pela metade!</p>
+          <p class="resposta"><strong>Resposta:</strong> a escada toca o muro a <span class="marca-texto">2&nbsp;m do chão</span> (alternativa C).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="leitura">
+      <p class="pdf"><a href="#" onclick="window.print();return false">Baixar este post em PDF</a></p>
+      <div class="estuda">
+        <div>
+          <h2>Quer treinar mais?</h2>
+          <p>No Estuda tem questões de Pitágoras e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
+        </div>
+        <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
+      </div>
+    </div>
+  </div>
+</main>
+<!--rodape-->
+<script src="/assets/exercicio.js" defer></script>
+</body>
+</html>
