@@ -115,13 +115,5 @@ img,svg{max-width:100%}
 .pdf{margin-top:32px;font-size:16px}
 [hidden]{display:none!important}
 
-@media print{
-  .topo,.rodape,.video,.legenda,.acoes,.retorno,.estuda,.pdf,.fechada,.skip{display:none!important}
-  body{background:#fff;font-size:12pt}
-  .faixa{background:none;border:0;padding:0 0 12pt}
-  .exercicio{display:block}
-  .resolucao [data-aberta]{display:block!important}
-  .questao,.resolucao,.exemplo{break-inside:avoid;border-color:#999}
-}
 .leitura{margin-left:auto;margin-right:auto}
 .exercicio{max-width:1040px;margin-left:auto;margin-right:auto}

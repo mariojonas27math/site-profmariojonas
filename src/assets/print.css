@@ -1,0 +1,67 @@
+/* Layout do PDF (A4): mesma identidade do site, folha bem aproveitada. */
+@page{size:A4;margin:9mm 10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.38}
+  .topo,.rodape,.skip,.acoes,.retorno,.estuda,.pdf,.fechada,.trilha,.nota.vazio{display:none!important}
+  .cont{max-width:none;padding:0}
+  h1{font-size:19pt}
+  h2{font-size:13pt;margin:0 0 5pt}
+  h3{font-size:11pt}
+  .mao{font-size:13pt}
+  .marca-texto{background:linear-gradient(transparent 58%,#FFC94D 58%,#FFC94D 92%,transparent 92%)}
+
+  /* faixa do título, compacta */
+  .faixa{padding:8pt 10pt 9pt;border:1px solid #C9DDF3;border-radius:8pt;margin-bottom:9pt;background-size:14px 14px}
+  .faixa .etiquetas{margin:0 0 4pt}.etq{font-size:8pt;padding:1pt 7pt}
+  .faixa p.apoio{display:none}
+  .autor{margin-top:4pt;font-size:8.5pt}
+  .faixa::after{content:"profmariojonas.com.br";display:block;margin-top:3pt;font-size:8pt;color:#4A5470}
+
+  /* teoria + exemplos em 2 colunas */
+  .leitura{max-width:none;margin:0}
+  .pg-linha{display:grid;grid-template-columns:1fr 1fr;column-gap:12pt;align-items:start;break-inside:avoid;margin-bottom:6pt}
+  .faixa .leitura{display:block}
+  .post h2,.leitura>h2{margin:9pt 0 5pt;break-after:avoid}
+  .leitura>h2:first-child{margin-top:0}
+  .leitura p{margin:0 0 5pt;orphans:2;widows:2}
+  .figura{margin:4pt 0}
+  .figura svg{width:50%;height:auto}
+  .exemplo .figura svg{width:38%}
+  .definicao,.exemplo,.cuidado,.figura{break-inside:avoid}
+  .definicao{margin:6pt 0;padding:7pt 9pt}
+  .exemplo{margin:5pt 0;padding:7pt 9pt;border-radius:9pt}
+  .exemplo .enun{margin-bottom:4pt}
+  .passo{margin:4pt 0 2pt}
+  .conta{margin:1pt 0 4pt;overflow:visible}
+  .conta .katex-display{margin:2pt 0}
+  .katex{font-size:1.04em}
+  .resposta{margin-top:5pt;padding-top:4pt}
+  .cuidado{margin:6pt 0;padding:8pt 10pt}
+  .cuidado h3{font-size:10.5pt}
+  .nota{margin:2pt 0 5pt;transform:none;font-size:12pt}
+
+  /* exercício: questão | resolução, lado a lado */
+  .cont>.leitura:first-child+*{}
+  .cont>.leitura{margin-top:6pt}
+  .post>.cont:not(.leitura)>.leitura:first-child{break-before:page;margin-top:0}
+  .mao,.cont>.leitura h2{break-after:avoid}
+  .cont>.leitura p.mao{margin:6pt 0 0!important}
+  .cont>.leitura h2{margin-top:0!important;font-size:15pt}
+  .exercicio{display:grid;grid-template-columns:1fr 1fr;gap:10pt;max-width:none;margin:5pt 0 0;break-inside:avoid}
+  .questao,.resolucao{padding:8pt 10pt;border-radius:9pt;break-inside:avoid}
+  .questao .figura svg{width:78%}
+  .alts{gap:4pt 6pt;margin:6pt 0 0}
+  .alt{min-height:0;padding:6pt 10pt;font-size:12pt;border-radius:7pt}
+  .questao,.resolucao{font-size:12pt;line-height:1.45}
+  .exercicio .passo{margin:7pt 0 3pt}
+  .exercicio .conta{margin:3pt 0 7pt}
+  .alt.certa{border-color:#2F7D52;background:#DDF1E6}
+  .resolucao [data-aberta]{display:block!important}
+  .cont>.leitura:last-child{margin-top:8pt}
+
+  /* rodapé do PDF */
+  .so-pdf{display:block!important;margin:8pt 0 0;padding-top:5pt;border-top:1px solid #CFC6B6;font-size:10pt;color:#4A5470;text-align:center}
+}
+.so-pdf{display:none}
