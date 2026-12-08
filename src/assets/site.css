@@ -138,4 +138,5 @@ img,svg{max-width:100%}
 /* texto justificado e equações sem quebra */
 @media (min-width:640px){.leitura p,.exemplo p,.definicao p,.dica p,.cuidado p,.questao p,.resolucao p,.questao .enun{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 :not(.katex-display)>.katex>.katex-html{display:inline-block;white-space:nowrap}
-.passo,.resolucao .passo{text-align:left}
+.passo>span:last-child,.retorno,.retorno p{text-align:left}
+@media (min-width:640px){.passo>span:last-child,.retorno,.retorno p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}

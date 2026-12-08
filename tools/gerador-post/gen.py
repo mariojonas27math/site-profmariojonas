@@ -8,7 +8,7 @@ def txt(x,y,s,size=26,color="#2B59C3",fam="Caveat",anchor="middle"):
     return '<text x="%s" y="%s" font-family="%s" font-size="%s" fill="%s" stroke="none" text-anchor="%s">%s</text>'%(x,y,fam,size,color,anchor,s)
 def tri(ox,base,v,h,lv,lh,lhyp,size=24,thick=False,marker=14):
     A=(ox,base);C=(ox,base-v);B=(ox+h,base)
-    b='<path d="M%s %s L%s %s L%s %s Z"/>'%(A[0],A[1],C[0],C[1],B[0],B[1])
+    b='<path d="M%s %s L%s %s L%s %s Z" fill="#DCEBFA"/>'%(A[0],A[1],C[0],C[1],B[0],B[1])
     b+='<path d="M%s %s H%s V%s"/>'%(ox,base-marker,ox+marker,base)
     L=math.hypot(v,h); mx,my=ox+h/2,base-v/2
     nx,ny=v/L,-h/L
@@ -39,7 +39,7 @@ def tri_rot(cx,cy,deg,legv=84,legh=112):
         d=math.hypot(Pt[0]-Q[0],Pt[1]-Q[1]); return ((Pt[0]-Q[0])/d*m,(Pt[1]-Q[1])/d*m)
     u=mv(A,B); w=mv(A,C)
     mk='<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f"/>'%(A[0]+u[0],A[1]+u[1],A[0]+u[0]+w[0],A[1]+u[1]+w[1],A[0]+w[0],A[1]+w[1])
-    body='<path d="M%s %s L%s %s L%s %s Z"/>'%(A+B+C)+mk
+    body='<path d="M%s %s L%s %s L%s %s Z" fill="#DCEBFA"/>'%(A+B+C)+mk
     body+='<path d="M%s %s L%s %s" stroke-width="6"/>'%(B+C)
     mx,my=(B[0]+C[0])/2,(B[1]+C[1])/2
     dx,dy=mx-cx,my-cy; d=math.hypot(dx,dy)
@@ -61,28 +61,52 @@ def fig_tri(v,h,lv,lh,lhyp,sc,label):
 fig_e1=fig_tri(6,8,"6 cm","8 cm","x",14,"Triângulo retângulo com catetos de 6 cm e 8 cm e hipotenusa x")
 fig_e2=fig_tri(9,12,"9 cm","x","15 cm",10.5,"Triângulo retângulo com hipotenusa de 15 cm, um cateto de 9 cm e o outro cateto x")
 fig_e3=fig_tri(4,6,"4 cm","6 cm","x",20,"Triângulo retângulo com catetos de 4 cm e 6 cm e hipotenusa x")
-def solo(x0,x1,y):
-    h='<path d="M%s %s H%s"/>'%(x0,y,x1)
-    for x in range(int(x0)+8,int(x1),16): h+='<path d="M%s %s l-8 10" stroke-width="1.5"/>'%(x,y)
-    return h
-def ladder(h,f,hh,ff,ll):
-    k=30; top=190-h*k; bx=70+f*k
-    rungs=''.join('<path d="M%.1f %.1f l-12 -8" stroke-width="2"/>'%(70+f*k*t*1.0,190-h*k*(1-t)) for t in (0.2,0.4,0.6,0.8))
-    return svg("0 0 260 240",
-      '<path d="M40 30 H70 V190 H40 Z" fill="#FCE3D3" stroke="none"/><path d="M70 30 V190" stroke-width="3"/>'+solo(40,235,190)
-      +'<path d="M70 176 H84 V190"/><path d="M70 %s L%s 190" stroke-width="5"/>'%(top,bx)
-      +txt(54,top+(190-top)/2+10,hh,30)+txt(70+f*k/2,226,ff,30)+txt(70+f*k/2+30,top+(190-top)/2-4,ll,30),
-      "Parede vertical, chão horizontal e uma escada apoiada na parede")
-fig_esc=ladder(4,3,"h","3 m","5 m")
+def seta(x,y,ux,uy):
+    # ponta de seta em (x,y) apontando na direção (ux,uy)
+    nx,ny=-uy,ux; L,W=11,4.5
+    return '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s" stroke="none"/>'%(x,y,x-ux*L+nx*W,y-uy*L+ny*W,x-ux*L-nx*W,y-uy*L-ny*W,INK)
+def dim(P,Q,off,label,lx,ly,rot=False,size=30):
+    # cota com setas e traços de chamada; off = deslocamento (positivo = para a direita de P->Q)
+    dx,dy=Q[0]-P[0],Q[1]-P[1]; L=math.hypot(dx,dy); ux,uy=dx/L,dy/L; nx,ny=-uy,ux
+    sg=1 if off>=0 else -1
+    P2=(P[0]+nx*off,P[1]+ny*off); Q2=(Q[0]+nx*off,Q[1]+ny*off)
+    b='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="1.5"/><path d="M%.1f %.1f L%.1f %.1f" stroke-width="1.5"/>'%(P[0]+nx*sg*5,P[1]+ny*sg*5,P2[0]+nx*sg*8,P2[1]+ny*sg*8,Q[0]+nx*sg*5,Q[1]+ny*sg*5,Q2[0]+nx*sg*8,Q2[1]+ny*sg*8)
+    b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="1.8"/>'%(P2[0]+ux*8,P2[1]+uy*8,Q2[0]-ux*8,Q2[1]-uy*8)
+    b+=seta(P2[0],P2[1],-ux,-uy)+seta(Q2[0],Q2[1],ux,uy)
+    if rot:
+        ang=math.degrees(math.atan2(dy,dx)); mx,my=(P2[0]+Q2[0])/2+lx,(P2[1]+Q2[1])/2+ly
+        b+='<g transform="rotate(%.1f %.1f %.1f)">%s</g>'%(ang,mx,my,txt(round(mx,1),round(my,1),label,size))
+    else:
+        b+=txt(round((P2[0]+Q2[0])/2+lx,1),round((P2[1]+Q2[1])/2+ly,1),label,size)
+    return b
+def canto(x,y,m=16):
+    return '<path d="M%s %s H%s V%s" stroke-width="1.8"/><circle cx="%s" cy="%s" r="1.8" fill="%s" stroke="none"/>'%(x,y-m,x+m,y,x+m/2,y-m/2,INK)
+def rot_t(x,y,s,size=22): return txt(x,y,s,size,"#4A5470","Atkinson Hyperlegible")
+def cena(h,f,k,lh,lf,lhip,kind):
+    X0,Y0=104,240; top=(X0,Y0-h*k); base=(X0+f*k,Y0)
+    b='<path d="M%s %s L%s %s L%s %s Z" fill="#DCEBFA" stroke="none"/>'%(X0,Y0,top[0],top[1],base[0],base[1])
+    b+='<path d="M%s %s V%s" stroke-width="%s"/>'%(X0,Y0+0,top[1]-30,6 if kind=="poste" else 4)
+    b+='<path d="M%s %s H%s" stroke-width="4"/>'%(X0-40,Y0,max(base[0]+70,X0+150))
+    if kind=="escada":
+        dx,dy=base[0]-top[0],base[1]-top[1]; L=math.hypot(dx,dy); ux,uy=dx/L,dy/L; nx,ny=-uy,ux
+        for sg in (-1,1): b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="3"/>'%(top[0]+nx*5*sg,top[1]+ny*5*sg,base[0]+nx*5*sg,base[1]+ny*5*sg)
+        for t in [i/9 for i in range(1,9)]:
+            cx,cy=top[0]+dx*t,top[1]+dy*t
+            b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="2"/>'%(cx-nx*5,cy-ny*5,cx+nx*5,cy+ny*5)
+    else:
+        b+='<path d="M%s %s L%s %s" stroke-width="3.5"/>'%(top[0],top[1],base[0],base[1])
+    b+=canto(X0,Y0)
+    b+=dim((X0,Y0),top,-40,lh,-22,10)                       # altura (à esquerda)
+    b+=dim((X0,Y0),base,38,lf,0,34)                         # base (abaixo)
+    b+=dim(top,base,-34,lhip,0,-10,rot=True)                # hipotenusa (acima/direita)
+    nome="Parede" if kind=="escada" else "Poste"
+    b+=rot_t(X0,top[1]-42,nome,24)+rot_t(max(base[0]+70,X0+150)-28,Y0+28,"Chão",24)
+    return b
+fig_esc=svg("0 0 360 320",cena(4,3,40,"h","3 m","5 m","escada"),"Parede vertical, chão horizontal e uma escada de 5 m apoiada na parede, com a base a 3 m dela")
 fig_q1=fig_tri(5,12,"5 cm","12 cm","x",9,"Triângulo retângulo com catetos de 5 cm e 12 cm e hipotenusa x")
 fig_q2=fig_tri(8,15,"8 m","x","17 m",8,"Triângulo retângulo com hipotenusa de 17 m, um cateto de 8 m e o outro cateto x")
 fig_q3=fig_tri(7,9,"7 cm","9 cm","x",13,"Triângulo retângulo com catetos de 7 cm e 9 cm e hipotenusa x")
-def pole():
-    return svg("0 0 260 240",
-      '<path d="M40 190 H235"/><path d="M60 190 V30" stroke-width="5"/>'+solo(30,235,190)+'<path d="M60 176 H74 V190"/><path d="M60 30 L170 190" stroke-width="3"/>'
-      +txt(34,120,"h",30)+txt(115,226,"5 m",30)+txt(136,90,"13 m",30),
-      "Poste vertical, chão horizontal e um cabo do topo do poste até um ponto do chão a 5 m da base")
-fig_q4=pole()
+fig_q4=svg("0 0 360 320",cena(12,5,15,"h","5 m","13 m","poste"),"Poste vertical e chão horizontal, com um cabo de 13 m do topo do poste até um ponto do chão a 5 m da base")
 def terna():
     sc=10
     b=tri(30,170,3*sc,4*sc,"3","4","5",24,marker=9)

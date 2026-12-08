@@ -84,5 +84,9 @@
 
 .leitura p,.exemplo p,.definicao p,.dica p,.cuidado p,.questao p,.resolucao p,.questao .enun{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 :not(.katex-display)>.katex>.katex-html{display:inline-block;white-space:nowrap}
-.passo,.resolucao .passo{text-align:left}
+.passo>span:last-child,.retorno,.retorno p{text-align:justify;hyphens:auto}
+}
+@media print{
+  .questao .figura svg{width:50%!important}
+  .questao .figura svg[viewBox$=" 320"]{width:68%!important}
 }
