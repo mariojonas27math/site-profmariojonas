@@ -79,3 +79,10 @@
   /* rodapé do PDF */
   .so-pdf{display:block!important;margin:8pt 0 0;padding-top:5pt;border-top:1px solid #CFC6B6;font-size:10pt;color:#4A5470;text-align:center}
 }
+
+@media print{
+
+.leitura p,.exemplo p,.definicao p,.dica p,.cuidado p,.questao p,.resolucao p,.questao .enun{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+:not(.katex-display)>.katex>.katex-html{display:inline-block;white-space:nowrap}
+.passo,.resolucao .passo{text-align:left}
+}
