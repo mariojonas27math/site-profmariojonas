@@ -143,9 +143,9 @@ img,svg{max-width:100%}
 
 /* tabelas */
 .tabela{overflow-x:auto;margin:16px 0}
-.tabela table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
-.tabela th{font:600 14px Lexend,sans-serif;text-align:center;padding:8px 10px;background:var(--manteiga);border-bottom:1.5px solid var(--tinta)}
-.tabela td{text-align:center;padding:7px 10px;border-bottom:1px solid var(--linha)}
+.tabela table{border-collapse:collapse;width:auto;min-width:70%;margin:0 auto;font-size:16px}
+.tabela th{font:600 14px Lexend,sans-serif;text-align:center;padding:9px 20px;background:var(--manteiga);border-bottom:1.5px solid var(--tinta)}
+.tabela td{text-align:center;padding:8px 20px;border-bottom:1px solid var(--linha)}
 .tabela td.ok{background:var(--menta);font-weight:700}
 .tabela td.nao{background:var(--pessego);font-weight:700}
 .tabela th .katex,.tabela td .katex{font-size:1em}

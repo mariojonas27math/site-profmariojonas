@@ -41,6 +41,13 @@ function matematica(html, arquivo) {
     .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => render(t.trim(), false));
 }
 
+// versão (hash) dos CSS e JS do site na URL, para o navegador não usar uma cópia antiga
+const crypto = require("crypto");
+const ver = (arq) => crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, "assets", arq))).digest("hex").slice(0, 8);
+function versionar(html) {
+  return html.replace(/\/assets\/((?:site|print)\.css|(?:exercicio|simulador|simulador-ternas)\.js)"/g, (_, f) => `/assets/${f}?v=${ver(f)}"`);
+}
+
 function copiar(de, para) {
   fs.mkdirSync(para, { recursive: true });
   for (const nome of fs.readdirSync(de)) {
@@ -50,7 +57,7 @@ function copiar(de, para) {
       let html = fs.readFileSync(a, "utf8");
       const atual = (html.match(/<!--topo:(\w+)-->/) || [])[1];
       html = html.replace(/<!--topo(:\w+)?-->/, topo(atual)).replace("<!--rodape-->", RODAPE);
-      fs.writeFileSync(b, matematica(html, path.relative(SRC, a)));
+      fs.writeFileSync(b, versionar(matematica(html, path.relative(SRC, a))));
     } else fs.copyFileSync(a, b);
   }
 }

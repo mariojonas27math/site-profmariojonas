@@ -57,8 +57,8 @@ fig_dem=svg("-14 -6 300 294",
  +txt(90,254,"b",28)+txt(190,254,"c",28)+txt(14,94,"b",28)+txt(14,194,"c",28)+txt(178,58,"a",28),
  "Quadrado de lado b mais c, formado por quatro triângulos retângulos iguais e um quadrado central de lado a")
 def fig_tri(v,h,lv,lh,lhyp,sc,label):
-    sc=min(190/h,130/v); ox=round(70+(190-h*sc)/2,1)
-    return svg("0 0 300 215", tri(ox,172,v*sc,h*sc,lv,lh,lhyp,size=30), label)
+    sc=min(165/h,130/v); ox=round(105+(165-h*sc)/2,1)
+    return svg("0 0 330 215", tri(ox,172,v*sc,h*sc,lv,lh,lhyp,size=30), label)
 fig_e1=fig_tri(6,8,"6 cm","8 cm","x",14,"Triângulo retângulo com catetos de 6 cm e 8 cm e hipotenusa x")
 fig_e2=fig_tri(9,12,"9 cm","x","15 cm",10.5,"Triângulo retângulo com hipotenusa de 15 cm, um cateto de 9 cm e o outro cateto x")
 fig_e3=fig_tri(4,6,"4 cm","6 cm","x",20,"Triângulo retângulo com catetos de 4 cm e 6 cm e hipotenusa x")
@@ -84,7 +84,7 @@ def canto(x,y,m=16):
     return '<path d="M%s %s H%s V%s" stroke-width="1.8"/><circle cx="%s" cy="%s" r="1.8" fill="%s" stroke="none"/>'%(x,y-m,x+m,y,x+m/2,y-m/2,INK)
 def rot_t(x,y,s,size=22): return txt(x,y,s,size,"#4A5470","Atkinson Hyperlegible")
 def cena(h,f,k,lh,lf,lhip,kind):
-    X0,Y0=104,240; top=(X0,Y0-h*k); base=(X0+f*k,Y0)
+    X0,Y0=104,250; top=(X0,Y0-h*k); base=(X0+f*k,Y0)
     b='<path d="M%s %s L%s %s L%s %s Z" fill="#DCEBFA" stroke="none"/>'%(X0,Y0,top[0],top[1],base[0],base[1])
     b+='<path d="M%s %s V%s" stroke-width="%s"/>'%(X0,Y0+0,top[1]-30,6 if kind=="poste" else 4)
     b+='<path d="M%s %s H%s" stroke-width="4"/>'%(X0-40,Y0,max(base[0]+70,X0+150))
@@ -103,11 +103,11 @@ def cena(h,f,k,lh,lf,lhip,kind):
     nome="Parede" if kind=="escada" else "Poste"
     b+=rot_t(X0,top[1]-42,nome,24)+rot_t(max(base[0]+70,X0+150)-28,Y0+28,"Chão",24)
     return b
-fig_esc=svg("0 0 360 320",cena(4,3,40,"h","3 m","5 m","escada"),"Parede vertical, chão horizontal e uma escada de 5 m apoiada na parede, com a base a 3 m dela")
+fig_esc=svg("0 0 360 340",cena(4,3,40,"h","3 m","5 m","escada"),"Parede vertical, chão horizontal e uma escada de 5 m apoiada na parede, com a base a 3 m dela")
 fig_q1=fig_tri(5,12,"5 cm","12 cm","x",9,"Triângulo retângulo com catetos de 5 cm e 12 cm e hipotenusa x")
 fig_q2=fig_tri(8,15,"8 m","x","17 m",8,"Triângulo retângulo com hipotenusa de 17 m, um cateto de 8 m e o outro cateto x")
 fig_q3=fig_tri(7,9,"7 cm","9 cm","x",13,"Triângulo retângulo com catetos de 7 cm e 9 cm e hipotenusa x")
-fig_q4=svg("0 0 360 320",cena(12,5,15,"h","5 m","13 m","poste"),"Poste vertical e chão horizontal, com um cabo de 13 m do topo do poste até um ponto do chão a 5 m da base")
+fig_q4=svg("0 0 360 340",cena(12,5,15,"h","5 m","13 m","poste"),"Poste vertical e chão horizontal, com um cabo de 13 m do topo do poste até um ponto do chão a 5 m da base")
 def terna():
     sc=10
     b=tri(30,170,3*sc,4*sc,"3","4","5",24,marker=9)

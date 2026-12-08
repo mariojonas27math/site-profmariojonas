@@ -20,13 +20,13 @@ def t_rec():
     b+=txt(115,22,"lados b, c, a",20,"#4A5470","Atkinson Hyperlegible")
     b+=tri(270,160,105,150,"b","c","h",30,marker=14)
     b+=txt(345,22,"triângulo retângulo de catetos b e c",20,"#4A5470","Atkinson Hyperlegible")
-    return svg("0 0 520 200",b,"À esquerda, um triângulo de lados b, c e a; à direita, um triângulo retângulo de catetos b e c e hipotenusa h")
+    return svg("0 0 520 214",b,"À esquerda, um triângulo de lados b, c e a; à direita, um triângulo retângulo de catetos b e c e hipotenusa h")
 fig_rec=t_rec()
 def t_prop():
-    b=tri(30,170,3*30,4*30,"3","4","5",26,marker=10)
-    b+=tri(230,170,6*30,8*30,"6","8","10",26,marker=14)
-    b+=txt(172,132,"× 2",30,INK,"Lexend")+'<path d="M140 146 H196"/><path d="M186 138 L196 146 L186 154"/>'
-    return svg("0 0 520 230",b,"Triângulo de lados 3, 4 e 5 e, multiplicando por 2, triângulo de lados 6, 8 e 10")
+    b=tri(40,185,3*25,4*25,"3","4","5",26,marker=10)
+    b+=tri(270,185,6*25,8*25,"6","8","10",26,marker=14)
+    b+=txt(200,138,"× 2",30,INK,"Lexend")+'<path d="M170 152 H226"/><path d="M216 144 L226 152 L216 160"/>'
+    return svg("0 0 520 235",b,"Triângulo de lados 3, 4 e 5 e, multiplicando por 2, triângulo de lados 6, 8 e 10")
 fig_prop=t_prop()
 def grade_ternas():
     lst=[(3,4,5),(5,12,13),(8,15,17),(7,24,25),(20,21,29),(9,40,41)]
@@ -37,8 +37,8 @@ def grade_ternas():
         sc=min(130/max(x,y), 84/min(x,y)) if False else min(120/y,80/x)
         w=y*sc; h=x*sc
         ox=c*cw+(cw-w)/2+14; base=r*(ch+30)+ch-14
-        b+=tri(round(ox,1),round(base,1),h,w,str(x),str(y),str(z),20,marker=min(10,h*0.4,w*0.4))
-    return svg("0 0 590 290",b,"Seis triângulos retângulos de lados inteiros: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25; 20, 21, 29; 9, 40, 41")
+        b+=tri(round(ox,1),round(base,1),h,w,str(x),str(y),str(z),24,marker=min(10,h*0.4,w*0.4))
+    return svg("0 0 590 312",b,"Seis triângulos retângulos de lados inteiros: 3, 4, 5; 5, 12, 13; 8, 15, 17; 7, 24, 25; 20, 21, 29; 9, 40, 41")
 fig_t6=grade_ternas()
 fig_e5=fig_tri(18,24,"18 cm","24 cm","x",0,"Triângulo retângulo com catetos de 18 cm e 24 cm e hipotenusa x")
 fig_e6=fig_tri(15,36,"15 cm","x","39 cm",0,"Triângulo retângulo com hipotenusa de 39 cm, um cateto de 15 cm e o outro cateto x")
@@ -51,7 +51,7 @@ def t_ret():
     return svg("0 0 360 245",b,"Terreno retangular de 30 m por 40 m com a diagonal d tracejada")
 fig_e7=t_ret()
 fig_alem=fig_tri(14,32.1,"14 cm","x","35 cm",0,"Triângulo retângulo com hipotenusa de 35 cm, um cateto de 14 cm e o outro cateto x")
-fig_esc=svg("0 0 360 320",cena(24,10,6.6,"h","10 m","26 m","escada"),"Parede vertical, chão horizontal e uma escada de 26 m apoiada na parede, com a base a 10 m dela")
+fig_esc=svg("0 0 360 340",cena(24,10,6.6,"h","10 m","26 m","escada"),"Parede vertical, chão horizontal e uma escada de 26 m apoiada na parede, com a base a 10 m dela")
 fig_q5=fig_tri(28,45,"28 cm","45 cm","x",0,"Triângulo retângulo com catetos de 28 cm e 45 cm e hipotenusa x")
 
 # ---------- exercício "Tente resolver" ----------
