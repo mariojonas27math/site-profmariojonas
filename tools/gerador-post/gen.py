@@ -26,11 +26,27 @@ fig_lados=svg("0 0 280 210",
  +txt(40,34,"C",24,INK,"Lexend")+txt(36,184,"A",24,INK,"Lexend")+txt(244,184,"B",24,INK,"Lexend")
  +txt(34,106,"b")+txt(148,196,"c")+txt(162,86,"a"),
  "Triângulo retângulo ABC com ângulo reto em A: a hipotenusa a é o lado BC e os catetos são b (AC) e c (AB)")
-fig_or=svg("0 0 680 170",
- '<path d="M30 140 L30 30 L150 140 Z"/><path d="M30 126 H44 V140"/><path d="M30 30 L150 140" stroke-width="6"/>'
- '<path d="M330 140 L450 140 L450 40 Z"/><path d="M450 126 H436 V140"/><path d="M330 140 L450 40" stroke-width="6"/>'
- '<path d="M560 50 L480 110 L620 130 Z"/><path d="M548.8 58.4 L557.2 69.6 L568.4 61.2"/><path d="M480 110 L620 130" stroke-width="6"/>',
- "Três triângulos retângulos em posições diferentes, com a hipotenusa destacada em traço mais grosso")
+def tri_rot(cx,cy,deg,legv=84,legh=112):
+    t=math.radians(deg); co,si=math.cos(t),math.sin(t)
+    P=[(0,0),(legh,0),(0,-legv)]  # A (ângulo reto), B, C
+    g=(sum(x for x,_ in P)/3,sum(y for _,y in P)/3)
+    def R(pt):
+        x,y=pt[0]-g[0],pt[1]-g[1]
+        return (round(cx+x*co-y*si,1),round(cy+x*si+y*co,1))
+    A,B,C=[R(q) for q in P]
+    m=14
+    def mv(Q,Pt):
+        d=math.hypot(Pt[0]-Q[0],Pt[1]-Q[1]); return ((Pt[0]-Q[0])/d*m,(Pt[1]-Q[1])/d*m)
+    u=mv(A,B); w=mv(A,C)
+    mk='<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f"/>'%(A[0]+u[0],A[1]+u[1],A[0]+u[0]+w[0],A[1]+u[1]+w[1],A[0]+w[0],A[1]+w[1])
+    body='<path d="M%s %s L%s %s L%s %s Z"/>'%(A+B+C)+mk
+    body+='<path d="M%s %s L%s %s" stroke-width="6"/>'%(B+C)
+    mx,my=(B[0]+C[0])/2,(B[1]+C[1])/2
+    dx,dy=mx-cx,my-cy; d=math.hypot(dx,dy)
+    body+=txt(round(mx+dx/d*24,1),round(my+dy/d*24+8,1),"a",28)
+    return body
+fig_or=svg("0 0 680 190",tri_rot(113,95,0)+tri_rot(340,95,90)+tri_rot(567,95,205),
+ "Três triângulos retângulos iguais em posições diferentes, com a hipotenusa a destacada em traço mais grosso")
 fig_dem=svg("0 0 270 270",
  '<path d="M110 30 L230 110 L150 230 L30 150 Z" fill="#FFFFFF"/>'
  '<path d="M30 30 L110 30 L30 150 Z" fill="#DCEBFA"/><path d="M110 30 L230 30 L230 110 Z" fill="#DCEBFA"/>'
