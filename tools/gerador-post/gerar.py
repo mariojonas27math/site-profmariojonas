@@ -19,7 +19,7 @@ PROIBIDO = re.compile(r"gr[aá]tis|gratuit|doa[cç][aã]o|\b\d+\s?º\s?ano|\b\d+
 
 # ---------------------------------------------------------------- texto
 def inline(s):
-    partes = re.split(r"(\$\$.+?\$\$|\$[^$]+?\$)", s)
+    partes = re.split(r"(\$\$.+?\$\$|\$(?:\\.|[^$\\])+?\$)", s)
     out = []
     for i, p in enumerate(partes):
         if i % 2 == 1:
@@ -33,6 +33,10 @@ def inline(s):
             p = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", p)
             p = re.sub(r"(\d) (cm²|cm³|cm|km/h|km|kg|mm|m²|m³|m|g|s|L|ml)\b(?![\w])", "\\1&nbsp;\\2", p)
             out.append(p)
+    for i in range(1, len(out), 2):
+        m = re.match(r"[,.;:?!]", out[i + 1])
+        if m and out[i].startswith("\\("):
+            out[i] = '<span style="white-space:nowrap">%s%s</span>' % (out[i], m.group(0)); out[i + 1] = out[i + 1][1:]
     return "".join(out)
 
 def slug_id(t):
@@ -68,6 +72,8 @@ def figura(spec, ctx=""):
             return figuras.fig_quad_soma(g("la", "a"), g("lb", "b"), num(g("A", 130)), num(g("B", 70)), g("ra"), g("rb"), g("rab"), 26, alt if g("alt") else None)
         if nome == "quad-dif":
             return figuras.fig_quad_dif()
+        if nome == "fitas":
+            return figuras.fig_fitas(g("l1", "75 cm"), g("l2", "1,5 m = 150 cm"), alt)
         if nome == "quad-reorg":
             return figuras.fig_sd()
     except Exception as e:  # parâmetro faltando etc.
@@ -119,7 +125,10 @@ def blocos(linhas, modo="texto"):
                 while i < len(linhas) and "$$" not in linhas[i]:
                     buf.append(linhas[i]); i += 1
                 buf.append(linhas[i].split("$$")[0])
-            out.append(conta(" ".join(x.strip() for x in buf).strip())); i += 1; continue
+            eq = " ".join(x.strip() for x in buf).strip()
+            if "aligned" in eq and "\\frac" in eq:  # respiro entre linhas com fração
+                eq = re.sub(r"\\\\(?!\[)", lambda m: "\\\\[6pt]", eq)
+            out.append(conta(eq)); i += 1; continue
         if l.startswith("@figura"):
             fecha(); out.append('<div class="figura">%s</div>' % figura(l[7:].strip())); i += 1; continue
         if l.lstrip().startswith("|"):
@@ -150,6 +159,9 @@ def bloco_diretiva(tipo, arg, corpo):
         return '<div class="dica">\n      <h3>%s</h3>\n      %s\n    </div>' % (inline(arg or "Dica"), blocos(corpo))
     if tipo == "cuidado":
         return '<div class="cuidado">\n      <h3>%s</h3>\n      %s\n    </div>' % (inline(arg or "Fique atento!"), blocos(corpo))
+    if tipo == "simulador":
+        h = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "simuladores", arg + ".html"), encoding="utf-8").read()
+        return blocos(corpo) + "\n    " + h.strip()
     AVISOS.append("bloco desconhecido: %s" % tipo)
     return blocos(corpo)
 
@@ -306,6 +318,7 @@ ICONES = {
  "triangulo": '<path d="M40 110 L40 20 L160 110 Z" fill="#DCEBFA"/><path d="M40 98 H52 V110"/>',
  "quadrados": '<rect x="60" y="14" width="64" height="38" fill="#FCE3D3"/><rect x="124" y="14" width="36" height="38" fill="#DDF1E6"/><rect x="60" y="52" width="64" height="64" fill="#FFF1C9"/><rect x="124" y="52" width="36" height="64" fill="#FCE3D3"/>',
  "grafico": '<path d="M30 20 V110 H190"/><path d="M40 100 Q90 20 140 60 T190 30" stroke="#2B59C3"/>',
+ "razao": '<rect x="40" y="30" width="70" height="28" fill="#FCE3D3"/><rect x="40" y="74" width="140" height="28" fill="#DCEBFA"/><path d="M110 74 V102"/>',
  "mais": '<path d="M110 20 V110 M65 65 H155" stroke-width="6"/>',
 }
 def cartao(fm, slug):

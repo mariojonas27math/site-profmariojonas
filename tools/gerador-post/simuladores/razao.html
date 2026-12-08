@@ -1,0 +1,11 @@
+<p class="mao nota so-tela">experimente: mude as quantidades</p>
+    <div class="sim" id="sim-razao">
+      <div class="sim-ctl">
+        <label for="raz-a">Azuis: <output id="raz-oa">2</output></label>
+        <input type="range" id="raz-a" min="1" max="24" step="1" value="2">
+        <label for="raz-b">Amarelas: <output id="raz-ob">3</output></label>
+        <input type="range" id="raz-b" min="1" max="24" step="1" value="3">
+      </div>
+      <div class="figura sim-fig"><svg id="raz-svg" viewBox="0 0 320 60" style="aspect-ratio:auto" role="img" aria-label="Barra dividida em fichas azuis e amarelas" fill="none" stroke="#1F2A44" stroke-width="1.5"><rect x="4" y="8" width="62.4" height="44" fill="#9CC3EE"/><rect x="66.4" y="8" width="62.4" height="44" fill="#9CC3EE"/><rect x="128.8" y="8" width="62.4" height="44" fill="#FFE08A"/><rect x="191.2" y="8" width="62.4" height="44" fill="#FFE08A"/><rect x="253.6" y="8" width="62.4" height="44" fill="#FFE08A"/></svg></div>
+      <div class="conta sim-out" id="raz-out" aria-live="polite">\[ \begin{aligned} \frac{\text{azuis}}{\text{amarelas}} &= \frac{2}{3} \\[6pt] \frac{\text{azuis}}{\text{total}} &= \frac{2}{5} \end{aligned} \]</div>
+    </div>

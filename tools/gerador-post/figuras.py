@@ -43,3 +43,9 @@ def fig_sd():
     f+=italico(ox+(a+b)/2,oy+c+30,"a + b")+italico(ox+a+b+16,oy+c/2+9,"a − b",anchor="start")
     f+=lab(ox+(a+b)/2,oy-14,"reorganizamos",20)
     return svg("0 0 620 %d"%(y0+a+52),f,"Quadrado de lado a com um quadrado de lado b retirado de um canto; as partes restantes se reorganizam em um retângulo de lados a + b e a − b")
+def fig_fitas(l1,l2,label):
+    x,u,h=20,150,40
+    b=txt(x+u/2,32,l1,28)+caixa(x,44,u,h,"#FCE3D3","")
+    b+=caixa(x,124,2*u,h,"#DCEBFA","")+'<path d="M%s 124 v%s"/>'%(x+u,h)
+    b+=txt(x+u,200,l2,28)+'<path d="M%s 84 V124" stroke-width="2" stroke-dasharray="6 6"/>'%(x+u)
+    return svg("0 0 340 214",b,label)

@@ -151,3 +151,4 @@ img,svg{max-width:100%}
 .tabela th .katex,.tabela td .katex{font-size:1em}
 #ter-svg{aspect-ratio:320/210}
 .mao a{color:var(--terracota);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:480px){.tabela table{font-size:14px;min-width:100%}.tabela th{font-size:12px;padding:8px 6px}.tabela td{padding:8px 6px}}
