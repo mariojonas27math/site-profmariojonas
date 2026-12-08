@@ -29,6 +29,7 @@ def inline(s):
                 out.append("\\(" + p[1:-1].strip() + "\\)")
         else:
             p = p.replace("&", "&amp;").replace("&amp;nbsp;", "&nbsp;").replace("<", "&lt;").replace(">", "&gt;")
+            p = re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", r'<a href="\2">\1</a>', p)
             p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
             p = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", p)
             p = re.sub(r"(\d) (cm²|cm³|cm|km/h|km|kg|mm|m²|m³|m|g|s|L|ml)\b(?![\w])", "\\1&nbsp;\\2", p)
@@ -74,6 +75,8 @@ def figura(spec, ctx=""):
             return figuras.fig_quad_dif()
         if nome == "fitas":
             return figuras.fig_fitas(g("l1", "75 cm"), g("l2", "1,5 m = 150 cm"), alt)
+        if nome == "ret-faixa":
+            return figuras.fig_ret_faixa(alt)
         if nome == "quad-reorg":
             return figuras.fig_sd()
     except Exception as e:  # parâmetro faltando etc.
@@ -86,7 +89,8 @@ ROMANO = re.compile(r"^(I{1,3}|IV|V)\)\s+(.*)")
 
 def tabela(linhas):
     rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in linhas if not re.match(r"^\s*\|?\s*:?-+", l)]
-    h = '<div class="tabela"><table>\n<tr>' + "".join("<th>%s</th>" % inline(c) for c in rows[0]) + "</tr>\n"
+    larga = any(len(f) > 25 for r in rows for c in r for f in re.findall(r"\$[^$]+\$", c))
+    h = '<div class="tabela%s"><table>\n<tr>' % (" larga" if larga else "") + "".join("<th>%s</th>" % inline(c) for c in rows[0]) + "</tr>\n"
     for r in rows[1:]:
         h += "<tr>"
         for c in r:

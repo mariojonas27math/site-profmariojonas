@@ -152,3 +152,5 @@ img,svg{max-width:100%}
 #ter-svg{aspect-ratio:320/210}
 .mao a{color:var(--terracota);text-decoration:underline;text-underline-offset:4px}
 @media (max-width:480px){.tabela table{font-size:14px;min-width:100%}.tabela th{font-size:12px;padding:8px 6px}.tabela td{padding:8px 6px}}
+@media screen and (max-width:640px){.tabela.larga table,.tabela.larga tbody,.tabela.larga tr,.tabela.larga td{display:block;width:100%;min-width:0}.tabela.larga tr:first-child{display:none}.tabela.larga tr{border:1px solid var(--linha);border-radius:10px;margin:0 0 10px;padding:6px 0}.tabela.larga td{border:0;padding:3px 8px}.tabela.larga td:first-child{font-weight:700}.tabela.larga td .katex{font-size:.95em}}
+@media print{.tabela.larga{column-span:all}.tabela.larga table{width:100%}}

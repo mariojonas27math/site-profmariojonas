@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatoração de expressões algébricas · Prof. Mário Jonas</title>
+<meta name="description" content="Reconheça padrões de fatoração e confira os fatores usando a propriedade distributiva.">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/print.css" media="print">
+</head>
+<body>
+<!--topo:Blog-->
+<main id="conteudo" class="post">
+  <section class="faixa">
+    <div class="cont leitura">
+      <div class="trilha"><a href="/">Blog</a> › Álgebra</div>
+      <div class="etiquetas"><span class="etq borda">Teoria e exercícios</span><span class="etq">Álgebra</span><span class="etq">Simulador</span></div>
+      <h1><span class="marca-texto">Fatoração de expressões algébricas</span></h1>
+      <p class="apoio">Métodos para reescrever polinômios como produtos de fatores.</p>
+      <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 18 min de leitura</span></div>
+    </div>
+  </section>
+
+  <div class="cont leitura">
+  <div class="pg-cols">
+
+    <h2 id="o-que-significa-fatorar">1. O que significa fatorar</h2>
+    <p>Fatorar é reescrever uma expressão como um produto que tem o mesmo valor para todos os valores das variáveis em seu domínio. Aqui, trabalharemos com polinômios de coeficientes inteiros. A fatoração ajuda a identificar a estrutura de uma expressão e pode facilitar a resolução de equações.</p>
+    <p>A propriedade distributiva permite passar de um produto para uma soma ou diferença. Na fatoração, você usa essa propriedade no sentido inverso. Para conferir, desenvolva o produto e veja se recupera a expressão inicial.</p>
+    <h2 id="fator-comum">2. Fator comum</h2>
+    <div class="definicao">
+      <span class="rotulo">Fator comum em evidência</span>
+      <p style="margin:0">Se todos os termos têm um fator comum <span style="white-space:nowrap">\(f\),</span> a distributiva garante que <span style="white-space:nowrap">\(fu+fv=f(u+v)\).</span> Dentro dos parênteses ficam os quocientes de cada termo pelo fator retirado.</p>
+    </div>
+    <p>Para retirar o maior fator monomial comum com coeficiente positivo, use o máximo divisor comum dos coeficientes em valor absoluto e, para cada variável presente em todos os termos, o menor expoente com que ela aparece.</p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 1</span>
+      <p class="enun">Fatore <span style="white-space:nowrap">\(12x^3-18x^2\).</span></p>
+    <p><strong>Resolução.</strong> O máximo divisor comum de \(12\) e \(18\) é <span style="white-space:nowrap">\(6\),</span> e a menor potência de \(x\) presente nos dois termos é <span style="white-space:nowrap">\(x^2\).</span></p>
+    <div class="conta">\[ \begin{aligned} 12x^3-18x^2 &= 6x^2\cdot 2x-6x^2\cdot 3\\ &= 6x^2(2x-3). \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> A forma fatorada é <span style="white-space:nowrap">\(6x^2(2x-3)\).</span></p>
+    </div>
+    <h2 id="agrupamento">3. Agrupamento</h2>
+    <div class="definicao">
+      <span class="rotulo">Fatoração por agrupamento</span>
+      <p style="margin:0">Agrupe termos, coloque em evidência um fator de cada grupo e verifique se surgiu um fator comum entre os grupos. A igualdade \(au+av+bu+bv=(a+b)(u+v)\) resulta de duas aplicações da distributiva.</p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 2</span>
+      <p class="enun">Fatore <span style="white-space:nowrap">\(xy+3x+2y+6\).</span></p>
+    <p><strong>Resolução.</strong> Agrupe os dois termos com \(x\) e os dois termos restantes. Os dois grupos passam a ter o fator <span style="white-space:nowrap">\(y+3\).</span></p>
+    <div class="conta">\[ \begin{aligned} xy+3x+2y+6 &= (xy+3x)+(2y+6)\\ &= x(y+3)+2(y+3)\\ &= (x+2)(y+3). \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> A forma fatorada é <span style="white-space:nowrap">\((x+2)(y+3)\).</span></p>
+    </div>
+    <h2 id="diferenca-de-quadrados">4. Diferença de quadrados</h2>
+    <div class="definicao">
+      <span class="rotulo">Diferença de quadrados</span>
+      <p style="margin:0">Para quaisquer expressões \(a\) e <span style="white-space:nowrap">\(b\),</span> vale <span style="white-space:nowrap">\(a^2-b^2=(a-b)(a+b)\).</span></p>
+    </div>
+    <p>Ao desenvolver <span style="white-space:nowrap">\((a-b)(a+b)\),</span> obtemos <span style="white-space:nowrap">\(a^2+ab-ba-b^2\).</span> Como <span style="white-space:nowrap">\(ab=ba\),</span> os termos mistos se cancelam.</p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 3</span>
+      <p class="enun">Fatore <span style="white-space:nowrap">\(9x^2-25\).</span></p>
+    <p><strong>Resolução.</strong> Identifique os quadrados de \(3x\) e de <span style="white-space:nowrap">\(5\).</span></p>
+    <div class="conta">\[ \begin{aligned} 9x^2-25 &= (3x)^2-5^2\\ &= (3x-5)(3x+5). \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> A forma fatorada é <span style="white-space:nowrap">\((3x-5)(3x+5)\).</span></p>
+    </div>
+    <h2 id="trinomio-quadrado-perfeito">5. Trinômio quadrado perfeito</h2>
+    <div class="definicao">
+      <span class="rotulo">Trinômio quadrado perfeito</span>
+      <p style="margin:0">O desenvolvimento de \((a+b)^2\) produz <span style="white-space:nowrap">\(a^2+2ab+b^2\),</span> e o de \((a-b)^2\) produz <span style="white-space:nowrap">\(a^2-2ab+b^2\).</span> No trinômio, confira os dois quadrados e o termo misto antes de aplicar a identidade.</p>
+    </div>
+    <p>Pela distributiva, \((a-b)(a-b)\) produz <span style="white-space:nowrap">\(a^2-ab-ba+b^2\).</span> Os dois produtos mistos são iguais e somam <span style="white-space:nowrap">\(-2ab\).</span> No quadrado da soma, ambos têm sinal positivo.</p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 4</span>
+      <p class="enun">Fatore <span style="white-space:nowrap">\(4x^2-12x+9\).</span></p>
+    <p><strong>Resolução.</strong> Os termos quadráticos na identidade são \((2x)^2\) e <span style="white-space:nowrap">\(3^2\).</span> O termo do meio é <span style="white-space:nowrap">\(-2\cdot 2x\cdot 3=-12x\).</span></p>
+    <div class="conta">\[ \begin{aligned} 4x^2-12x+9 &= (2x)^2-2\cdot 2x\cdot 3+3^2\\ &= (2x-3)^2. \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> A forma fatorada é <span style="white-space:nowrap">\((2x-3)^2\).</span></p>
+    </div>
+    <div class="dica">
+      <h3>Produtos notáveis</h3>
+      <p>No estudo de <a href="/posts/produtos-notaveis/">Produtos notáveis</a>, você pode conferir como a distributiva gera as identidades usadas na diferença de quadrados e no trinômio quadrado perfeito.</p>
+    </div>
+    <h2 id="trinomio-com-coeficiente-principal-igual">6. Trinômio com coeficiente principal igual a um</h2>
+    <div class="definicao">
+      <span class="rotulo">Soma e produto</span>
+      <p style="margin:0">Para fatorar \(x^2+sx+p\) como <span style="white-space:nowrap">\((x+m)(x+n)\),</span> procure \(m\) e \(n\) tais que \(m+n=s\) e <span style="white-space:nowrap">\(mn=p\).</span> Para obter fatores inteiros dessa forma, os dois números precisam ser inteiros.</p>
+    </div>
+    <p>A distributiva justifica o método.</p>
+    <div class="conta">\[ \begin{aligned} (x+m)(x+n) &= x^2+nx+mx+mn\\ &= x^2+(m+n)x+mn. \end{aligned} \]</div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 5</span>
+      <p class="enun">Fatore \(x^2+x-12\) com coeficientes inteiros.</p>
+    <p><strong>Resolução.</strong> Os números \(4\) e \(-3\) têm soma \(1\) e produto <span style="white-space:nowrap">\(-12\).</span> Use-os para separar o termo do meio e agrupar.</p>
+    <div class="conta">\[ \begin{aligned} x^2+x-12 &= x^2+4x-3x-12\\ &= x(x+4)-3(x+4)\\ &= (x+4)(x-3). \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> A forma fatorada é <span style="white-space:nowrap">\((x+4)(x-3)\).</span></p>
+    </div>
+    <h2 id="interpretacao-geometrica">7. Interpretação geométrica</h2>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 6</span>
+      <p class="enun">Para <span style="white-space:nowrap">\(x>0\),</span> um retângulo tem altura \(x\) e largura <span style="white-space:nowrap">\(x+3\).</span> Determine sua área pela soma das partes e pelo produto das dimensões.</p>
+    <p><strong>Resolução.</strong> Separe a largura em duas partes, de medidas \(x\) e <span style="white-space:nowrap">\(3\).</span> Some as áreas ou calcule diretamente o produto.</p>
+    <div class="conta">\[ \begin{aligned} x\cdot x+x\cdot 3 &= x^2+3x\\ &= x(x+3). \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> A área é \(x^2+3x\) na forma desenvolvida e \(x(x+3)\) na forma fatorada, em unidades quadradas.</p>
+    </div>
+    <div class="figura"><svg viewBox="0 0 356 272" width="356" height="272" role="img" aria-label="Retângulo de altura x e largura x mais 3, dividido em um quadrado de área x ao quadrado e um retângulo de área 3x." fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="56" y="48" width="160" height="160" fill="#FFF1C9"/><text x="136.0" y="137.6" font-family="Caveat" font-size="30" fill="#2B59C3" stroke="none" text-anchor="middle">x²</text><rect x="216" y="48" width="120" height="160" fill="#DCEBFA"/><text x="276.0" y="137.6" font-family="Caveat" font-size="30" fill="#2B59C3" stroke="none" text-anchor="middle">3x</text><text x="136.0" y="34" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">x</text><text x="276.0" y="34" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">3</text><text x="40" y="137.0" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="end">x</text><path d="M56 226 h280 M56 220 v12 M336 220 v12" stroke-width="2"/><text x="196.0" y="258" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">x + 3</text></svg></div>
+    <p>Agora experimente: varie um controle por vez e compare \(x^2+kx\) com <span style="white-space:nowrap">\(x(x+k)\).</span> Aqui, \(k\) é a largura da faixa à direita.</p>
+    <p class="mao nota so-tela">experimente: mude x e k</p>
+    <div class="sim" id="sim-fat">
+      <div class="sim-ctl">
+        <label for="fat-x">\(x\): <output id="fat-ox">4</output></label>
+        <input type="range" id="fat-x" min="1" max="10" step="1" value="4">
+        <label for="fat-k">\(k\): <output id="fat-ok">3</output></label>
+        <input type="range" id="fat-k" min="1" max="10" step="1" value="3">
+      </div>
+      <div class="figura sim-fig"><svg id="fat-svg" viewBox="0 0 320 190" style="aspect-ratio:320/190" role="img" aria-label="Retângulo formado por um quadrado de lado x e uma faixa de largura k" fill="none" stroke="#1F2A44" stroke-width="2"><rect x="80" y="10" width="91" height="91" fill="#FFF1C9"/><rect x="171" y="10" width="69" height="91" fill="#DCEBFA"/></svg></div>
+      <div class="conta sim-out" id="fat-out" aria-live="polite">\[ \begin{aligned} x^2 + kx &= 4^2 + 3 \cdot 4 = 28 \\ x(x+k) &= 4 \cdot (4+3) = 28 \end{aligned} \]</div>
+    </div>
+    <h2 id="fique-atento">8. Fique atento!</h2>
+    <div class="cuidado">
+      <h3>Fique atento!</h3>
+      <p><strong>Retirar um fator de apenas um termo.</strong> Confira se o fator escolhido divide todos os termos do grupo e escreva dentro dos parênteses o que resta de cada divisão.</p>
+    <p><strong>Trocar a diferença pela soma de quadrados.</strong> O produto \((a-b)(a+b)\) desenvolve-se em <span style="white-space:nowrap">\(a^2-b^2\).</span> Confira o sinal entre os quadrados.</p>
+    <p><strong>Conferir apenas os termos das extremidades.</strong> Em <span style="white-space:nowrap">\(x^2+5x+9\),</span> os extremos são quadrados. Com \(x\) e <span style="white-space:nowrap">\(3\),</span> o termo misto esperado para o quadrado da soma seria <span style="white-space:nowrap">\(6x\).</span></p>
+    <p><strong>Encerrar a fatoração cedo.</strong> Depois de retirar o fator comum em <span style="white-space:nowrap">\(2x^2-8=2(x^2-4)\),</span> aplique a diferença de quadrados ao fator entre parênteses. O produto final é <span style="white-space:nowrap">\(2(x-2)(x+2)\).</span></p>
+    </div>
+    <div class="tabela larga"><table>
+<tr><th><strong>Método</strong></th><th><strong>O que observar</strong></th><th><strong>Identidade</strong></th></tr>
+<tr><td>Fator comum</td><td>Fator presente em todos os termos</td><td>\(fu+fv=f(u+v)\)</td></tr>
+<tr><td>Agrupamento</td><td>Fator que se repete após agrupar</td><td>\(au+av+bu+bv=(a+b)(u+v)\)</td></tr>
+<tr><td>Diferença de quadrados</td><td>Dois quadrados separados por uma subtração</td><td>\(a^2-b^2=(a-b)(a+b)\)</td></tr>
+<tr><td>Trinômio quadrado perfeito</td><td>Dois quadrados e termo misto igual a \(\pm 2ab\)</td><td>\(a^2\pm 2ab+b^2=(a\pm b)^2\)</td></tr>
+<tr><td>Soma e produto</td><td>Coeficiente de \(x\) e termo constante em um trinômio com coeficiente principal \(1\)</td><td>\(x^2+(m+n)x+mn=(x+m)(x+n)\)</td></tr>
+</table></div>
+
+  </div>
+  </div>
+
+  <div class="cont">
+    <div class="leitura">
+      <p class="mao" style="margin:40px 0 0">agora é com você</p>
+      <h2 id="exercicio" style="margin-top:0">9. Tente resolver</h2>
+      <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+    </div>
+    <div class="exercicio" id="q1" data-certa="B">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Fator comum</span></div>
+<p>Qual é a forma fatorada de \(8x^2-12x\) com o maior fator monomial comum de coeficiente positivo?</p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(4x(2x+3)\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(4x(2x-3)\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(4x(2x-12)\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(4x^2(2-3x)\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(4x(2x+3)\)?</span> Confira o sinal do segundo termo ao desenvolver o produto.</p></template>
+<template data-tutor="B"><p>Isso! Agora me diga: Qual potência de \(x\) fez parte do fator comum?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(4x(2x-12)\)?</span> Confira o quociente de \(-12x\) pelo fator colocado em evidência.</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(4x^2(2-3x)\)?</span> Compare o menor expoente do polinômio com o expoente do fator proposto.</p></template>
+<template data-dica="1"><p>Procure o maior fator comum aos dois termos.</p></template>
+<template data-dica="2"><p>Encontre o máximo divisor comum de \(8\) e \(12\) e a menor potência de <span style="white-space:nowrap">\(x\).</span></p></template>
+<template data-dica="3"><p>Divida cada termo por \(4x\) para preencher os parênteses.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Identifique o fator comum.</span></div>
+    <div class="conta">\[ \begin{aligned} 4x \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Reescreva os termos como múltiplos de <span style="white-space:nowrap">\(4x\).</span></span></div>
+    <div class="conta">\[ \begin{aligned} 8x^2-12x &= 4x\cdot 2x-4x\cdot 3 \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Aplique a distributiva no sentido inverso.</span></div>
+    <div class="conta">\[ \begin{aligned} 4x\cdot 2x-4x\cdot 3 &= 4x(2x-3) \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> A forma fatorada é \(4x(2x-3)\) (alternativa B).</p>
+</div>
+</div>
+</div>
+
+    <div class="leitura">
+      <h2 id="questoes">10. Mais questões para praticar</h2>
+      <p>Todas com tutor e dicas. Tente sem olhar a resolução.</p>
+    </div>
+    <div class="exercicio" id="q2" data-certa="D">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 1</span></div>
+<p>Qual é a forma fatorada de <span style="white-space:nowrap">\(16y^2-49\)?</span></p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\((4y-7)^2\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\((4y+7)^2\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\((8y-7)(8y+7)\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\((4y-7)(4y+7)\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\((4y-7)^2\)?</span> Veja se o quadrado da diferença produz um termo em <span style="white-space:nowrap">\(y\).</span></p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\((4y+7)^2\)?</span> Confira o sinal do termo constante que o quadrado produz.</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\((8y-7)(8y+7)\)?</span> Calcule o quadrado de \(8y\) e compare com o primeiro termo.</p></template>
+<template data-tutor="D"><p>Isso! Agora me diga: O que acontece com os termos mistos ao desenvolver esse produto?</p></template>
+<template data-dica="1"><p>Procure uma diferença de quadrados.</p></template>
+<template data-dica="2"><p>Escreva \(16y^2\) e \(49\) como quadrados.</p></template>
+<template data-dica="3"><p>Use \(4y\) e \(7\) para montar dois binômios com sinais opostos.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Identifique o primeiro quadrado.</span></div>
+    <div class="conta">\[ \begin{aligned} 16y^2 &= (4y)^2 \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Identifique o segundo quadrado.</span></div>
+    <div class="conta">\[ \begin{aligned} 49 &= 7^2 \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Aplique a identidade da diferença de quadrados.</span></div>
+    <div class="conta">\[ \begin{aligned} 16y^2-49 &= (4y)^2-7^2 \\ &= (4y-7)(4y+7) \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> A forma fatorada é \((4y-7)(4y+7)\) (alternativa D).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q3" data-certa="A">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 2</span></div>
+<p>Qual é a forma fatorada de <span style="white-space:nowrap">\(ab-2a+5b-10\)?</span></p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\((a+5)(b-2)\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\((a-5)(b-2)\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\((a+5)(b+2)\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\((a+2)(b-5)\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Isso! Agora me diga: Qual expressão aparece como fator nos dois grupos?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\((a-5)(b-2)\)?</span> Confira o sinal do termo em \(b\) ao multiplicar por <span style="white-space:nowrap">\(-5\).</span></p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\((a+5)(b+2)\)?</span> Compare o sinal do termo em \(a\) com o da expressão original.</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\((a+2)(b-5)\)?</span> Compare o coeficiente de \(b\) produzido pelo seu primeiro fator com o do enunciado.</p></template>
+<template data-dica="1"><p>Procure um agrupamento que produza um fator repetido.</p></template>
+<template data-dica="2"><p>Agrupe os termos com \(a\) e depois os dois restantes.</p></template>
+<template data-dica="3"><p>Coloque \(a\) em evidência no primeiro grupo e \(5\) no segundo.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Separe os grupos.</span></div>
+    <div class="conta">\[ \begin{aligned} ab-2a+5b-10 &= (ab-2a)+(5b-10) \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Fatore cada grupo.</span></div>
+    <div class="conta">\[ \begin{aligned} (ab-2a)+(5b-10) &= a(b-2)+5(b-2) \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Retire o fator que aparece nos dois grupos.</span></div>
+    <div class="conta">\[ \begin{aligned} a(b-2)+5(b-2) &= (a+5)(b-2) \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> A forma fatorada é \((a+5)(b-2)\) (alternativa A).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q4" data-certa="C">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 3</span></div>
+<p>Qual produto representa <span style="white-space:nowrap">\(9t^2+24t+16\)?</span></p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\((3t-4)^2\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\((9t+4)^2\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\((3t+4)^2\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\((3t-4)(3t+4)\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\((3t-4)^2\)?</span> Qual é o sinal do termo misto no quadrado da diferença?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\((9t+4)^2\)?</span> Qual coeficiente aparece quando você eleva \(9t\) ao quadrado?</p></template>
+<template data-tutor="C"><p>Isso! Agora me diga: Qual dos três termos vem de dois produtos iguais na distributiva?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\((3t-4)(3t+4)\)?</span> Confira o que acontece com o termo misto nesse produto.</p></template>
+<template data-dica="1"><p>Investigue se o trinômio é um quadrado perfeito.</p></template>
+<template data-dica="2"><p>Identifique os termos que, elevados ao quadrado, dão \(9t^2\) e <span style="white-space:nowrap">\(16\).</span></p></template>
+<template data-dica="3"><p>Confira o termo misto \(2\cdot 3t\cdot 4\) para decidir o sinal.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Reescreva os extremos como quadrados.</span></div>
+    <div class="conta">\[ \begin{aligned} 9t^2 &= (3t)^2,\qquad 16=4^2 \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Confira o termo misto.</span></div>
+    <div class="conta">\[ \begin{aligned} 2\cdot 3t\cdot 4 &= 24t \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Aplique a identidade do quadrado da soma.</span></div>
+    <div class="conta">\[ \begin{aligned} 9t^2+24t+16 &= (3t)^2+2\cdot 3t\cdot 4+4^2 \\ &= (3t+4)^2 \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> A forma fatorada é \((3t+4)^2\) (alternativa C).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q5" data-certa="B">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 4</span></div>
+<p>Um retângulo de altura <span style="white-space:nowrap">\(x\),</span> com <span style="white-space:nowrap">\(x>0\),</span> é formado por um quadrado de lado \(x\) e uma faixa de largura <span style="white-space:nowrap">\(7\).</span> A área total é <span style="white-space:nowrap">\(x^2+7x\).</span> Qual produto escreve a área como altura vezes largura?</p>
+<div class="alts alts-1" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(x(x+7x)\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(x(x+7)\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\((x+7)^2\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(7(x+x^2)\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(x(x+7x)\)?</span> Confira se \(7x\) representa uma largura ou a área da faixa.</p></template>
+<template data-tutor="B"><p>Isso! Agora me diga: Qual fator representa a largura total?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\((x+7)^2\)?</span> Confira se a altura coincide com a largura total.</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(7(x+x^2)\)?</span> Ao desenvolver, qual coeficiente acompanha <span style="white-space:nowrap">\(x^2\)?</span></p></template>
+<template data-dica="1"><p>Relacione a fatoração ao cálculo da área do retângulo.</p></template>
+<template data-dica="2"><p>Use a altura \(x\) como fator comum.</p></template>
+<template data-dica="3"><p>Divida \(x^2\) e \(7x\) por \(x\) para obter as duas parcelas da largura.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Escreva a área do quadrado como produto.</span></div>
+    <div class="conta">\[ \begin{aligned} x^2 &= x\cdot x \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Escreva a área da faixa como produto.</span></div>
+    <div class="conta">\[ \begin{aligned} 7x &= x\cdot 7 \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Some as áreas e coloque a altura em evidência.</span></div>
+    <div class="conta">\[ \begin{aligned} x^2+7x &= x\cdot x+x\cdot 7 \\ &= x(x+7) \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> A área é \(x(x+7)\) (alternativa B).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q6" data-certa="A">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 5</span></div>
+<p>Qual é a fatoração completa de \(3x^3-3x^2-36x\) em fatores de primeiro grau com coeficientes inteiros?</p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(3x(x-4)(x+3)\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(3x(x+4)(x-3)\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(3x(x-6)(x+2)\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(3x(x-4)(x-3)\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Isso! Agora me diga: Como a soma de \(-4\) e \(3\) aparece no produto desenvolvido?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(3x(x+4)(x-3)\)?</span> Confira o sinal da soma de \(4\) e <span style="white-space:nowrap">\(-3\).</span></p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(3x(x-6)(x+2)\)?</span> Calcule a soma de \(-6\) e \(2\) e compare com o coeficiente de \(x\) no trinômio.</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(3x(x-4)(x-3)\)?</span> Confira o sinal do produto dos dois termos constantes.</p></template>
+<template data-dica="1"><p>Retire o fator comum antes de analisar o trinômio.</p></template>
+<template data-dica="2"><p>Coloque \(3x\) em evidência e procure dois inteiros cuja soma seja \(-1\) e cujo produto seja <span style="white-space:nowrap">\(-12\).</span></p></template>
+<template data-dica="3"><p>Teste \(-4\) e \(3\) nas duas condições e use os dois números para montar os fatores.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Retire o maior fator monomial comum.</span></div>
+    <div class="conta">\[ \begin{aligned} 3x^3-3x^2-36x &= 3x(x^2-x-12) \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Confira a soma e o produto dos inteiros escolhidos.</span></div>
+    <div class="conta">\[ \begin{aligned} -4+3 &= -1,\qquad (-4)\cdot 3=-12 \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Fatore o trinômio e mantenha o fator comum.</span></div>
+    <div class="conta">\[ \begin{aligned} 3x(x^2-x-12) &= 3x(x-4)(x+3) \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> A forma fatorada é \(3x(x-4)(x+3)\) (alternativa A).</p>
+</div>
+</div>
+</div>
+
+  </div>
+
+  <div class="cont leitura">
+    <h2 id="alem">11. Indo além</h2>
+    <p>A expressão \(x^2+x-12\) pode ser escrita como <span style="white-space:nowrap">\((x+4)(x-3)\).</span> Se esse produto for igual a zero, o que deve acontecer com pelo menos um dos fatores? Como você usaria essa ideia para encontrar todos os valores de \(x\) que resolvem a equação?</p>
+    <p class="mao">próximo estudo: equações do segundo grau por fatoração, em breve</p>
+
+    <p class="pdf"><a class="bt" href="/posts/fatoracao-de-expressoes-algebricas/fatoracao-de-expressoes-algebricas.pdf" download>Baixar este post em PDF</a></p>
+    <p class="so-pdf">Mais questões no Estuda: estuda.profmariojonas.com.br</p>
+    <div class="estuda">
+      <div>
+        <h2>Quer treinar mais?</h2>
+        <p>No Estuda tem questões de álgebra e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
+      </div>
+      <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
+    </div>
+  </div>
+</main>
+<!--rodape-->
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/simulador-area-fator.js" defer></script>
+<script src="/assets/exercicio.js" defer></script>
+</body>
+</html>

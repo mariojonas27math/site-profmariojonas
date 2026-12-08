@@ -49,3 +49,11 @@ def fig_fitas(l1,l2,label):
     b+=caixa(x,124,2*u,h,"#DCEBFA","")+'<path d="M%s 124 v%s"/>'%(x+u,h)
     b+=txt(x+u,200,l2,28)+'<path d="M%s 84 V124" stroke-width="2" stroke-dasharray="6 6"/>'%(x+u)
     return svg("0 0 340 214",b,label)
+def fig_ret_faixa(label):
+    x0,y0,A,K=56,48,160,120
+    b=caixa(x0,y0,A,A,"#FFF1C9","x²",30)+caixa(x0+A,y0,K,A,"#DCEBFA","3x",30)
+    b+=italico(x0+A/2,y0-14,"x")+italico(x0+A+K/2,y0-14,"3")+italico(x0-16,y0+A/2+9,"x",anchor="end")
+    y=y0+A+18
+    b+='<path d="M%s %s h%s M%s %s v12 M%s %s v12" stroke-width="2"/>'%(x0,y,A+K,x0,y-6,x0+A+K,y-6)
+    b+=italico(x0+(A+K)/2,y+32,"x + 3")
+    return svg("0 0 %d %d"%(x0+A+K+20,y+46),b,label)

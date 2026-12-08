@@ -1,0 +1,11 @@
+<p class="mao nota so-tela">experimente: mude x e k</p>
+    <div class="sim" id="sim-fat">
+      <div class="sim-ctl">
+        <label for="fat-x">\(x\): <output id="fat-ox">4</output></label>
+        <input type="range" id="fat-x" min="1" max="10" step="1" value="4">
+        <label for="fat-k">\(k\): <output id="fat-ok">3</output></label>
+        <input type="range" id="fat-k" min="1" max="10" step="1" value="3">
+      </div>
+      <div class="figura sim-fig"><svg id="fat-svg" viewBox="0 0 320 190" style="aspect-ratio:320/190" role="img" aria-label="Retângulo formado por um quadrado de lado x e uma faixa de largura k" fill="none" stroke="#1F2A44" stroke-width="2"><rect x="80" y="10" width="91" height="91" fill="#FFF1C9"/><rect x="171" y="10" width="69" height="91" fill="#DCEBFA"/></svg></div>
+      <div class="conta sim-out" id="fat-out" aria-live="polite">\[ \begin{aligned} x^2 + kx &= 4^2 + 3 \cdot 4 = 28 \\ x(x+k) &= 4 \cdot (4+3) = 28 \end{aligned} \]</div>
+    </div>
