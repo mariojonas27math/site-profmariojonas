@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ternas pitagóricas · Prof. Mário Jonas</title>
+<meta name="description" content="Ternas pitagóricas: o que são, como identificar, como construir com a fórmula de Euclides, com demonstrações, um simulador e exercícios com dicas.">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/print.css" media="print">
+</head>
+<body>
+<!--topo:Blog-->
+<main id="conteudo" class="post">
+  <section class="faixa">
+    <div class="cont leitura">
+      <div class="trilha"><a href="/">Blog</a> › Geometria</div>
+      <div class="etiquetas"><span class="etq borda">Teoria e exercícios</span><span class="etq">Simulador</span></div>
+      <h1><span class="marca-texto">Ternas pitagóricas</span></h1>
+      <p class="apoio">Como encontrar triângulos retângulos com lados de medidas inteiras: da identificação de padrões à construção de ternas.</p>
+      <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 18 min de leitura</span></div>
+    </div>
+  </section>
+
+  <div class="cont leitura">
+  <div class="pg-cols">
+
+    <h2 id="propriedade">1. Uma propriedade interessante</h2>
+    <p>No estudo do Teorema de Pitágoras, aprendemos que, em todo triângulo retângulo, o quadrado da medida da hipotenusa é igual à soma dos quadrados das medidas dos catetos. Sendo \(a\) a medida da hipotenusa e \(b\) e \(c\) as medidas dos catetos:</p>
+    <div class="conta">\[ a^2 = b^2 + c^2 \]</div>
+    <p>Entretanto, nem sempre as três medidas são números inteiros. Observe os dois triângulos a seguir, com os lados na mesma unidade de comprimento.</p>
+    <div class="figura">@@IRR@@</div>
+    <p>No primeiro, \(1^2 + 1^2 = \left(\sqrt{2}\right)^2\): a hipotenusa tem medida irracional. No segundo, \(3^2 + 4^2 = 5^2\): as três medidas são números inteiros positivos.</p>
+    <p><strong>É possível encontrar outros grupos de três números inteiros positivos que satisfaçam essa relação?</strong></p>
+
+    <h2 id="terna">2. O que é uma terna pitagórica?</h2>
+    <div class="definicao">
+      <span class="rotulo">Definição</span>
+      <p style="margin:0">Uma <strong>terna pitagórica</strong> é uma tripla \((b, c, a)\) de números inteiros positivos que satisfaz \(a^2 = b^2 + c^2\). Escrevemos os catetos primeiro e a hipotenusa por último.</p>
+    </div>
+    <p>Geometricamente, esses números são as medidas dos lados de um triângulo retângulo, com catetos \(b\) e \(c\) e hipotenusa \(a\). Essa interpretação é justificada pela recíproca do teorema, que veremos a seguir.</p>
+
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 1</span>
+      <p class="enun">Verifique se 5, 12 e 13 formam uma terna pitagórica.</p>
+      <div class="figura">@@E1@@</div>
+      <p><strong>Resolução.</strong> O maior número, 13, deve ser a hipotenusa, caso o triângulo seja retângulo. Então verificamos se \(5^2 + 12^2 = 13^2\):</p>
+      <div class="conta">\[ \begin{aligned} 5^2 + 12^2 &= 25 + 144 \\ &= 169 \\ &= 13^2 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \((5, 12, 13)\) é uma terna pitagórica.</p>
+    </div>
+
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 2</span>
+      <p class="enun">Verifique se 6, 8 e 11 formam uma terna pitagórica.</p>
+      <p><strong>Resolução.</strong> O maior número é 11. Calculamos:</p>
+      <div class="conta">\[ \begin{aligned} 6^2 + 8^2 &= 36 + 64 = 100 \\ 11^2 &= 121 \end{aligned} \]</div>
+      <p>Como \(100 \neq 121\), os números não satisfazem a relação. Não basta que as três medidas sejam inteiras: é necessário que satisfaçam a relação pitagórica.</p>
+      <p class="resposta"><strong>Resposta:</strong> \((6, 8, 11)\) não é uma terna pitagórica.</p>
+    </div>
+
+    <h2 id="reciproca">3. Como saber se uma terna forma um triângulo retângulo?</h2>
+    <p>O Teorema de Pitágoras afirma que, se um triângulo é retângulo, então suas medidas satisfazem determinada relação. Também podemos investigar a afirmação inversa.</p>
+    <div class="definicao">
+      <span class="rotulo">Recíproca do Teorema de Pitágoras</span>
+      <p style="margin:0">Se as medidas dos lados de um triângulo satisfazem \(a^2 = b^2 + c^2\), em que \(a\) é a medida do maior lado, então o triângulo é retângulo, com hipotenusa de medida \(a\).</p>
+    </div>
+    <p>A recíproca permite identificar um triângulo retângulo conhecendo apenas as medidas de seus lados, mesmo sem conhecer seus ângulos.</p>
+
+    <h3>Por que essa afirmação é verdadeira?</h3>
+    <p>Considere um triângulo de lados \(a\), \(b\) e \(c\), com \(a^2 = b^2 + c^2\). Construímos um segundo triângulo, retângulo, com catetos \(b\) e \(c\), e chamamos sua hipotenusa de \(h\).</p>
+    <div class="figura">@@REC@@</div>
+    <p>Pelo Teorema de Pitágoras, aplicado ao triângulo retângulo:</p>
+    <div class="conta">\[ h^2 = b^2 + c^2 \]</div>
+    <p>Por hipótese, \(a^2 = b^2 + c^2\). Portanto:</p>
+    <div class="conta">\[ \begin{aligned} h^2 &= a^2 \\ \sqrt{h^2} &= \sqrt{a^2} \\ |h| &= |a| \end{aligned} \]</div>
+    <p>Como \(h\) e \(a\) são medidas positivas, \(h = a\). Assim, os dois triângulos têm lados correspondentes de mesmas medidas e, pelo caso de congruência LLL (lado, lado, lado), são congruentes. Logo, o triângulo original também possui um ângulo reto.</p>
+    <p><strong>Observação.</strong> Se três números positivos satisfazem a igualdade pitagórica, eles formam um triângulo. De fato, \(a^2 = b^2 + c^2 < (b + c)^2\), logo \(a < b + c\); além disso, \(a > b\) e \(a > c\).</p>
+
+    <h2 id="proporcionalidade">4. Construindo novas ternas por proporcionalidade</h2>
+    <p>Já sabemos que \((3, 4, 5)\) é uma terna pitagórica. O que acontece se multiplicarmos os três números por 2?</p>
+    <div class="conta">\[ (3 \cdot 2,\ 4 \cdot 2,\ 5 \cdot 2) = (6,\ 8,\ 10) \]</div>
+    <div class="conta">\[ 6^2 + 8^2 = 36 + 64 = 100 = 10^2 \]</div>
+    <div class="figura">@@PROP@@</div>
+    <p>Os triângulos são semelhantes, com razão de semelhança 2. Podemos repetir o procedimento com outros fatores inteiros positivos.</p>
+    <div class="tabela"><table>
+      <tr><th>Fator</th><th>\(b\)</th><th>\(c\)</th><th>\(a\)</th></tr>
+      <tr><td>1</td><td>3</td><td>4</td><td>5</td></tr>
+      <tr><td>2</td><td>6</td><td>8</td><td>10</td></tr>
+      <tr><td>3</td><td>9</td><td>12</td><td>15</td></tr>
+      <tr><td>4</td><td>12</td><td>16</td><td>20</td></tr>
+      <tr><td>5</td><td>15</td><td>20</td><td>25</td></tr>
+      <tr><td>6</td><td>18</td><td>24</td><td>30</td></tr>
+      <tr><td>7</td><td>21</td><td>28</td><td>35</td></tr>
+      <tr><td>8</td><td>24</td><td>32</td><td>40</td></tr>
+    </table></div>
+    <h3>Demonstrando a propriedade</h3>
+    <p>Seja \((b, c, a)\) uma terna pitagórica, ou seja, \(b^2 + c^2 = a^2\). Multiplicando os dois membros por \(k^2\), com \(k\) inteiro positivo:</p>
+    <div class="conta">\[ \begin{aligned} k^2 (b^2 + c^2) &= k^2 a^2 \\ k^2 b^2 + k^2 c^2 &= k^2 a^2 \\ (kb)^2 + (kc)^2 &= (ka)^2 \end{aligned} \]</div>
+    <p>Como \(kb\), \(kc\) e \(ka\) são inteiros positivos, \((kb, kc, ka)\) também é uma terna pitagórica. A partir de uma única terna obtemos infinitas outras, que correspondem a uma família de triângulos retângulos semelhantes.</p>
+
+    <h2 id="primitivas">5. Ternas pitagóricas primitivas</h2>
+    <p>Observe as ternas \((3, 4, 5)\), \((6, 8, 10)\), \((9, 12, 15)\) e \((12, 16, 20)\). As três últimas se obtêm multiplicando a primeira por um mesmo inteiro positivo.</p>
+    <div class="definicao">
+      <span class="rotulo">Definição</span>
+      <p style="margin:0">Uma terna pitagórica \((b, c, a)\) é <strong>primitiva</strong> quando o máximo divisor comum de seus três elementos é 1:</p>
+      <div class="conta">\[ \mathrm{MDC}(b, c, a) = 1 \]</div>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 3</span>
+      <p class="enun">Classifique as ternas da tabela em primitivas ou não primitivas.</p>
+      <div class="tabela"><table>
+        <tr><th>Terna</th><th>MDC</th><th>Classificação</th></tr>
+        <tr><td>(3, 4, 5)</td><td>1</td><td class="ok">Primitiva</td></tr>
+        <tr><td>(5, 12, 13)</td><td>1</td><td class="ok">Primitiva</td></tr>
+        <tr><td>(6, 8, 10)</td><td>2</td><td class="nao">Não primitiva</td></tr>
+        <tr><td>(8, 15, 17)</td><td>1</td><td class="ok">Primitiva</td></tr>
+        <tr><td>(9, 12, 15)</td><td>3</td><td class="nao">Não primitiva</td></tr>
+        <tr><td>(7, 24, 25)</td><td>1</td><td class="ok">Primitiva</td></tr>
+        <tr><td>(15, 20, 25)</td><td>5</td><td class="nao">Não primitiva</td></tr>
+        <tr><td>(20, 21, 29)</td><td>1</td><td class="ok">Primitiva</td></tr>
+      </table></div>
+    </div>
+    <p>Toda terna não primitiva se obtém multiplicando uma terna primitiva por um inteiro maior que 1. Por exemplo, \(\mathrm{MDC}(30, 40, 50) = 10\) e, dividindo os três elementos por 10:</p>
+    <div class="conta">\[ \left( \frac{30}{10},\ \frac{40}{10},\ \frac{50}{10} \right) = (3,\ 4,\ 5) \]</div>
+
+    <h2 id="euclides">6. Como construir ternas sem tentativas?</h2>
+    <p>Multiplicar \((3, 4, 5)\) por um inteiro nunca nos dará, por exemplo, \((5, 12, 13)\). Precisamos de um método mais abrangente.</p>
+    <div class="definicao">
+      <span class="rotulo">Fórmula de Euclides</span>
+      <p style="margin:0">Sejam \(m\) e \(n\) inteiros positivos com \(m > n\). Os números abaixo formam uma terna pitagórica:</p>
+      <div class="conta">\[ \begin{aligned} b &= m^2 - n^2 \\ c &= 2mn \\ a &= m^2 + n^2 \end{aligned} \]</div>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 4</span>
+      <p class="enun">Obtenha a terna pitagórica para \(m = 3\) e \(n = 2\).</p>
+      <p><strong>Resolução.</strong> Calculando \(b\), \(c\) e \(a\):</p>
+      <div class="conta">\[ \begin{aligned} b &= 3^2 - 2^2 = 9 - 4 = 5 \\ c &= 2 \cdot 3 \cdot 2 = 12 \\ a &= 3^2 + 2^2 = 9 + 4 = 13 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> a terna é \((5, 12, 13)\).</p>
+    </div>
+
+    <h2 id="demonstracao">7. Demonstrando a fórmula de Euclides</h2>
+    <p>Não basta conhecer as expressões: precisamos entender por que elas sempre funcionam. Devemos verificar que \(b^2 + c^2 = a^2\). Substituindo \(b\) e \(c\):</p>
+    <div class="conta">\[ \begin{aligned} b^2 + c^2 &= (m^2 - n^2)^2 + (2mn)^2 \\ &= m^4 - 2m^2 n^2 + n^4 + 4m^2 n^2 \\ &= m^4 + 2m^2 n^2 + n^4 \\ &= (m^2 + n^2)^2 \end{aligned} \]</div>
+    <p>Na segunda linha desenvolvemos o quadrado da diferença; na quarta, reconhecemos o quadrado da soma. Como \(a = m^2 + n^2\), concluímos que \(b^2 + c^2 = a^2\). Além disso, como \(m\) e \(n\) são inteiros positivos e \(m > n\), as três expressões são inteiros positivos.</p>
+    <p>Essa demonstração mostra a ligação entre geometria e álgebra, em especial com os produtos notáveis e a fatoração.</p>
+
+    <h2 id="investigando">8. Investigando os resultados</h2>
+    <p>Vamos escolher valores de \(m\) e \(n\) e observar os resultados.</p>
+    <div class="tabela"><table>
+      <tr><th>\(m\)</th><th>\(n\)</th><th>\(b = m^2 - n^2\)</th><th>\(c = 2mn\)</th><th>\(a = m^2 + n^2\)</th><th>Primitiva?</th></tr>
+      <tr><td>2</td><td>1</td><td>3</td><td>4</td><td>5</td><td class="ok">Sim</td></tr>
+      <tr><td>3</td><td>1</td><td>8</td><td>6</td><td>10</td><td class="nao">Não</td></tr>
+      <tr><td>3</td><td>2</td><td>5</td><td>12</td><td>13</td><td class="ok">Sim</td></tr>
+      <tr><td>4</td><td>1</td><td>15</td><td>8</td><td>17</td><td class="ok">Sim</td></tr>
+      <tr><td>4</td><td>2</td><td>12</td><td>16</td><td>20</td><td class="nao">Não</td></tr>
+      <tr><td>4</td><td>3</td><td>7</td><td>24</td><td>25</td><td class="ok">Sim</td></tr>
+      <tr><td>5</td><td>1</td><td>24</td><td>10</td><td>26</td><td class="nao">Não</td></tr>
+      <tr><td>5</td><td>2</td><td>21</td><td>20</td><td>29</td><td class="ok">Sim</td></tr>
+      <tr><td>5</td><td>3</td><td>16</td><td>30</td><td>34</td><td class="nao">Não</td></tr>
+      <tr><td>5</td><td>4</td><td>9</td><td>40</td><td>41</td><td class="ok">Sim</td></tr>
+    </table></div>
+    <p>A fórmula de Euclides nem sempre produz ternas primitivas. Para que a terna seja primitiva, é necessário e suficiente que:</p>
+    <ul>
+      <li>\(m\) e \(n\) sejam primos entre si, isto é, \(\mathrm{MDC}(m, n) = 1\);</li>
+      <li>\(m\) e \(n\) tenham paridades diferentes: um é par e o outro é ímpar.</li>
+    </ul>
+    <p>Com \(m > n > 0\), essas condições geram todas as ternas primitivas, a menos da ordem dos catetos, e toda terna não primitiva é múltipla de uma delas. A demonstração completa usa propriedades de divisibilidade e fica para um aprofundamento em teoria dos números.</p>
+    <p>Agora experimente você: escolha \(m\) e \(n\) e veja a terna, a conferência e a classificação.</p>
+    <p class="mao nota so-tela">experimente: mude m e n</p>
+    <div class="sim" id="sim-ter">
+      <div class="sim-ctl">
+        <label for="sm">\(m\): <output id="om">3</output></label>
+        <input type="range" id="sm" min="2" max="12" step="1" value="3">
+        <label for="sn">\(n\): <output id="on">2</output></label>
+        <input type="range" id="sn" min="1" max="2" step="1" value="2">
+      </div>
+      <div class="figura sim-fig"><svg id="ter-svg" viewBox="0 0 320 210" role="img" aria-label="Triângulo retângulo cujos lados são a terna gerada pela fórmula de Euclides" fill="none"></svg></div>
+      <div class="conta sim-out" id="ter-out" aria-live="polite"></div>
+    </div>
+
+    <h2 id="algumas">9. Algumas ternas pitagóricas</h2>
+    <p>Algumas ternas aparecem com frequência em problemas de geometria. Conhecê-las ajuda a reconhecer relações entre as medidas dos lados.</p>
+    <div class="figura">@@T6@@</div>
+    <div class="tabela"><table>
+      <tr><th>\(b\)</th><th>\(c\)</th><th>\(a\)</th><th>Verificação</th></tr>
+      <tr><td>3</td><td>4</td><td>5</td><td>\(9 + 16 = 25\)</td></tr>
+      <tr><td>5</td><td>12</td><td>13</td><td>\(25 + 144 = 169\)</td></tr>
+      <tr><td>8</td><td>15</td><td>17</td><td>\(64 + 225 = 289\)</td></tr>
+      <tr><td>7</td><td>24</td><td>25</td><td>\(49 + 576 = 625\)</td></tr>
+      <tr><td>20</td><td>21</td><td>29</td><td>\(400 + 441 = 841\)</td></tr>
+      <tr><td>9</td><td>40</td><td>41</td><td>\(81 + 1600 = 1681\)</td></tr>
+    </table></div>
+    <p>Não é necessário memorizar todas. O mais importante é entender suas propriedades e reconhecer a proporcionalidade entre elas.</p>
+
+    <h2 id="aplicacoes">10. Aplicações das ternas pitagóricas</h2>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 5</span>
+      <p class="enun">Os catetos de um triângulo retângulo medem 18&nbsp;cm e 24&nbsp;cm. Determine a medida da hipotenusa.</p>
+      <div class="figura">@@E5@@</div>
+      <p><strong>Resolução.</strong> Observe que \(18 = 3 \cdot 6\) e \(24 = 4 \cdot 6\). Como \((3, 4, 5)\) é uma terna pitagórica, multiplicamos seus elementos por 6:</p>
+      <div class="conta">\[ (3,\ 4,\ 5) \cdot 6 = (18,\ 24,\ 30) \]</div>
+      <p>Logo, \(x = 5 \cdot 6 = 30\).</p>
+      <p class="resposta"><strong>Resposta:</strong> a hipotenusa mede 30&nbsp;cm.</p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 6</span>
+      <p class="enun">A hipotenusa de um triângulo retângulo mede 39&nbsp;cm e um dos catetos mede 15&nbsp;cm. Determine a medida do outro cateto.</p>
+      <div class="figura">@@E6@@</div>
+      <p><strong>Resolução.</strong> Observe que \(15 = 5 \cdot 3\) e \(39 = 13 \cdot 3\). Reconhecemos a terna \((5, 12, 13)\). Multiplicando por 3:</p>
+      <div class="conta">\[ (5,\ 12,\ 13) \cdot 3 = (15,\ 36,\ 39) \]</div>
+      <p>Logo, \(x = 12 \cdot 3 = 36\).</p>
+      <p class="resposta"><strong>Resposta:</strong> o outro cateto mede 36&nbsp;cm.</p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 7</span>
+      <p class="enun">Um terreno retangular tem 30&nbsp;m de largura e 40&nbsp;m de comprimento. Para conferir as dimensões, um profissional vai medir a diagonal. Qual deve ser a medida dessa diagonal?</p>
+      <div class="figura">@@E7@@</div>
+      <p><strong>Resolução.</strong> A diagonal divide o retângulo em dois triângulos retângulos congruentes, de catetos 30&nbsp;m e 40&nbsp;m. Como \(30 = 3 \cdot 10\) e \(40 = 4 \cdot 10\), usamos a terna \((3, 4, 5)\):</p>
+      <div class="conta">\[ d = 5 \cdot 10 = 50 \]</div>
+      <p class="resposta"><strong>Resposta:</strong> a diagonal deve medir 50&nbsp;m.</p>
+    </div>
+
+    <div class="cuidado">
+      <h3>11. Fique atento!</h3>
+      <p><strong>Lados inteiros não garantem um triângulo retângulo.</strong> É preciso verificar se os números satisfazem a relação pitagórica.</p>
+      <p><strong>Nem todo triângulo retângulo tem lados inteiros.</strong> Com catetos 2 e 3, a hipotenusa é \(a = \sqrt{2^2 + 3^2} = \sqrt{13}\), e os lados não formam uma terna.</p>
+      <p><strong>Na proporcionalidade, multiplique ou divida os três elementos pelo mesmo fator.</strong> Dividir uma terna só produz outra terna se os três resultados continuarem inteiros positivos.</p>
+    </div>
+
+  </div>
+  </div>
+
+  <div class="cont">
+    <div class="leitura">
+      <p class="mao" style="margin:40px 0 0">agora é com você</p>
+      <h2 id="exercicio" style="margin-top:0">12. Tente resolver</h2>
+      <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+    </div>
+    @@ESC@@
+    <div class="leitura">
+      <h2 id="questoes">13. Mais questões para praticar</h2>
+      <p>Sete questões, todas com tutor e dicas. Tente sem olhar a resolução.</p>
+    </div>
+    @@Q@@
+  </div>
+
+  <div class="cont leitura">
+    <h2 id="alem">14. Indo além</h2>
+    <p>Vimos que a proporcionalidade entre os lados de triângulos retângulos facilita o uso do Teorema de Pitágoras. Será que dá para aproveitar essa ideia mesmo quando os lados <strong>não</strong> formam uma terna?</p>
+    <p>Considere um triângulo retângulo de hipotenusa 35&nbsp;cm e um cateto de 14&nbsp;cm.</p>
+    <div class="figura">@@ALEM@@</div>
+    <p>Precisamos mesmo calcular \(35^2\) e \(14^2\) para achar o outro cateto? Existe um jeito de simplificar essas contas com proporcionalidade, semelhança de triângulos e produtos notáveis.</p>
+    <p class="mao">próximo estudo: simplificando o Teorema de Pitágoras, em breve</p>
+
+    <p class="pdf"><a class="bt" href="/posts/ternas-pitagoricas/ternas-pitagoricas.pdf" download>Baixar este post em PDF</a></p>
+    <p class="so-pdf">Mais questões no Estuda: estuda.profmariojonas.com.br</p>
+    <div class="estuda">
+      <div>
+        <h2>Quer treinar mais?</h2>
+        <p>No Estuda tem questões de Pitágoras e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
+      </div>
+      <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
+    </div>
+  </div>
+</main>
+<!--rodape-->
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/simulador-ternas.js" defer></script>
+<script src="/assets/exercicio.js" defer></script>
+</body>
+</html>

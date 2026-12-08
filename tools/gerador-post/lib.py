@@ -1,0 +1,137 @@
+import re, math
+ALTS1={"q5"}
+INK="#1F2A44"
+def svg(vb, body, label, w=None, extra=""):
+    w = w or int(vb.split()[2]); h=int(vb.split()[3])
+    return ('<svg viewBox="%s" width="%d" height="%d" role="img" aria-label="%s" fill="none" stroke="%s" '
+            'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">%s</svg>') % (vb,w,h,label,INK,body)
+def txt(x,y,s,size=26,color="#2B59C3",fam="Caveat",anchor="middle"):
+    return '<text x="%s" y="%s" font-family="%s" font-size="%s" fill="%s" stroke="none" text-anchor="%s">%s</text>'%(x,y,fam,size,color,anchor,s)
+def tri(ox,base,v,h,lv,lh,lhyp,size=24,thick=False,marker=14):
+    A=(ox,base);C=(ox,base-v);B=(ox+h,base)
+    b='<path d="M%s %s L%s %s L%s %s Z" fill="#DCEBFA"/>'%(A[0],A[1],C[0],C[1],B[0],B[1])
+    b+='<path d="M%s %s H%s V%s"/>'%(ox,base-marker,ox+marker,base)
+    L=math.hypot(v,h); mx,my=ox+h/2,base-v/2
+    nx,ny=v/L,-h/L
+    b+=txt(ox-10,base-v/2+8,lv,size,anchor="end")
+    b+=txt(ox+h/2,base+size+4,lh,size)
+    b+=txt(round(mx+nx*(size*0.8)+ (6 if True else 0),1),round(my+ny*(size*0.8)+6,1),lhyp,size)
+    return b
+# ---- figuras
+fig_class=svg("0 0 640 190",
+ '<path d="M30 140 L110 20 L190 140 Z"/><path d="M250 140 L250 30 L390 140 Z"/><path d="M250 126 H264 V140"/><path d="M450 140 L500 90 L620 140 Z"/>'
+ +txt(110,172,"acutângulo",20,"#4A5470","Atkinson Hyperlegible")+txt(320,172,"retângulo",20,"#4A5470","Atkinson Hyperlegible")+txt(535,172,"obtusângulo",20,"#4A5470","Atkinson Hyperlegible"),
+ "Três triângulos: um acutângulo, um retângulo e um obtusângulo",None)
+fig_lados=svg("0 0 280 210",
+ '<path d="M60 160 L60 40 L230 160 Z"/><path d="M60 146 H74 V160"/>'
+ +txt(40,34,"C",24,INK,"Lexend")+txt(36,184,"A",24,INK,"Lexend")+txt(244,184,"B",24,INK,"Lexend")
+ +txt(32,106,"b",30)+txt(148,200,"c",30)+txt(166,84,"a",30),
+ "Triângulo retângulo ABC com ângulo reto em A: a hipotenusa a é o lado BC e os catetos são b (AC) e c (AB)")
+def tri_rot(cx,cy,deg,legv=84,legh=112):
+    t=math.radians(deg); co,si=math.cos(t),math.sin(t)
+    P=[(0,0),(legh,0),(0,-legv)]  # A (ângulo reto), B, C
+    g=(sum(x for x,_ in P)/3,sum(y for _,y in P)/3)
+    def R(pt):
+        x,y=pt[0]-g[0],pt[1]-g[1]
+        return (round(cx+x*co-y*si,1),round(cy+x*si+y*co,1))
+    A,B,C=[R(q) for q in P]
+    m=14
+    def mv(Q,Pt):
+        d=math.hypot(Pt[0]-Q[0],Pt[1]-Q[1]); return ((Pt[0]-Q[0])/d*m,(Pt[1]-Q[1])/d*m)
+    u=mv(A,B); w=mv(A,C)
+    mk='<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f"/>'%(A[0]+u[0],A[1]+u[1],A[0]+u[0]+w[0],A[1]+u[1]+w[1],A[0]+w[0],A[1]+w[1])
+    body='<path d="M%s %s L%s %s L%s %s Z" fill="#DCEBFA"/>'%(A+B+C)+mk
+    body+='<path d="M%s %s L%s %s" stroke-width="6"/>'%(B+C)
+    mx,my=(B[0]+C[0])/2,(B[1]+C[1])/2
+    dx,dy=mx-cx,my-cy; d=math.hypot(dx,dy)
+    body+=txt(round(mx+dx/d*24,1),round(my+dy/d*24+8,1),"a",28)
+    return body
+fig_or=svg("0 0 680 190",tri_rot(113,95,0)+tri_rot(340,95,90)+tri_rot(567,95,205),
+ "Três triângulos retângulos iguais em posições diferentes, com a hipotenusa a destacada em traço mais grosso")
+fig_dem=svg("-14 -6 300 294",
+ '<path d="M110 30 L230 110 L150 230 L30 150 Z" fill="#FFFFFF"/>'
+ '<path d="M30 30 L110 30 L30 150 Z" fill="#DCEBFA"/><path d="M110 30 L230 30 L230 110 Z" fill="#DCEBFA"/>'
+ '<path d="M230 110 L230 230 L150 230 Z" fill="#DCEBFA"/><path d="M30 150 L150 230 L30 230 Z" fill="#DCEBFA"/>'
+ '<path d="M30 30 H230 V230 H30 Z"/><path d="M110 30 L230 110 L150 230 L30 150 Z"/>'
+ +txt(130,138,"a²",34)+txt(70,22,"c",28)+txt(170,22,"b",28)+txt(246,74,"c",28)+txt(246,176,"b",28)
+ +txt(90,254,"b",28)+txt(190,254,"c",28)+txt(14,94,"b",28)+txt(14,194,"c",28)+txt(178,58,"a",28),
+ "Quadrado de lado b mais c, formado por quatro triângulos retângulos iguais e um quadrado central de lado a")
+def fig_tri(v,h,lv,lh,lhyp,sc,label):
+    sc=min(190/h,130/v); ox=round(70+(190-h*sc)/2,1)
+    return svg("0 0 300 215", tri(ox,172,v*sc,h*sc,lv,lh,lhyp,size=30), label)
+fig_e1=fig_tri(6,8,"6 cm","8 cm","x",14,"Triângulo retângulo com catetos de 6 cm e 8 cm e hipotenusa x")
+fig_e2=fig_tri(9,12,"9 cm","x","15 cm",10.5,"Triângulo retângulo com hipotenusa de 15 cm, um cateto de 9 cm e o outro cateto x")
+fig_e3=fig_tri(4,6,"4 cm","6 cm","x",20,"Triângulo retângulo com catetos de 4 cm e 6 cm e hipotenusa x")
+def seta(x,y,ux,uy):
+    # ponta de seta em (x,y) apontando na direção (ux,uy)
+    nx,ny=-uy,ux; L,W=11,4.5
+    return '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s" stroke="none"/>'%(x,y,x-ux*L+nx*W,y-uy*L+ny*W,x-ux*L-nx*W,y-uy*L-ny*W,INK)
+def dim(P,Q,off,label,lx,ly,rot=False,size=30):
+    # cota com setas e traços de chamada; off = deslocamento (positivo = para a direita de P->Q)
+    dx,dy=Q[0]-P[0],Q[1]-P[1]; L=math.hypot(dx,dy); ux,uy=dx/L,dy/L; nx,ny=-uy,ux
+    sg=1 if off>=0 else -1
+    P2=(P[0]+nx*off,P[1]+ny*off); Q2=(Q[0]+nx*off,Q[1]+ny*off)
+    b='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="1.5"/><path d="M%.1f %.1f L%.1f %.1f" stroke-width="1.5"/>'%(P[0]+nx*sg*5,P[1]+ny*sg*5,P2[0]+nx*sg*8,P2[1]+ny*sg*8,Q[0]+nx*sg*5,Q[1]+ny*sg*5,Q2[0]+nx*sg*8,Q2[1]+ny*sg*8)
+    b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="1.8"/>'%(P2[0]+ux*8,P2[1]+uy*8,Q2[0]-ux*8,Q2[1]-uy*8)
+    b+=seta(P2[0],P2[1],-ux,-uy)+seta(Q2[0],Q2[1],ux,uy)
+    if rot:
+        ang=math.degrees(math.atan2(dy,dx)); mx,my=(P2[0]+Q2[0])/2+lx,(P2[1]+Q2[1])/2+ly
+        b+='<g transform="rotate(%.1f %.1f %.1f)">%s</g>'%(ang,mx,my,txt(round(mx,1),round(my,1),label,size))
+    else:
+        b+=txt(round((P2[0]+Q2[0])/2+lx,1),round((P2[1]+Q2[1])/2+ly,1),label,size)
+    return b
+def canto(x,y,m=16):
+    return '<path d="M%s %s H%s V%s" stroke-width="1.8"/><circle cx="%s" cy="%s" r="1.8" fill="%s" stroke="none"/>'%(x,y-m,x+m,y,x+m/2,y-m/2,INK)
+def rot_t(x,y,s,size=22): return txt(x,y,s,size,"#4A5470","Atkinson Hyperlegible")
+def cena(h,f,k,lh,lf,lhip,kind):
+    X0,Y0=104,240; top=(X0,Y0-h*k); base=(X0+f*k,Y0)
+    b='<path d="M%s %s L%s %s L%s %s Z" fill="#DCEBFA" stroke="none"/>'%(X0,Y0,top[0],top[1],base[0],base[1])
+    b+='<path d="M%s %s V%s" stroke-width="%s"/>'%(X0,Y0+0,top[1]-30,6 if kind=="poste" else 4)
+    b+='<path d="M%s %s H%s" stroke-width="4"/>'%(X0-40,Y0,max(base[0]+70,X0+150))
+    if kind=="escada":
+        dx,dy=base[0]-top[0],base[1]-top[1]; L=math.hypot(dx,dy); ux,uy=dx/L,dy/L; nx,ny=-uy,ux
+        for sg in (-1,1): b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="3"/>'%(top[0]+nx*5*sg,top[1]+ny*5*sg,base[0]+nx*5*sg,base[1]+ny*5*sg)
+        for t in [i/9 for i in range(1,9)]:
+            cx,cy=top[0]+dx*t,top[1]+dy*t
+            b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="2"/>'%(cx-nx*5,cy-ny*5,cx+nx*5,cy+ny*5)
+    else:
+        b+='<path d="M%s %s L%s %s" stroke-width="3.5"/>'%(top[0],top[1],base[0],base[1])
+    b+=canto(X0,Y0)
+    b+=dim((X0,Y0),top,-40,lh,-22,10)                       # altura (à esquerda)
+    b+=dim((X0,Y0),base,38,lf,0,34)                         # base (abaixo)
+    b+=dim(top,base,-34,lhip,0,-10,rot=True)                # hipotenusa (acima/direita)
+    nome="Parede" if kind=="escada" else "Poste"
+    b+=rot_t(X0,top[1]-42,nome,24)+rot_t(max(base[0]+70,X0+150)-28,Y0+28,"Chão",24)
+    return b
+fig_esc=svg("0 0 360 320",cena(4,3,40,"h","3 m","5 m","escada"),"Parede vertical, chão horizontal e uma escada de 5 m apoiada na parede, com a base a 3 m dela")
+fig_q1=fig_tri(5,12,"5 cm","12 cm","x",9,"Triângulo retângulo com catetos de 5 cm e 12 cm e hipotenusa x")
+fig_q2=fig_tri(8,15,"8 m","x","17 m",8,"Triângulo retângulo com hipotenusa de 17 m, um cateto de 8 m e o outro cateto x")
+fig_q3=fig_tri(7,9,"7 cm","9 cm","x",13,"Triângulo retângulo com catetos de 7 cm e 9 cm e hipotenusa x")
+fig_q4=svg("0 0 360 320",cena(12,5,15,"h","5 m","13 m","poste"),"Poste vertical e chão horizontal, com um cabo de 13 m do topo do poste até um ponto do chão a 5 m da base")
+def terna():
+    sc=10
+    b=tri(30,170,3*sc,4*sc,"3","4","5",24,marker=9)
+    b+=tri(150,170,5*sc,12*sc,"5","12","13",26,marker=12)
+    b+=tri(340,170,8*sc,15*sc,"8","15","17",26,marker=14)
+    return svg("0 0 540 215",b,"Três triângulos retângulos com lados inteiros: 3, 4 e 5; 5, 12 e 13; 8, 15 e 17")
+fig_terna=terna()
+
+def opts(lst):
+    return "".join('<button class="alt" data-alt="%s"><b>%s</b><span>%s</span></button>'%(l,l,t) for l,t in lst)
+def tpl(kind,key,html): return '<template data-%s="%s"><p>%s</p></template>'%(kind,key,html)
+def card(id_,certa,tag,enun,fig,alts,tutor,dicas,res,resp):
+    h='<div class="exercicio" id="%s" data-certa="%s">\n<div class="questao">\n<div class="etiquetas"><span class="etq menta">%s</span></div>\n<p>%s</p>\n'%(id_,certa,tag,enun)
+    if fig: h+='<div class="figura" style="margin:12px 0">%s</div>\n'%fig
+    h+='<div class="alts%s" role="group" aria-label="Alternativas">%s</div>\n'%(" alts-1" if id_ in ALTS1 else "",opts(alts))
+    h+='<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>\n<div class="retorno" aria-live="polite"></div>\n'
+    for l,t in tutor.items(): h+=tpl("tutor",l,t)+"\n"
+    for i,t in enumerate(dicas,1): h+=tpl("dica",str(i),t)+"\n"
+    h+='</div>\n<div class="resolucao">\n<span class="rotulo">Resolução</span>\n<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>\n<div data-aberta hidden>\n%s\n<p class="resposta"><strong>Resposta:</strong> %s</p>\n</div>\n</div>\n</div>\n'%(res,resp)
+    return h
+def passo(n,t): return '<div class="passo"><span class="num">%s)</span><span>%s</span></div>'%(n,t)
+def conta(t): return '<div class="conta">\\[ %s \\]</div>'%t
+OU=r"\ \text{ ou }\ "
+def sqrt_block(var,val_sq,root_tex,root_val):
+    pass
+
+# ---- exercício da escada

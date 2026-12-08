@@ -90,3 +90,10 @@
   .questao .figura svg{width:50%!important}
   .questao .figura svg[viewBox$=" 320"]{width:68%!important}
 }
+@media print{
+  .tabela{margin:6pt 0;break-inside:avoid}
+  .tabela table{font-size:8.6pt}
+  .tabela th{font-size:7.6pt;padding:3pt 4pt}
+  .tabela td{padding:2.2pt 4pt}
+}
+@media print{ .cont:has(#alem){break-before:page} }
