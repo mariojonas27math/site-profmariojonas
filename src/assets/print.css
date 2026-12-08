@@ -19,54 +19,59 @@
   .autor{margin-top:4pt;font-size:8.5pt}
   .faixa::after{content:"profmariojonas.com.br";display:block;margin-top:3pt;font-size:8pt;color:#4A5470}
 
-  /* teoria + exemplos em 2 colunas */
+  /* seções 1 a 5 em 2 colunas: lê-se a da esquerda inteira, depois a da direita */
   .leitura{max-width:none;margin:0}
-  .pg-linha{display:grid;grid-template-columns:1fr 1fr;column-gap:12pt;align-items:start;break-inside:avoid;margin-bottom:6pt}
+  .pg-cols{column-count:2;column-gap:14pt;column-fill:balance;font-size:9.4pt;line-height:1.32}
   .faixa .leitura{display:block}
-  .post h2,.leitura>h2{margin:9pt 0 5pt;break-after:avoid}
-  .leitura>h2:first-child{margin-top:0}
-  .leitura p{margin:0 0 5pt;orphans:2;widows:2}
-  .figura{margin:4pt 0}
-  .figura svg{width:50%;height:auto}
-  .exemplo .figura svg{width:38%}
-  .definicao,.exemplo,.cuidado,.dica,.figura{break-inside:avoid}
-  .definicao{margin:6pt 0;padding:7pt 9pt}
-  .exemplo{margin:5pt 0;padding:7pt 9pt;border-radius:9pt}
-  .exemplo .enun{margin-bottom:4pt}
-  .passo{margin:4pt 0 2pt}
-  .conta{margin:1pt 0 4pt;overflow:visible}
-  .conta .katex-display{margin:2pt 0}
+  .post h2,.leitura>h2{margin:8pt 0 4pt;break-after:avoid}
+  .pg-cols>h2:first-child{margin-top:0}
+  .pg-cols h2{font-size:12pt;break-after:avoid}
+  .leitura p{margin:0 0 4pt;orphans:2;widows:2}
+  .figura{margin:3pt 0;break-inside:avoid}
+  .figura svg{width:62%;height:auto}
+  .pg-cols .figura svg{width:70%}
+  .definicao,.exemplo,.cuidado,.dica,.figura,.sim{break-inside:avoid}
+  .definicao{margin:5pt 0;padding:5pt 8pt}
+  .exemplo{margin:5pt 0;padding:5pt 8pt;border-radius:9pt}
+  .exemplo .enun{margin-bottom:3pt}
+  .exemplo .figura svg{width:58%}
+  .passo{margin:3pt 0 1pt}
+  .conta{margin:1pt 0 3pt;overflow:visible}
+  .conta .katex-display{margin:1pt 0}
   .katex{font-size:1.04em}
   .resposta{margin-top:4pt;padding-top:3pt}
-  .pg-linha{font-size:9.6pt;line-height:1.32}
-  .pg-linha .figura svg{width:40%}
-  .pg-linha .exemplo .figura svg{width:30%}
-  .pg-linha .nota{display:none}
-  .pg-linha h2{font-size:12pt;margin:6pt 0 4pt}
-  .pg-linha .definicao,.pg-linha .exemplo{padding:5pt 8pt;margin:4pt 0}
-  .pg-linha .passo{margin:3pt 0 1pt}
-  .pg-linha .conta .katex-display{margin:1pt 0}
-  .dica{margin:6pt 0;padding:7pt 9pt}
-  .dica h3{font-size:10.5pt;margin-bottom:2pt}
-  .cuidado{margin:6pt 0;padding:8pt 10pt}
-  .cuidado h3{font-size:10.5pt}
-  .nota{margin:2pt 0 5pt;transform:none;font-size:12pt}
+  .cuidado,.dica{margin:5pt 0;padding:6pt 9pt}
+  .cuidado h3,.dica h3{font-size:10.5pt;margin-bottom:2pt}
+  .nota,.so-tela{display:none}
+  .sim{border:1px solid #CFC6B6;padding:5pt 8pt;margin:4pt 0}
+  .sim-ctl{display:none}
+  .sim-fig svg{width:80%;max-width:none}
+  .sim-leg{font-size:8pt;gap:8pt}
+  .sim-out{margin-top:2pt;padding-top:2pt}
 
   /* exercício: questão | resolução, lado a lado */
   .cont>.leitura:first-child+*{}
   .cont>.leitura{margin-top:6pt}
-  .post>.cont:not(.leitura)>.leitura:first-child{break-before:page;margin-top:0}
   .mao,.cont>.leitura h2{break-after:avoid}
   .cont>.leitura p.mao{margin:6pt 0 0!important}
   .cont>.leitura h2{margin-top:0!important;font-size:15pt}
   .exercicio{display:grid;grid-template-columns:1fr 1fr;gap:10pt;max-width:none;margin:5pt 0 0;break-inside:avoid}
-  .questao,.resolucao{padding:8pt 10pt;border-radius:9pt;break-inside:avoid}
-  .questao .figura svg{width:78%}
+  .questao,.resolucao{padding:6pt 9pt;border-radius:9pt;break-inside:avoid}
+  .questao .figura svg{width:46%}
   .alts{gap:4pt 6pt;margin:6pt 0 0}
-  .alt{min-height:0;padding:6pt 10pt;font-size:12pt;border-radius:7pt}
-  .questao,.resolucao{font-size:12pt;line-height:1.45}
-  .exercicio .passo{margin:7pt 0 3pt}
-  .exercicio .conta{margin:3pt 0 7pt}
+  .alt{min-height:0;padding:4pt 8pt;font-size:10pt;border-radius:7pt}
+  .questao,.resolucao{font-size:10pt;line-height:1.35}
+  .exercicio .passo{margin:3pt 0 1pt}
+  .exercicio .conta{margin:1pt 0 3pt}
+  .exercicio .conta .katex-display{margin:0}
+  .alts.alts-1{grid-template-columns:1fr}
+  .pg-cols .exercicio{grid-template-columns:1fr;gap:6pt}
+  .pg-cols .exercicio .questao,.pg-cols .exercicio .resolucao{font-size:9.4pt}
+  .cont>.leitura:has(+ .exercicio){break-after:avoid}
+  .quebra-col{break-before:column;margin-top:0!important}
+  .exercicio{margin:3pt 0 0!important;gap:8pt}
+  .questao .figura{margin:2pt 0!important}
+  .questao .figura svg{width:40%}
   .alt.certa{border-color:#2F7D52;background:#DDF1E6}
   .resolucao [data-aberta]{display:block!important}
   .cont>.leitura:last-child{margin-top:8pt}

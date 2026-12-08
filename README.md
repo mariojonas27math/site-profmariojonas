@@ -13,4 +13,4 @@ Para gerar/atualizar o PDF de um post (precisa de Python + Playwright, rode no c
     node build.js && python3 tools/gerar_pdf.py <pasta-do-post>
 
 O PDF é salvo em `src/posts/<pasta>/<pasta>.pdf`; faça commit dele junto com o post.
-Cada post precisa dos blocos `pg-linha` / `pg-teoria` / `pg-exemplos` / `pg-ex2` (veja o post de Pitágoras) para o PDF ficar em duas colunas.
+O texto das seções 1 a 5 fica dentro de `<div class="pg-cols">` (veja o post de Pitágoras e `tools/gerador-post/`) para o PDF ficar em duas colunas.

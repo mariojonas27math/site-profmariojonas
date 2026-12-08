@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teorema de Pitágoras · Prof. Mário Jonas</title>
+<meta name="description" content="Teorema de Pitágoras: a ideia, a demonstração, exemplos resolvidos, um simulador e exercícios com dicas.">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/print.css" media="print">
+</head>
+<body>
+<!--topo:Blog-->
+<main id="conteudo" class="post">
+  <section class="faixa">
+    <div class="cont leitura">
+      <div class="trilha"><a href="/">Blog</a> › Geometria</div>
+      <div class="etiquetas"><span class="etq borda">Teoria e exercícios</span><span class="etq">Simulador</span></div>
+      <h1><span class="marca-texto">Teorema de Pitágoras</span></h1>
+      <p class="apoio">Uma relação fundamental entre as medidas dos lados de um triângulo retângulo.</p>
+      <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 12 min de leitura</span></div>
+    </div>
+  </section>
+
+  <div class="cont leitura">
+  <div class="pg-cols">
+
+    <h2 id="triangulo">1. O triângulo retângulo</h2>
+    <p>Um triângulo é um polígono formado por três lados, três vértices e três ângulos internos. Quanto aos ângulos internos, ele é <strong>acutângulo</strong> quando os três ângulos são agudos (menores que 90°); <strong>retângulo</strong> quando possui um ângulo reto (igual a 90°); e <strong>obtusângulo</strong> quando possui um ângulo obtuso (maior que 90° e menor que 180°).</p>
+    <div class="figura">@@CLASS@@</div>
+    <div class="definicao">
+      <span class="rotulo">Definição</span>
+      <p style="margin:0">Denomina-se <strong>triângulo retângulo</strong> todo triângulo que possui um ângulo interno reto. Como a soma dos ângulos internos de um triângulo é 180°, os outros dois ângulos são agudos e complementares, isto é, suas medidas somam 90°.</p>
+    </div>
+
+    <h2 id="lados">2. Os lados de um triângulo retângulo</h2>
+    <p>Os lados recebem nomes específicos de acordo com suas posições em relação ao ângulo reto.</p>
+    <div class="figura">@@LADOS@@</div>
+    <p><strong>Hipotenusa:</strong> lado oposto ao ângulo reto. É o lado de maior comprimento. Na figura, sua medida é \(a\).</p>
+    <p><strong>Catetos:</strong> os dois lados que formam o ângulo reto. Na figura, suas medidas são \(b\) e \(c\).</p>
+    <p>A identificação da hipotenusa e dos catetos não depende da orientação do triângulo. Nas figuras abaixo, a hipotenusa é o lado destacado com traço mais espesso.</p>
+    <div class="figura">@@OR@@</div>
+
+    <h2 id="teorema">3. O Teorema de Pitágoras</h2>
+    <p>O Teorema de Pitágoras estabelece uma relação entre as medidas dos três lados de qualquer triângulo retângulo.</p>
+    <div class="definicao">
+      <span class="rotulo">Teorema de Pitágoras</span>
+      <p style="margin:0">Em todo triângulo retângulo, o quadrado da medida da hipotenusa é igual à soma dos quadrados das medidas dos catetos. Sendo \(a\) a hipotenusa e \(b\) e \(c\) os catetos:</p>
+      <div class="conta">\[ a^2 = b^2 + c^2 \]</div>
+    </div>
+    <p>Geometricamente, a área do quadrado construído sobre a hipotenusa é igual à soma das áreas dos quadrados construídos sobre os catetos. Mexa nos catetos e veja isso acontecer:</p>
+    <p class="mao nota so-tela">experimente: mude b e c</p>
+    <div class="sim" id="sim">
+      <div class="sim-ctl">
+        <label for="sb">Cateto \(b\): <output id="ob">3</output></label>
+        <input type="range" id="sb" min="2" max="12" step="1" value="3">
+        <label for="sc">Cateto \(c\): <output id="oc">4</output></label>
+        <input type="range" id="sc" min="2" max="12" step="1" value="4">
+      </div>
+      <div class="figura sim-fig"><svg id="sim-svg" viewBox="0 0 100 100" role="img" aria-label="Triângulo retângulo com um quadrado construído sobre cada lado" fill="none"></svg></div>
+      <div class="sim-leg"><span><i class="sw sw-b"></i>área sobre \(b\)</span><span><i class="sw sw-c"></i>área sobre \(c\)</span><span><i class="sw sw-a"></i>área sobre \(a\)</span></div>
+      <div class="conta sim-out" id="sim-out" aria-live="polite"></div>
+    </div>
+    <p>As letras que representam as medidas dos lados podem variar. A relação depende da identificação correta da hipotenusa e dos catetos, e não das letras escolhidas.</p>
+
+    <h2 id="demonstracao">4. Demonstração do Teorema de Pitágoras</h2>
+    <p>Consideremos quatro triângulos retângulos congruentes, de catetos \(b\) e \(c\) e hipotenusas \(a\). Podemos organizá-los de modo a formar um quadrado de lado \(b + c\).</p>
+    <div class="figura">@@DEM@@</div>
+    <p>A região central tem quatro lados de medida \(a\), pois cada um é a hipotenusa de um dos triângulos. Em cada vértice da região central, o ângulo interno e os dois ângulos agudos adjacentes formam um ângulo raso. Como os dois ângulos agudos são complementares, o ângulo interno central mede 90°. Portanto, a região central é um quadrado.</p>
+    <div class="exemplo">
+      <div class="passo"><span class="num">I)</span><span><strong>Quadrado maior.</strong> Seu lado mede \(b + c\), logo:</span></div>
+      <div class="conta">\[ A = (b + c)^2 \]</div>
+      <div class="passo"><span class="num">II)</span><span><strong>Quatro triângulos.</strong> Cada um tem área \(\dfrac{bc}{2}\); juntos:</span></div>
+      <div class="conta">\[ 4 \cdot \frac{bc}{2} = 2bc \]</div>
+      <div class="passo"><span class="num">III)</span><span><strong>Quadrado central.</strong> Seu lado mede \(a\), logo:</span></div>
+      <div class="conta">\[ A_c = a^2 \]</div>
+      <div class="passo"><span class="num">IV)</span><span><strong>Relacionando as áreas.</strong> A área do quadrado maior é a soma das áreas dos quatro triângulos com a do quadrado central. Desenvolvendo o produto notável e subtraindo \(2bc\) de ambos os membros:</span></div>
+      <div class="conta">\[ \begin{aligned} (b + c)^2 &= 2bc + a^2 \\ b^2 + 2bc + c^2 &= 2bc + a^2 \\ b^2 + c^2 &= a^2 \end{aligned} \]</div>
+      <p class="resposta"><strong>Portanto,</strong> \(a^2 = b^2 + c^2\). Está demonstrado o Teorema de Pitágoras.</p>
+    </div>
+
+    <h2 id="aplicacoes">5. Aplicações do Teorema de Pitágoras</h2>
+    <p>Conhecendo as medidas de dois lados de um triângulo retângulo, podemos determinar a medida do terceiro, desde que os valores sejam compatíveis com a existência do triângulo.</p>
+
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 1</span>
+      <p class="enun">Os catetos de um triângulo retângulo medem 6&nbsp;cm e 8&nbsp;cm. Determine a medida da hipotenusa.</p>
+      <div class="figura">@@E1@@</div>
+      <p><strong>Resolução.</strong> A hipotenusa é \(a = x\), com \(b = 6\) e \(c = 8\). Aplicando o teorema:</p>
+      <div class="conta">\[ \begin{aligned} x^2 &= 6^2 + 8^2 \\ &= 36 + 64 \\ &= 100 \\ \sqrt{x^2} &= \sqrt{100} \\ |x| &= 10 \\ x &= -10 \ \text{ ou } \ x = 10 \end{aligned} \]</div>
+      <p>Como \(x\) é uma medida de comprimento, \(x > 0\) e a solução negativa não convém.</p>
+      <p class="resposta"><strong>Resposta:</strong> a hipotenusa mede 10&nbsp;cm.</p>
+    </div>
+
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 2</span>
+      <p class="enun">Um triângulo retângulo possui hipotenusa de 15&nbsp;cm e um cateto de 9&nbsp;cm. Determine a medida do outro cateto.</p>
+      <div class="figura">@@E2@@</div>
+      <p><strong>Resolução.</strong> Agora \(a = 15\), \(b = 9\) e \(c = x\). Aplicando o teorema:</p>
+      <div class="conta">\[ \begin{aligned} 15^2 &= 9^2 + x^2 \\ 225 &= 81 + x^2 \\ x^2 &= 225 - 81 \\ x^2 &= 144 \\ \sqrt{x^2} &= \sqrt{144} \\ |x| &= 12 \\ x &= -12 \ \text{ ou } \ x = 12 \end{aligned} \]</div>
+      <p>Como \(x > 0\), concluímos que \(x = 12\).</p>
+      <p class="resposta"><strong>Resposta:</strong> o outro cateto mede 12&nbsp;cm.</p>
+    </div>
+
+    <div class="dica">
+      <h3>Dica: fuja da conta grande</h3>
+      <p style="margin:0 0 6px">Em vez de calcular \(15^2 - 9^2 = 225 - 81\), use a diferença de quadrados, \(a^2 - b^2 = (a - b)(a + b)\):</p>
+      <div class="conta">\[ x^2 = 15^2 - 9^2 = (15 - 9)(15 + 9) = 6 \cdot 24 = 144 \]</div>
+      <p style="margin:0">Com números maiores, essa conta de cabeça economiza tempo. <span class="mao">em breve: um post só sobre produtos notáveis</span></p>
+    </div>
+
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 3</span>
+      <p class="enun">Determine a medida da hipotenusa de um triângulo retângulo cujos catetos medem 4&nbsp;cm e 6&nbsp;cm.</p>
+      <div class="figura">@@E3@@</div>
+      <p><strong>Resolução.</strong> A hipotenusa é \(a = x\), com \(b = 4\) e \(c = 6\). Aplicando o teorema:</p>
+      <div class="conta">\[ \begin{aligned} x^2 &= 4^2 + 6^2 \\ &= 16 + 36 \\ &= 52 \\ \sqrt{x^2} &= \sqrt{52} \\ |x| &= \sqrt{4 \cdot 13} = 2\sqrt{13} \\ x &= -2\sqrt{13} \ \text{ ou } \ x = 2\sqrt{13} \end{aligned} \]</div>
+      <p>Como \(x > 0\), a solução negativa não convém.</p>
+      <p class="resposta"><strong>Resposta:</strong> a hipotenusa mede \(2\sqrt{13}\)&nbsp;cm.</p>
+    </div>
+    <p>Nem sempre o teorema resulta em um número inteiro. Quando obtemos uma raiz irracional, podemos mantê-la na forma exata, evitando aproximações desnecessárias.</p>
+
+    <div class="cuidado">
+      <h3>6. Fique atento!</h3>
+      <p style="margin:0 0 8px">Antes de aplicar o teorema, verifique se o triângulo é retângulo. Identifique corretamente a hipotenusa e os catetos: a hipotenusa é sempre o lado oposto ao ângulo reto.</p>
+      <p style="margin:0 0 6px">Outro cuidado está na propriedade da radiciação:</p>
+      <div class="conta">\[ \sqrt{x^2} = |x|, \quad x \in \mathbb{R} \]</div>
+      <p style="margin:0">Não podemos afirmar, em geral, que a raiz quadrada do quadrado de um número é o próprio número. Mas, quando \(x\) é o comprimento de um lado de um triângulo, sabemos que \(x > 0\). Nesse contexto, \(\sqrt{x^2} = x\).</p>
+    </div>
+
+    <!-- 7. EXERCÍCIO INTERATIVO -->
+    <p class="mao quebra-col" style="margin:40px 0 0">agora é com você</p>
+    <h2 id="exercicio" style="margin-top:0">7. Tente resolver</h2>
+    <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+    @@ESC@@
+  </div>
+  </div>
+
+  <!-- 8. QUESTÕES -->
+  <div class="cont">
+    <div class="leitura">
+      <h2 id="questoes">8. Agora é com você!</h2>
+      <p>Cinco questões, todas com tutor e dicas. Tente sem olhar a resolução.</p>
+    </div>
+    @@Q@@
+  </div>
+
+  <div class="cont leitura">
+    <h2 id="alem">9. Indo além</h2>
+    <p>Ao longo deste material, encontramos triângulos retângulos cujos três lados têm medidas inteiras. Por exemplo:</p>
+    <div class="figura">@@TERNA@@</div>
+    <p>As triplas de números inteiros positivos \((b, c, a)\) que satisfazem \(a^2 = b^2 + c^2\) são chamadas de <strong>ternas pitagóricas</strong>. Será que existem infinitas? É possível construí-las sem testar valor por valor? Como usá-las para resolver problemas mais rápido?</p>
+    <p class="mao">próximo estudo: ternas pitagóricas, em breve</p>
+
+    <p class="pdf"><a class="bt" href="/posts/teorema-de-pitagoras/teorema-de-pitagoras.pdf" download>Baixar este post em PDF</a></p>
+    <p class="so-pdf">Mais questões no Estuda: estuda.profmariojonas.com.br</p>
+    <div class="estuda">
+      <div>
+        <h2>Quer treinar mais?</h2>
+        <p>No Estuda tem questões de Pitágoras e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
+      </div>
+      <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
+    </div>
+  </div>
+</main>
+<!--rodape-->
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/simulador.js" defer></script>
+<script src="/assets/exercicio.js" defer></script>
+</body>
+</html>

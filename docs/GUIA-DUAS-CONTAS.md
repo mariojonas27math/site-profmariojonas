@@ -49,15 +49,19 @@ Mesmo princípio: a central grava as teorias do banco em `~/Claude-Compartilhado
 
 ## Como criar um post (para qualquer conta)
 1. `git pull` no repositório do site; `npm install` (primeira vez).
-2. Copiar `src/posts/teorema-de-pitagoras/` para `src/posts/<novo-slug>/` e trocar o conteúdo, mantendo a estrutura: faixa do título → duas colunas (`pg-linha` com dois `pg-col`) → exercício → botão PDF → chamada para o Estuda.
+2. Copiar `src/posts/teorema-de-pitagoras/` para `src/posts/<novo-slug>/` e trocar o conteúdo, mantendo a estrutura: faixa do título → `<div class="pg-cols">` (CSS em duas colunas, seções 1 a 5 e "Fique atento") → exercício interativo → "Agora é com você" (5 questões) → "Indo além" → botão PDF → chamada para o Estuda. O post de Pitágoras é gerado por `tools/gerador-post/` (`gen.py` + `post.tpl.html`): para um post novo, copie essa pasta, troque o texto, as figuras e as questões e rode `python3 gen.py`. Scripts no fim da página: `/assets/katex/katex.min.js`, `/assets/simulador.js` (só se o post tiver simulador) e `/assets/exercicio.js`.
 3. Incluir o card do post em `src/index.html`.
 4. `node build.js && python3 tools/gerar_pdf.py <novo-slug> && node build.js`.
-5. Conferir o PDF (2 páginas) e `git add`, `commit`, `push`.
+5. Conferir o PDF (hoje 5 páginas) e `git add`, `commit`, `push`.
 
 ## Decisões de conteúdo já tomadas
-- Título com gancho (pergunta ou promessa curta), não "assunto: subtítulo".
+- Título formal e direto (ex.: "Teorema de Pitágoras"), com uma frase de apoio embaixo. O gancho de pergunta foi descartado pelo professor.
 - Exemplos: rótulo só "Exemplo 1", "Exemplo 2". O enunciado já diz o que se pede.
 - Rigor: ao tirar raiz de `x² = k`, mostrar `√(x²) = √k`, `|x| = n`, `x = −n ou x = n`, e depois discutir o domínio (medida → positivo).
 - Cada post tem uma **dica** que puxa outro post (ex.: diferença de quadrados → post de produtos notáveis). Só vira link quando o post de destino existir.
-- Layout do PDF: coluna esquerda lê-se inteira, depois a direita. Teoria + Exemplo 1 à esquerda; Exemplo 2 + dica + cuidado à direita; exercício e resolução na página 2.
+- Layout do PDF: duas colunas por CSS (`.pg-cols`); a coluna esquerda lê-se inteira, depois a direita. Questões em cartões (enunciado à esquerda, resolução à direita).
+- Letras: hipotenusa `a`, catetos `b` e `c` (ângulo reto em A; a = BC, b = AC, c = AB).
+- Exercícios sempre de múltipla escolha, com 3 dicas, tutor por alternativa errada e resolução (I, II, III, "Resposta: ... (alternativa X)").
+- Sem indicação de ano/série nos posts.
+- Simulador interativo quando fizer sentido (Pitágoras tem um: `src/assets/simulador.js`).
 - Layout, cores e fontes do site estão aprovados (modelo Ilustrada 3). Não mudar.

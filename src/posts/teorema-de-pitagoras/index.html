@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sabe dois lados? Então você já sabe o terceiro · Prof. Mário Jonas</title>
-<meta name="description" content="Teorema de Pitágoras explicado passo a passo: a ideia, dois exemplos resolvidos e um exercício com dicas.">
+<title>Teorema de Pitágoras · Prof. Mário Jonas</title>
+<meta name="description" content="Teorema de Pitágoras: a ideia, a demonstração, exemplos resolvidos, um simulador e exercícios com dicas.">
 <meta name="theme-color" content="#FFFCF6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
@@ -17,164 +17,306 @@
   <section class="faixa">
     <div class="cont leitura">
       <div class="trilha"><a href="/">Blog</a> › Geometria</div>
-      <div class="etiquetas"><span class="etq borda">Teoria e exercício</span><span class="etq">9º ano</span></div>
-      <h1>Sabe dois lados? Então você já sabe <span class="marca-texto">o terceiro</span></h1>
-      <p class="apoio">Teorema de Pitágoras: a regra que relaciona os três lados de um triângulo retângulo. Eu mostro a ideia, resolvo dois exemplos, dou uma dica de ouro e deixo um exercício para você.</p>
-      <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 6 min de leitura</span></div>
+      <div class="etiquetas"><span class="etq borda">Teoria e exercícios</span><span class="etq">Simulador</span></div>
+      <h1><span class="marca-texto">Teorema de Pitágoras</span></h1>
+      <p class="apoio">Uma relação fundamental entre as medidas dos lados de um triângulo retângulo.</p>
+      <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 12 min de leitura</span></div>
     </div>
   </section>
 
   <div class="cont leitura">
+  <div class="pg-cols">
 
-    <!-- 1. TEORIA -->
-    <div class="pg-linha">
-    <div class="pg-col">
-    <h2 id="ideia">A ideia</h2>
-    <p>Triângulo retângulo é o que tem um ângulo reto, de 90°. Os lados têm nomes:</p>
-    <p>a <strong>hipotenusa</strong> é o lado de frente para o ângulo reto, e é sempre o maior lado; os outros dois são os <strong>catetos</strong>.</p>
-
-    <div class="figura">
-      <svg viewBox="0 0 260 200" width="260" height="200" role="img" aria-label="Triângulo retângulo com catetos b (vertical) e c (horizontal) e hipotenusa a" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M60 160 L60 40 L220 160 Z"/><path d="M60 146 H74 V160"/>
-        <g font-family="Caveat" font-size="28" fill="#2B59C3" stroke="none">
-          <text x="36" y="108">b</text><text x="134" y="190">c</text><text x="144" y="92">a</text>
-        </g>
-      </svg>
+    <h2 id="triangulo">1. O triângulo retângulo</h2>
+    <p>Um triângulo é um polígono formado por três lados, três vértices e três ângulos internos. Quanto aos ângulos internos, ele é <strong>acutângulo</strong> quando os três ângulos são agudos (menores que 90°); <strong>retângulo</strong> quando possui um ângulo reto (igual a 90°); e <strong>obtusângulo</strong> quando possui um ângulo obtuso (maior que 90° e menor que 180°).</p>
+    <div class="figura"><svg viewBox="0 0 640 190" width="640" height="190" role="img" aria-label="Três triângulos: um acutângulo, um retângulo e um obtusângulo" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 140 L110 20 L190 140 Z"/><path d="M250 140 L250 30 L390 140 Z"/><path d="M250 126 H264 V140"/><path d="M450 140 L500 90 L620 140 Z"/><text x="110" y="172" font-family="Atkinson Hyperlegible" font-size="20" fill="#4A5470" stroke="none" text-anchor="middle">acutângulo</text><text x="320" y="172" font-family="Atkinson Hyperlegible" font-size="20" fill="#4A5470" stroke="none" text-anchor="middle">retângulo</text><text x="535" y="172" font-family="Atkinson Hyperlegible" font-size="20" fill="#4A5470" stroke="none" text-anchor="middle">obtusângulo</text></svg></div>
+    <div class="definicao">
+      <span class="rotulo">Definição</span>
+      <p style="margin:0">Denomina-se <strong>triângulo retângulo</strong> todo triângulo que possui um ângulo interno reto. Como a soma dos ângulos internos de um triângulo é 180°, os outros dois ângulos são agudos e complementares, isto é, suas medidas somam 90°.</p>
     </div>
 
+    <h2 id="lados">2. Os lados de um triângulo retângulo</h2>
+    <p>Os lados recebem nomes específicos de acordo com suas posições em relação ao ângulo reto.</p>
+    <div class="figura"><svg viewBox="0 0 280 210" width="280" height="210" role="img" aria-label="Triângulo retângulo ABC com ângulo reto em A: a hipotenusa a é o lado BC e os catetos são b (AC) e c (AB)" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160 L60 40 L230 160 Z"/><path d="M60 146 H74 V160"/><text x="40" y="34" font-family="Lexend" font-size="24" fill="#1F2A44" stroke="none" text-anchor="middle">C</text><text x="36" y="184" font-family="Lexend" font-size="24" fill="#1F2A44" stroke="none" text-anchor="middle">A</text><text x="244" y="184" font-family="Lexend" font-size="24" fill="#1F2A44" stroke="none" text-anchor="middle">B</text><text x="34" y="106" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">b</text><text x="148" y="196" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">c</text><text x="162" y="86" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">a</text></svg></div>
+    <p><strong>Hipotenusa:</strong> lado oposto ao ângulo reto. É o lado de maior comprimento. Na figura, sua medida é \(a\).</p>
+    <p><strong>Catetos:</strong> os dois lados que formam o ângulo reto. Na figura, suas medidas são \(b\) e \(c\).</p>
+    <p>A identificação da hipotenusa e dos catetos não depende da orientação do triângulo. Nas figuras abaixo, a hipotenusa é o lado destacado com traço mais espesso.</p>
+    <div class="figura"><svg viewBox="0 0 680 170" width="680" height="170" role="img" aria-label="Três triângulos retângulos em posições diferentes, com a hipotenusa destacada em traço mais grosso" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 140 L30 30 L150 140 Z"/><path d="M30 126 H44 V140"/><path d="M30 30 L150 140" stroke-width="6"/><path d="M330 140 L450 140 L450 40 Z"/><path d="M450 126 H436 V140"/><path d="M330 140 L450 40" stroke-width="6"/><path d="M560 50 L480 110 L620 130 Z"/><path d="M548.8 58.4 L557.2 69.6 L568.4 61.2"/><path d="M480 110 L620 130" stroke-width="6"/></svg></div>
+
+    <h2 id="teorema">3. O Teorema de Pitágoras</h2>
+    <p>O Teorema de Pitágoras estabelece uma relação entre as medidas dos três lados de qualquer triângulo retângulo.</p>
     <div class="definicao">
       <span class="rotulo">Teorema de Pitágoras</span>
-      <p style="margin:0">Em todo triângulo retângulo, o quadrado da hipotenusa é igual à soma dos quadrados dos catetos:</p>
+      <p style="margin:0">Em todo triângulo retângulo, o quadrado da medida da hipotenusa é igual à soma dos quadrados das medidas dos catetos. Sendo \(a\) a hipotenusa e \(b\) e \(c\) os catetos:</p>
       <div class="conta">\[ a^2 = b^2 + c^2 \]</div>
-      <p style="margin:0">em que \(a\) é a hipotenusa e \(b\) e \(c\) são os catetos.</p>
     </div>
-    <p class="mao nota">antes de qualquer conta: marque quem é a hipotenusa!</p>
+    <p>Geometricamente, a área do quadrado construído sobre a hipotenusa é igual à soma das áreas dos quadrados construídos sobre os catetos. Mexa nos catetos e veja isso acontecer:</p>
+    <p class="mao nota so-tela">experimente: mude b e c</p>
+    <div class="sim" id="sim">
+      <div class="sim-ctl">
+        <label for="sb">Cateto \(b\): <output id="ob">3</output></label>
+        <input type="range" id="sb" min="2" max="12" step="1" value="3">
+        <label for="sc">Cateto \(c\): <output id="oc">4</output></label>
+        <input type="range" id="sc" min="2" max="12" step="1" value="4">
+      </div>
+      <div class="figura sim-fig"><svg id="sim-svg" viewBox="0 0 100 100" role="img" aria-label="Triângulo retângulo com um quadrado construído sobre cada lado" fill="none"></svg></div>
+      <div class="sim-leg"><span><i class="sw sw-b"></i>área sobre \(b\)</span><span><i class="sw sw-c"></i>área sobre \(c\)</span><span><i class="sw sw-a"></i>área sobre \(a\)</span></div>
+      <div class="conta sim-out" id="sim-out" aria-live="polite"></div>
+    </div>
+    <p>As letras que representam as medidas dos lados podem variar. A relação depende da identificação correta da hipotenusa e dos catetos, e não das letras escolhidas.</p>
 
+    <h2 id="demonstracao">4. Demonstração do Teorema de Pitágoras</h2>
+    <p>Consideremos quatro triângulos retângulos congruentes, de catetos \(b\) e \(c\) e hipotenusas \(a\). Podemos organizá-los de modo a formar um quadrado de lado \(b + c\).</p>
+    <div class="figura"><svg viewBox="0 0 270 270" width="270" height="270" role="img" aria-label="Quadrado de lado b mais c, formado por quatro triângulos retângulos iguais e um quadrado central de lado a" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M110 30 L230 110 L150 230 L30 150 Z" fill="#FFFFFF"/><path d="M30 30 L110 30 L30 150 Z" fill="#DCEBFA"/><path d="M110 30 L230 30 L230 110 Z" fill="#DCEBFA"/><path d="M230 110 L230 230 L150 230 Z" fill="#DCEBFA"/><path d="M30 150 L150 230 L30 230 Z" fill="#DCEBFA"/><path d="M30 30 H230 V230 H30 Z"/><path d="M110 30 L230 110 L150 230 L30 150 Z"/><text x="130" y="138" font-family="Caveat" font-size="34" fill="#2B59C3" stroke="none" text-anchor="middle">a²</text><text x="70" y="22" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">c</text><text x="170" y="22" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">b</text><text x="246" y="74" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">c</text><text x="246" y="176" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">b</text><text x="90" y="254" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">b</text><text x="190" y="254" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">c</text><text x="14" y="94" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">b</text><text x="14" y="194" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">c</text><text x="178" y="58" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">a</text></svg></div>
+    <p>A região central tem quatro lados de medida \(a\), pois cada um é a hipotenusa de um dos triângulos. Em cada vértice da região central, o ângulo interno e os dois ângulos agudos adjacentes formam um ângulo raso. Como os dois ângulos agudos são complementares, o ângulo interno central mede 90°. Portanto, a região central é um quadrado.</p>
+    <div class="exemplo">
+      <div class="passo"><span class="num">I)</span><span><strong>Quadrado maior.</strong> Seu lado mede \(b + c\), logo:</span></div>
+      <div class="conta">\[ A = (b + c)^2 \]</div>
+      <div class="passo"><span class="num">II)</span><span><strong>Quatro triângulos.</strong> Cada um tem área \(\dfrac{bc}{2}\); juntos:</span></div>
+      <div class="conta">\[ 4 \cdot \frac{bc}{2} = 2bc \]</div>
+      <div class="passo"><span class="num">III)</span><span><strong>Quadrado central.</strong> Seu lado mede \(a\), logo:</span></div>
+      <div class="conta">\[ A_c = a^2 \]</div>
+      <div class="passo"><span class="num">IV)</span><span><strong>Relacionando as áreas.</strong> A área do quadrado maior é a soma das áreas dos quatro triângulos com a do quadrado central. Desenvolvendo o produto notável e subtraindo \(2bc\) de ambos os membros:</span></div>
+      <div class="conta">\[ \begin{aligned} (b + c)^2 &= 2bc + a^2 \\ b^2 + 2bc + c^2 &= 2bc + a^2 \\ b^2 + c^2 &= a^2 \end{aligned} \]</div>
+      <p class="resposta"><strong>Portanto,</strong> \(a^2 = b^2 + c^2\). Está demonstrado o Teorema de Pitágoras.</p>
+    </div>
 
-    <!-- 2. EXEMPLO 1 (abaixo da teoria, na mesma coluna) -->
-    <h2 id="exemplos">Exemplos resolvidos</h2>
+    <h2 id="aplicacoes">5. Aplicações do Teorema de Pitágoras</h2>
+    <p>Conhecendo as medidas de dois lados de um triângulo retângulo, podemos determinar a medida do terceiro, desde que os valores sejam compatíveis com a existência do triângulo.</p>
 
     <div class="exemplo">
       <span class="rotulo">Exemplo 1</span>
-      <p class="enun">Os catetos de um triângulo retângulo medem 3&nbsp;m e 4&nbsp;m. Determine a medida \(x\) da hipotenusa.</p>
-      <div class="figura">
-        <svg viewBox="0 0 250 190" width="250" height="190" role="img" aria-label="Triângulo retângulo com catetos de 3 m e 4 m e hipotenusa x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M50 150 L50 30 L210 150 Z"/><path d="M50 136 H64 V150"/>
-          <g font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none">
-            <text x="10" y="98">3 m</text><text x="116" y="180">4 m</text><text x="136" y="82">x</text>
-          </g>
-        </svg>
-      </div>
-      <div class="passo"><span class="num">I)</span><span>O lado \(x\) fica de frente para o ângulo reto: é a hipotenusa. Então \(a = x\), \(b = 3\) e \(c = 4\).</span></div>
-      <div class="passo"><span class="num">II)</span><span>Aplique o teorema:</span></div>
-      <div class="conta">\[ \begin{aligned} x^2 &= 3^2 + 4^2 \\ x^2 &= 9 + 16 \\ x^2 &= 25 \\ \sqrt{x^2} &= \sqrt{25} \\ |x| &= 5 \\ x &= -5 \ \text{ou}\ x = 5 \end{aligned} \]</div>
-      <div class="passo"><span class="num">III)</span><span>Como \(\sqrt{x^2} = |x|\), a equação \(x^2 = 25\) tem duas soluções. Mas \(x\) é uma medida de comprimento, então \(x > 0\) e \(x = -5\) não convém.</span></div>
-      <p class="resposta"><strong>Resposta:</strong> \(x = 5\ \text{m}\).</p>
+      <p class="enun">Os catetos de um triângulo retângulo medem 6&nbsp;cm e 8&nbsp;cm. Determine a medida da hipotenusa.</p>
+      <div class="figura"><svg viewBox="0 0 270 200" width="270" height="200" role="img" aria-label="Triângulo retângulo com catetos de 6 cm e 8 cm e hipotenusa x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160 L60 76 L172 160 Z"/><path d="M60 146 H74 V160"/><text x="50" y="126.0" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="end">6 cm</text><text x="116.0" y="188" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">8 cm</text><text x="133.5" y="108.6" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">x</text></svg></div>
+      <p><strong>Resolução.</strong> A hipotenusa é \(a = x\), com \(b = 6\) e \(c = 8\). Aplicando o teorema:</p>
+      <div class="conta">\[ \begin{aligned} x^2 &= 6^2 + 8^2 \\ &= 36 + 64 \\ &= 100 \\ \sqrt{x^2} &= \sqrt{100} \\ |x| &= 10 \\ x &= -10 \ \text{ ou } \ x = 10 \end{aligned} \]</div>
+      <p>Como \(x\) é uma medida de comprimento, \(x > 0\) e a solução negativa não convém.</p>
+      <p class="resposta"><strong>Resposta:</strong> a hipotenusa mede 10&nbsp;cm.</p>
     </div>
 
-    </div>
-
-    <div class="pg-col">
     <div class="exemplo">
       <span class="rotulo">Exemplo 2</span>
-      <p class="enun">Num triângulo retângulo, a hipotenusa mede 13&nbsp;cm e um dos catetos mede 5&nbsp;cm. Quanto mede o outro cateto?</p>
-      <div class="passo"><span class="num">I)</span><span>Agora quem falta é um cateto. Chame-o de \(c\): \(a = 13\) e \(b = 5\).</span></div>
-      <div class="passo"><span class="num">II)</span><span>Aplique o teorema e isole \(c^2\):</span></div>
-      <div class="conta">\[ \begin{aligned} 13^2 &= 5^2 + c^2 \\ 169 &= 25 + c^2 \\ c^2 &= 169 - 25 \\ c^2 &= 144 \\ \sqrt{c^2} &= \sqrt{144} \\ |c| &= 12 \\ c &= -12 \ \text{ou}\ c = 12 \end{aligned} \]</div>
-      <div class="passo"><span class="num">III)</span><span>Como \(c\) é uma medida, \(c > 0\). Logo, \(c = 12\).</span></div>
+      <p class="enun">Um triângulo retângulo possui hipotenusa de 15&nbsp;cm e um cateto de 9&nbsp;cm. Determine a medida do outro cateto.</p>
+      <div class="figura"><svg viewBox="0 0 270 200" width="270" height="200" role="img" aria-label="Triângulo retângulo com hipotenusa de 15 cm, um cateto de 9 cm e o outro cateto x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160 L60 65.5 L186.0 160 Z"/><path d="M60 146 H74 V160"/><text x="50" y="120.75" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="end">9 cm</text><text x="123.0" y="188" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">x</text><text x="140.5" y="103.4" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">15 cm</text></svg></div>
+      <p><strong>Resolução.</strong> Agora \(a = 15\), \(b = 9\) e \(c = x\). Aplicando o teorema:</p>
+      <div class="conta">\[ \begin{aligned} 15^2 &= 9^2 + x^2 \\ 225 &= 81 + x^2 \\ x^2 &= 225 - 81 \\ x^2 &= 144 \\ \sqrt{x^2} &= \sqrt{144} \\ |x| &= 12 \\ x &= -12 \ \text{ ou } \ x = 12 \end{aligned} \]</div>
+      <p>Como \(x > 0\), concluímos que \(x = 12\).</p>
       <p class="resposta"><strong>Resposta:</strong> o outro cateto mede 12&nbsp;cm.</p>
     </div>
 
-
     <div class="dica">
-      <h3>Dica: pule a conta grande</h3>
-      <p style="margin:0">Em vez de calcular \(13^2 - 5^2 = 169 - 25\), use a diferença de quadrados, \(a^2 - b^2 = (a - b)(a + b)\):</p>
-      <div class="conta">\[ c^2 = 13^2 - 5^2 = (13 - 5)(13 + 5) = 8 \cdot 18 = 144 \]</div>
+      <h3>Dica: fuja da conta grande</h3>
+      <p style="margin:0 0 6px">Em vez de calcular \(15^2 - 9^2 = 225 - 81\), use a diferença de quadrados, \(a^2 - b^2 = (a - b)(a + b)\):</p>
+      <div class="conta">\[ x^2 = 15^2 - 9^2 = (15 - 9)(15 + 9) = 6 \cdot 24 = 144 \]</div>
       <p style="margin:0">Com números maiores, essa conta de cabeça economiza tempo. <span class="mao">em breve: um post só sobre produtos notáveis</span></p>
     </div>
 
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 3</span>
+      <p class="enun">Determine a medida da hipotenusa de um triângulo retângulo cujos catetos medem 4&nbsp;cm e 6&nbsp;cm.</p>
+      <div class="figura"><svg viewBox="0 0 270 200" width="270" height="200" role="img" aria-label="Triângulo retângulo com catetos de 4 cm e 6 cm e hipotenusa x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160 L60 80 L180 160 Z"/><path d="M60 146 H74 V160"/><text x="50" y="128.0" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="end">4 cm</text><text x="120.0" y="188" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">6 cm</text><text x="136.7" y="110.0" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">x</text></svg></div>
+      <p><strong>Resolução.</strong> A hipotenusa é \(a = x\), com \(b = 4\) e \(c = 6\). Aplicando o teorema:</p>
+      <div class="conta">\[ \begin{aligned} x^2 &= 4^2 + 6^2 \\ &= 16 + 36 \\ &= 52 \\ \sqrt{x^2} &= \sqrt{52} \\ |x| &= \sqrt{4 \cdot 13} = 2\sqrt{13} \\ x &= -2\sqrt{13} \ \text{ ou } \ x = 2\sqrt{13} \end{aligned} \]</div>
+      <p>Como \(x > 0\), a solução negativa não convém.</p>
+      <p class="resposta"><strong>Resposta:</strong> a hipotenusa mede \(2\sqrt{13}\)&nbsp;cm.</p>
+    </div>
+    <p>Nem sempre o teorema resulta em um número inteiro. Quando obtemos uma raiz irracional, podemos mantê-la na forma exata, evitando aproximações desnecessárias.</p>
+
     <div class="cuidado">
-      <h3>Cuidado</h3>
-      <p style="margin:0">Quando o lado que falta é um cateto, a hipotenusa continua sozinha de um lado do igual: \(13^2 = 5^2 + c^2\). O erro mais comum é escrever \(c^2 = 13^2 + 5^2\). Confira sempre: o cateto tem que dar menos que 13, porque a hipotenusa é o maior lado.</p>
+      <h3>6. Fique atento!</h3>
+      <p style="margin:0 0 8px">Antes de aplicar o teorema, verifique se o triângulo é retângulo. Identifique corretamente a hipotenusa e os catetos: a hipotenusa é sempre o lado oposto ao ângulo reto.</p>
+      <p style="margin:0 0 6px">Outro cuidado está na propriedade da radiciação:</p>
+      <div class="conta">\[ \sqrt{x^2} = |x|, \quad x \in \mathbb{R} \]</div>
+      <p style="margin:0">Não podemos afirmar, em geral, que a raiz quadrada do quadrado de um número é o próprio número. Mas, quando \(x\) é o comprimento de um lado de um triângulo, sabemos que \(x > 0\). Nesse contexto, \(\sqrt{x^2} = x\).</p>
     </div>
-    </div>
-    </div>
+
+    <!-- 7. EXERCÍCIO INTERATIVO -->
+    <p class="mao quebra-col" style="margin:40px 0 0">agora é com você</p>
+    <h2 id="exercicio" style="margin-top:0">7. Tente resolver</h2>
+    <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+    <div class="exercicio" id="ex-escada" data-certa="C">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Pitágoras</span></div>
+<p>Uma escada de 5&nbsp;m de comprimento está apoiada em uma parede vertical. A extremidade inferior da escada está a 3&nbsp;m da parede, sobre um chão horizontal. A que altura \(h\) do chão a escada toca a parede?</p>
+<div class="figura" style="margin:12px 0"><svg viewBox="0 0 250 230" width="250" height="230" role="img" aria-label="Parede vertical, chão horizontal e uma escada apoiada na parede" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 190 V40" stroke-width="4"/><path d="M30 190 H225"/><path d="M70 176 H84 V190"/><path d="M70 70 L160 190" stroke-width="5"/><text x="46" y="138.0" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">h</text><text x="115.0" y="214" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">3 m</text><text x="141.0" y="126.0" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">5 m</text></svg></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>2 m</span></button><button class="alt" data-alt="B"><b>B</b><span>\(\sqrt{34}\) m</span></button><button class="alt" data-alt="C"><b>C</b><span>4 m</span></button><button class="alt" data-alt="D"><b>D</b><span>8 m</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em 2&nbsp;m? Se foi \(5 - 3\), lembre: no teorema entram os <strong>quadrados</strong> dos lados.</p></template>
+<template data-tutor="B"><p>Como você chegou em \(\sqrt{34}\)? Se somou \(5^2 + 3^2\), pense: quem é a hipotenusa, a escada ou a distância até a parede?</p></template>
+<template data-tutor="D"><p>Como você chegou em 8&nbsp;m? Se somou \(5 + 3\), lembre que o teorema relaciona os quadrados, não os próprios lados.</p></template>
+<template data-tutor="C"><p>Isso! Agora me diga: como você sabe que a escada é a hipotenusa? A resolução completa está ao lado.</p></template>
+<template data-dica="1"><p>A parede, o chão e a escada formam um triângulo. Onde está o ângulo reto?</p></template>
+<template data-dica="2"><p>O ângulo reto fica entre a parede e o chão. A escada está de frente para ele, então é a hipotenusa: \(5^2 = h^2 + 3^2\).</p></template>
+<template data-dica="3"><p>Calcule os quadrados: \(5^2 = 25\) e \(3^2 = 9\). Quanto vale \(h^2\)? E \(h\)?</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>A parede, o chão e a escada formam um triângulo retângulo, com o ângulo reto entre a parede e o chão. A escada é a hipotenusa: \(a = 5\), e os catetos são \(b = h\) e \(c = 3\).</span></div><div class="passo"><span class="num">II)</span><span>Aplique o teorema:</span></div><div class="conta">\[ \begin{aligned} 5^2 &= h^2 + 3^2 \\ 25 &= h^2 + 9 \\ h^2 &= 25 - 9 \\ h^2 &= 16 \\ \sqrt{h^2} &= \sqrt{16} \\ |h| &= 4 \\ h &= -4\ \text{ ou }\ h = 4 \end{aligned} \]</div><div class="passo"><span class="num">III)</span><span>Como \(h\) é uma medida de comprimento, \(h > 0\) e a solução negativa não convém. Logo, \(h = 4\).</span></div>
+<p class="resposta"><strong>Resposta:</strong> a escada toca a parede a 4&nbsp;m de altura (alternativa C).</p>
+</div>
+</div>
+</div>
+
+  </div>
   </div>
 
-  <!-- 3. EXERCÍCIO: questão à esquerda, resolução à direita -->
+  <!-- 8. QUESTÕES -->
   <div class="cont">
     <div class="leitura">
-      <p class="mao" style="margin:64px 0 0">agora é com você</p>
-      <h2 id="exercicio" style="margin-top:0">Tente resolver</h2>
-      <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+      <h2 id="questoes">8. Agora é com você!</h2>
+      <p>Cinco questões, todas com tutor e dicas. Tente sem olhar a resolução.</p>
     </div>
+    <div class="exercicio" id="q1" data-certa="B">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 1</span></div>
+<p>Os catetos de um triângulo retângulo medem 5&nbsp;cm e 12&nbsp;cm. Determine a medida da hipotenusa.</p>
+<div class="figura" style="margin:12px 0"><svg viewBox="0 0 270 200" width="270" height="200" role="img" aria-label="Triângulo retângulo com catetos de 5 cm e 12 cm e hipotenusa x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160 L60 115 L168 160 Z"/><path d="M60 146 H74 V160"/><text x="50" y="145.5" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="end">5 cm</text><text x="114.0" y="188" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">12 cm</text><text x="127.4" y="125.8" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">x</text></svg></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>7 cm</span></button><button class="alt" data-alt="B"><b>B</b><span>13 cm</span></button><button class="alt" data-alt="C"><b>C</b><span>17 cm</span></button><button class="alt" data-alt="D"><b>D</b><span>169 cm</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em 7? Se foi \(12 - 5\), repare: no teorema os <strong>quadrados</strong> dos catetos se somam.</p></template>
+<template data-tutor="C"><p>Como você chegou em 17? Se foi \(5 + 12\), lembre: o teorema soma os quadrados, \(5^2 + 12^2\).</p></template>
+<template data-tutor="D"><p>Como você chegou em 169? Esse é o valor de \(a^2\), não de \(a\). O que falta fazer?</p></template>
+<template data-tutor="B"><p>Isso! Agora me diga: por que \(x = -13\) não serve? A resolução está ao lado.</p></template>
+<template data-dica="1"><p>Os catetos são os lados que formam o ângulo reto. Qual lado está faltando?</p></template>
+<template data-dica="2"><p>O lado que falta é a hipotenusa: \(x^2 = 5^2 + 12^2\).</p></template>
+<template data-dica="3"><p>Calcule \(5^2\) e \(12^2\), some os resultados e extraia a raiz quadrada.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>A hipotenusa é o lado que falta: \(a = x\), com \(b = 5\) e \(c = 12\).</span></div><div class="passo"><span class="num">II)</span><span>Aplique o teorema:</span></div><div class="conta">\[ \begin{aligned} x^2 &= 5^2 + 12^2 \\ &= 25 + 144 \\ &= 169 \\ \sqrt{x^2} &= \sqrt{169} \\ |x| &= 13 \\ x &= -13\ \text{ ou }\ x = 13 \end{aligned} \]</div><div class="passo"><span class="num">III)</span><span>Como \(x\) é uma medida, \(x > 0\). Logo, \(x = 13\).</span></div>
+<p class="resposta"><strong>Resposta:</strong> a hipotenusa mede 13&nbsp;cm (alternativa B).</p>
+</div>
+</div>
+</div>
+<div class="exercicio" id="q2" data-certa="C">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 2</span></div>
+<p>A hipotenusa de um triângulo retângulo mede 17&nbsp;m e um dos catetos mede 8&nbsp;m. Determine a medida do outro cateto.</p>
+<div class="figura" style="margin:12px 0"><svg viewBox="0 0 270 200" width="270" height="200" role="img" aria-label="Triângulo retângulo com hipotenusa de 17 m, um cateto de 8 m e o outro cateto x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160 L60 96 L180 160 Z"/><path d="M60 146 H74 V160"/><text x="50" y="136.0" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="end">8 m</text><text x="120.0" y="188" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">x</text><text x="135.0" y="117.1" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">17 m</text></svg></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>9 m</span></button><button class="alt" data-alt="B"><b>B</b><span>25 m</span></button><button class="alt" data-alt="C"><b>C</b><span>15 m</span></button><button class="alt" data-alt="D"><b>D</b><span>\(\sqrt{353}\) m</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em 9? Se foi \(17 - 8\), lembre: o teorema relaciona os <strong>quadrados</strong> dos lados.</p></template>
+<template data-tutor="B"><p>Como você chegou em 25? Se foi \(17 + 8\), pense: a hipotenusa não se soma aos catetos. De que lado da igualdade ela fica?</p></template>
+<template data-tutor="D"><p>Como você chegou em \(\sqrt{353}\)? Se somou \(17^2 + 8^2\), pense: 17 é cateto ou hipotenusa?</p></template>
+<template data-tutor="C"><p>Isso! Repare que a hipotenusa ficou sozinha de um lado: \(17^2 = 8^2 + x^2\). A resolução está ao lado.</p></template>
+<template data-dica="1"><p>Qual é a hipotenusa: o lado de 17&nbsp;m ou o de 8&nbsp;m?</p></template>
+<template data-dica="2"><p>A hipotenusa é o maior lado e fica sozinha de um lado da igualdade: \(17^2 = 8^2 + x^2\).</p></template>
+<template data-dica="3"><p>Calcule \(17^2\) e \(8^2\), isole \(x^2\) e depois extraia a raiz quadrada.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>A hipotenusa mede 17&nbsp;m: \(a = 17\). Um cateto mede \(b = 8\) e o outro é \(c = x\).</span></div><div class="passo"><span class="num">II)</span><span>Aplique o teorema:</span></div><div class="conta">\[ \begin{aligned} 17^2 &= 8^2 + x^2 \\ 289 &= 64 + x^2 \\ x^2 &= 289 - 64 \\ x^2 &= 225 \\ \sqrt{x^2} &= \sqrt{225} \\ |x| &= 15 \\ x &= -15\ \text{ ou }\ x = 15 \end{aligned} \]</div><div class="passo"><span class="num">III)</span><span>Como \(x > 0\), temos \(x = 15\).</span></div>
+<p class="resposta"><strong>Resposta:</strong> o outro cateto mede 15&nbsp;m (alternativa C).</p>
+</div>
+</div>
+</div>
+<div class="exercicio" id="q3" data-certa="D">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 3</span></div>
+<p>Determine a medida exata da hipotenusa de um triângulo retângulo cujos catetos medem 7&nbsp;cm e 9&nbsp;cm.</p>
+<div class="figura" style="margin:12px 0"><svg viewBox="0 0 270 200" width="270" height="200" role="img" aria-label="Triângulo retângulo com catetos de 7 cm e 9 cm e hipotenusa x" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160 L60 69 L177 160 Z"/><path d="M60 146 H74 V160"/><text x="50" y="122.5" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="end">7 cm</text><text x="118.5" y="188" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">9 cm</text><text x="136.3" y="105.3" font-family="Caveat" font-size="24" fill="#2B59C3" stroke="none" text-anchor="middle">x</text></svg></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>4 cm</span></button><button class="alt" data-alt="B"><b>B</b><span>16 cm</span></button><button class="alt" data-alt="C"><b>C</b><span>130 cm</span></button><button class="alt" data-alt="D"><b>D</b><span>\(\sqrt{130}\) cm</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em 4? Se fez \(\sqrt{7 + 9}\), lembre: o que se soma são os quadrados, \(7^2 + 9^2\).</p></template>
+<template data-tutor="B"><p>Como você chegou em 16? Se foi \(7 + 9\), o teorema pede a soma dos <strong>quadrados</strong>.</p></template>
+<template data-tutor="C"><p>Como você chegou em 130? Esse é o valor de \(a^2\). O que falta para chegar em \(a\)?</p></template>
+<template data-tutor="D"><p>Isso! E por que não dá para simplificar \(\sqrt{130}\)? A resolução está ao lado.</p></template>
+<template data-dica="1"><p>Quem falta é a hipotenusa ou um cateto?</p></template>
+<template data-dica="2"><p>Falta a hipotenusa: \(x^2 = 7^2 + 9^2\). Quanto dá a soma dos quadrados?</p></template>
+<template data-dica="3"><p>Veja se 130 tem algum fator quadrado perfeito (4, 9, 25, ...) para simplificar a raiz.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>A hipotenusa é o lado que falta: \(a = x\), com \(b = 7\) e \(c = 9\).</span></div><div class="passo"><span class="num">II)</span><span>Aplique o teorema:</span></div><div class="conta">\[ \begin{aligned} x^2 &= 7^2 + 9^2 \\ &= 49 + 81 \\ &= 130 \\ \sqrt{x^2} &= \sqrt{130} \\ |x| &= \sqrt{130} \\ x &= -\sqrt{130}\ \text{ ou }\ x = \sqrt{130} \end{aligned} \]</div><div class="passo"><span class="num">III)</span><span>Como \(x > 0\), temos \(x = \sqrt{130}\). Como \(130 = 2 \cdot 5 \cdot 13\) não tem fator quadrado perfeito, o radical já está na forma mais simples.</span></div>
+<p class="resposta"><strong>Resposta:</strong> a hipotenusa mede \(\sqrt{130}\)&nbsp;cm (alternativa D).</p>
+</div>
+</div>
+</div>
+<div class="exercicio" id="q4" data-certa="A">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 4</span></div>
+<p>Um cabo de aço de 13&nbsp;m de comprimento liga o topo de um poste vertical a um ponto do chão situado a 5&nbsp;m de sua base. Considerando o chão horizontal, qual é a altura \(h\) do poste?</p>
+<div class="figura" style="margin:12px 0"><svg viewBox="0 0 250 230" width="250" height="230" role="img" aria-label="Poste vertical, chão horizontal e um cabo do topo do poste até um ponto do chão a 5 m da base" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 190 V30" stroke-width="5"/><path d="M30 190 H225"/><path d="M60 176 H74 V190"/><path d="M60 30 L170 190" stroke-width="3"/><text x="36" y="116" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">h</text><text x="115" y="214" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">5 m</text><text x="132" y="92" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">13 m</text></svg></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>12 m</span></button><button class="alt" data-alt="B"><b>B</b><span>8 m</span></button><button class="alt" data-alt="C"><b>C</b><span>18 m</span></button><button class="alt" data-alt="D"><b>D</b><span>\(\sqrt{194}\) m</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="B"><p>Como você chegou em 8? Se foi \(13 - 5\), lembre: o teorema relaciona os <strong>quadrados</strong> dos lados.</p></template>
+<template data-tutor="C"><p>Como você chegou em 18? Se foi \(13 + 5\), pense: o cabo é a hipotenusa, e ela não se soma aos catetos.</p></template>
+<template data-tutor="D"><p>Como você chegou em \(\sqrt{194}\)? Se somou \(13^2 + 5^2\), pense: o cabo é cateto ou hipotenusa?</p></template>
+<template data-tutor="A"><p>Isso! O cabo é a hipotenusa. A resolução está ao lado.</p></template>
+<template data-dica="1"><p>Faça um desenho: o poste, o chão e o cabo formam que figura? Onde está o ângulo reto?</p></template>
+<template data-dica="2"><p>O cabo está de frente para o ângulo reto, então é a hipotenusa: \(13^2 = h^2 + 5^2\).</p></template>
+<template data-dica="3"><p>Calcule \(13^2\) e \(5^2\), isole \(h^2\) e extraia a raiz quadrada.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>O poste e o chão formam o ângulo reto, e o cabo é a hipotenusa: \(a = 13\), com \(b = h\) e \(c = 5\).</span></div><div class="passo"><span class="num">II)</span><span>Aplique o teorema:</span></div><div class="conta">\[ \begin{aligned} 13^2 &= h^2 + 5^2 \\ 169 &= h^2 + 25 \\ h^2 &= 169 - 25 \\ h^2 &= 144 \\ \sqrt{h^2} &= \sqrt{144} \\ |h| &= 12 \\ h &= -12\ \text{ ou }\ h = 12 \end{aligned} \]</div><div class="passo"><span class="num">III)</span><span>Como \(h > 0\), temos \(h = 12\).</span></div>
+<p class="resposta"><strong>Resposta:</strong> o poste tem 12&nbsp;m de altura (alternativa A).</p>
+</div>
+</div>
+</div>
+<div class="exercicio" id="q5" data-certa="B">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 5</span></div>
+<p>Um estudante afirmou que os catetos de um triângulo retângulo medem 8&nbsp;cm e 6&nbsp;cm e que a hipotenusa mede 9&nbsp;cm. Por que essa afirmação está incorreta?</p>
+<div class="alts alts-1" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>Porque a hipotenusa deve ser menor que cada cateto.</span></button><button class="alt" data-alt="B"><b>B</b><span>Porque \(6^2 + 8^2 = 100\), mas \(9^2 = 81\).</span></button><button class="alt" data-alt="C"><b>C</b><span>Porque os catetos de um triângulo retângulo não podem ser números pares.</span></button><button class="alt" data-alt="D"><b>D</b><span>Porque a hipotenusa deveria medir 14 cm, a soma dos catetos.</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Lembre: a hipotenusa é o <strong>maior</strong> lado do triângulo retângulo. Então qual condição o teorema impõe?</p></template>
+<template data-tutor="C"><p>Existem triângulos retângulos com catetos pares. Teste a igualdade do teorema com esses valores.</p></template>
+<template data-tutor="D"><p>A hipotenusa não é a soma dos catetos. Qual igualdade o teorema estabelece?</p></template>
+<template data-tutor="B"><p>Isso! Se \(a^2\) não é igual a \(b^2 + c^2\), o triângulo não é retângulo. Qual seria a hipotenusa correta? A resolução está ao lado.</p></template>
+<template data-dica="1"><p>Se o triângulo fosse retângulo, qual igualdade deveria valer entre os lados?</p></template>
+<template data-dica="2"><p>Escreva \(a^2 = b^2 + c^2\) com \(b = 6\) e \(c = 8\), e compare com \(a^2\) para \(a = 9\).</p></template>
+<template data-dica="3"><p>Calcule \(6^2 + 8^2\) e \(9^2\). Os resultados são iguais?</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Se o triângulo fosse retângulo com catetos \(b = 6\) e \(c = 8\), a hipotenusa \(a\) deveria satisfazer \(a^2 = b^2 + c^2\).</span></div><div class="conta">\[ \begin{aligned} b^2 + c^2 &= 6^2 + 8^2 \\ &= 36 + 64 \\ &= 100 \end{aligned} \]</div><div class="passo"><span class="num">II)</span><span>Para a hipotenusa informada, \(a = 9\), temos \(a^2 = 81\).</span></div><div class="passo"><span class="num">III)</span><span>Como \(100 \neq 81\), os valores não satisfazem o Teorema de Pitágoras. Com esses catetos, a hipotenusa mede \(\sqrt{100} = 10\).</span></div>
+<p class="resposta"><strong>Resposta:</strong> a afirmação está incorreta porque \(6^2 + 8^2 = 100 \neq 81 = 9^2\) (alternativa B).</p>
+</div>
+</div>
+</div>
 
-    <div class="exercicio" id="ex1" data-certa="C">
-      <div class="questao">
-        <div class="etiquetas"><span class="etq">Pitágoras</span><span class="etq menta">9º ano</span></div>
-        <p>Uma escada de 2,5&nbsp;m está apoiada num muro vertical. O pé da escada está a 1,5&nbsp;m do muro, no chão plano. A que altura \(h\) do chão a escada toca o muro?</p>
-        <div class="figura" style="margin:12px 0">
-          <svg viewBox="0 0 240 230" width="240" height="230" role="img" aria-label="Muro vertical, chão horizontal e escada de 2,5 m apoiada no muro; o pé da escada está a 1,5 m do muro; a altura h é desconhecida" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M70 200 V40" stroke-width="4"/><path d="M30 200 H220"/>
-            <path d="M70 80 L160 200"/><path d="M70 186 H84 V200"/>
-            <g font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none">
-              <text x="46" y="146">h</text><text x="96" y="224">1,5 m</text><text x="124" y="126">2,5 m</text>
-            </g>
-          </svg>
-        </div>
-        <div class="alts" role="group" aria-label="Alternativas">
-          <button class="alt" data-alt="A"><b>A</b> 1 m</button>
-          <button class="alt" data-alt="B"><b>B</b> 4 m</button>
-          <button class="alt" data-alt="C"><b>C</b> 2 m</button>
-          <button class="alt" data-alt="D"><b>D</b> cerca de 2,9 m</button>
-        </div>
-        <div class="acoes">
-          <button class="bt bt-travei" data-acao="dica">Travei</button>
-          <button class="bt" data-acao="recomecar">Recomeçar</button>
-        </div>
-        <div class="retorno" aria-live="polite"></div>
+  </div>
 
-        <!-- textos do tutor (o script mostra um de cada vez) -->
-        <template data-tutor="A"><p>Você chegou em 1&nbsp;m. Como chegou nesse valor? Se foi \(2{,}5 - 1{,}5\), lembre: no teorema entram os <strong>quadrados</strong> dos lados, não os lados.</p></template>
-        <template data-tutor="B"><p>Como você chegou em 4? Repare: a conta dá \(h^2 = 4\). Isso é \(h\) ou \(h^2\)?</p></template>
-        <template data-tutor="D"><p>Como você chegou nesse valor? Se somou \(2{,}5^2 + 1{,}5^2\), pense: qual lado fica de frente para o ângulo reto, entre o muro e o chão?</p></template>
-        <template data-tutor="C"><p>Isso! Agora me diga: como você sabe que a escada é a hipotenusa? A resolução completa está ao lado.</p></template>
-        <template data-dica="1"><p>Muro, chão e escada formam um triângulo. Onde está o ângulo reto?</p></template>
-        <template data-dica="2"><p>O ângulo reto fica entre o muro e o chão. A escada fica de frente para ele, então é a hipotenusa: \(2{,}5^2 = h^2 + 1{,}5^2\).</p></template>
-        <template data-dica="3"><p>Calcule os quadrados: \(2{,}5^2 = 6{,}25\) e \(1{,}5^2 = 2{,}25\). Quanto vale \(h^2\)? E \(h\)?</p></template>
+  <div class="cont leitura">
+    <h2 id="alem">9. Indo além</h2>
+    <p>Ao longo deste material, encontramos triângulos retângulos cujos três lados têm medidas inteiras. Por exemplo:</p>
+    <div class="figura"><svg viewBox="0 0 480 190" width="480" height="190" role="img" aria-label="Três triângulos retângulos com lados inteiros: 3, 4 e 5; 5, 12 e 13; 8, 15 e 17" fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 150 L20 126 L52 150 Z"/><path d="M20 142 H28 V150"/><text x="10" y="146.0" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="end">3</text><text x="36.0" y="174" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="middle">4</text><text x="51.6" y="131.2" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="middle">5</text><path d="M170 150 L170 110 L266 150 Z"/><path d="M170 142 H178 V150"/><text x="160" y="138.0" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="end">5</text><text x="218.0" y="174" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="middle">12</text><text x="230.2" y="121.2" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="middle">13</text><path d="M330 150 L330 86 L450 150 Z"/><path d="M330 142 H338 V150"/><text x="320" y="126.0" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="end">8</text><text x="390.0" y="174" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="middle">15</text><text x="403.5" y="109.9" font-family="Caveat" font-size="20" fill="#2B59C3" stroke="none" text-anchor="middle">17</text></svg></div>
+    <p>As triplas de números inteiros positivos \((b, c, a)\) que satisfazem \(a^2 = b^2 + c^2\) são chamadas de <strong>ternas pitagóricas</strong>. Será que existem infinitas? É possível construí-las sem testar valor por valor? Como usá-las para resolver problemas mais rápido?</p>
+    <p class="mao">próximo estudo: ternas pitagóricas, em breve</p>
+
+    <p class="pdf"><a class="bt" href="/posts/teorema-de-pitagoras/teorema-de-pitagoras.pdf" download>Baixar este post em PDF</a></p>
+    <p class="so-pdf">Mais questões no Estuda: estuda.profmariojonas.com.br</p>
+    <div class="estuda">
+      <div>
+        <h2>Quer treinar mais?</h2>
+        <p>No Estuda tem questões de Pitágoras e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
       </div>
-
-      <div class="resolucao">
-        <span class="rotulo">Resolução</span>
-        <div class="fechada">
-          <span class="cadeado">A resolução aparece aqui quando você acertar.</span>
-          <button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button>
-        </div>
-        <div data-aberta hidden>
-          <div class="passo"><span class="num">I)</span><span>Muro, chão e escada formam um triângulo retângulo, com o ângulo reto entre o muro e o chão. A escada é a hipotenusa.</span></div>
-          <div class="passo"><span class="num">II)</span><span>Aplique o teorema com \(a = 2{,}5\), \(b = h\) e \(c = 1{,}5\):</span></div>
-          <div class="conta">\[ \begin{aligned} 2{,}5^2 &= h^2 + 1{,}5^2 \\ 6{,}25 &= h^2 + 2{,}25 \\ h^2 &= 6{,}25 - 2{,}25 \\ h^2 &= 4 \\ \sqrt{h^2} &= \sqrt{4} \\ |h| &= 2 \\ h &= -2 \ \text{ou}\ h = 2 \end{aligned} \]</div>
-          <div class="passo"><span class="num">III)</span><span>Como \(h\) é uma medida, \(h > 0\) e \(h = -2\) não convém. Logo, \(h = 2\).</span></div>
-          <p class="mao nota">atalho: 1,5; 2; 2,5 é o triângulo 3, 4, 5 pela metade!</p>
-          <p class="resposta"><strong>Resposta:</strong> a escada toca o muro a <span class="marca-texto">2&nbsp;m do chão</span> (alternativa C).</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="leitura">
-      <p class="pdf"><a class="bt" href="/posts/teorema-de-pitagoras/teorema-de-pitagoras.pdf" download>Baixar este post em PDF</a></p>
-      <p class="so-pdf">Mais questões no Estuda: estuda.profmariojonas.com.br</p>
-      <div class="estuda">
-        <div>
-          <h2>Quer treinar mais?</h2>
-          <p>No Estuda tem questões de Pitágoras e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
-        </div>
-        <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
-      </div>
+      <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
     </div>
   </div>
 </main>
 <!--rodape-->
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/simulador.js" defer></script>
 <script src="/assets/exercicio.js" defer></script>
 </body>
 </html>

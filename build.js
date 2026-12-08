@@ -61,6 +61,7 @@ copiar(SRC, DIST);
 const K = path.join(__dirname, "node_modules/katex/dist");
 fs.mkdirSync(path.join(DIST, "assets/katex/fonts"), { recursive: true });
 fs.copyFileSync(path.join(K, "katex.min.css"), path.join(DIST, "assets/katex/katex.min.css"));
+fs.copyFileSync(path.join(K, "katex.min.js"), path.join(DIST, "assets/katex/katex.min.js"));
 for (const f of fs.readdirSync(path.join(K, "fonts")).filter((f) => f.endsWith(".woff2")))
   fs.copyFileSync(path.join(K, "fonts", f), path.join(DIST, "assets/katex/fonts", f));
 console.log("Site montado em dist/");

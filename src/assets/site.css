@@ -117,4 +117,20 @@ img,svg{max-width:100%}
 
 .leitura{margin-left:auto;margin-right:auto}
 .exercicio{max-width:1040px;margin-left:auto;margin-right:auto}
+
+/* simulador */
+.sim{background:var(--sup);border:1.5px solid var(--tinta);border-radius:20px;padding:20px 24px;margin:16px 0 24px}
+.sim-ctl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center}
+.sim-ctl label{font-weight:700;white-space:nowrap}
+.sim-ctl output{font-family:Lexend,sans-serif;color:var(--azul);margin-left:4px}
+.sim-ctl input[type=range]{width:100%;min-height:44px;accent-color:var(--azul)}
+.sim-fig{margin:8px 0}
+.sim-fig svg{width:100%;max-width:420px;height:auto;aspect-ratio:1/1}
+.sim-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--suave);justify-content:center}
+.sw{display:inline-block;width:14px;height:14px;border:1.5px solid var(--tinta);border-radius:3px;margin-right:6px;vertical-align:-2px}
+.sw-b{background:var(--manteiga)}.sw-c{background:var(--menta)}.sw-a{background:var(--pessego)}
+.sim-out{margin-top:12px;border-top:1px solid var(--linha);padding-top:8px}
 .so-pdf{display:none}
+.alt span{flex:1}
+.alts.alts-1{grid-template-columns:1fr}
+.sim-out{overflow-x:auto}
