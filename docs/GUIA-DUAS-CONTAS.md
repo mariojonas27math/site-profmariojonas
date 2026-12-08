@@ -69,3 +69,6 @@ Mesmo princípio: a central grava as teorias do banco em `~/Claude-Compartilhado
 - Antes de publicar, conferir que nenhuma figura corta rótulos nem bordas (checagem do getBBox contra o viewBox no navegador).
 - Simulador interativo quando fizer sentido (Pitágoras tem um: `src/assets/simulador.js`).
 - Layout, cores e fontes do site estão aprovados (modelo Ilustrada 3). Não mudar.
+
+## Gerador genérico (08/12/2026)
+Posts novos NÃO precisam mais de um gen_<post>.py. O ChatGPT entrega um .md (formato em docs/FORMATO-POST-MD.md, prompt em docs/PROMPT-CHATGPT-POSTS.md). Rode `python3 tools/gerador-post/gerar.py <arquivo.md>` e depois `tools/gerador-post/construir.sh <slug>` (build, PDF e verificações). Figuras fora do catálogo (tri, cena, quad-soma, quad-dif, quad-reorg) aparecem como FIGURA PENDENTE e são desenhadas por código em lib.py/figuras.py. Os geradores antigos (gen.py, gen_ternas.py, gen_produtos.py) ficam como referência de posts já publicados.
