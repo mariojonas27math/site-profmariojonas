@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produtos notáveis · Prof. Mário Jonas</title>
+<meta name="description" content="Produtos notáveis: quadrado da soma e da diferença, soma pela diferença, cubos e termo comum, com demonstrações, interpretação geométrica e exercícios com dicas.">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/print.css" media="print">
+</head>
+<body>
+<!--topo:Blog-->
+<main id="conteudo" class="post">
+  <section class="faixa">
+    <div class="cont leitura">
+      <div class="trilha"><a href="/">Blog</a> › Álgebra</div>
+      <div class="etiquetas"><span class="etq borda">Teoria e exercícios</span><span class="etq">Geometria</span></div>
+      <h1><span class="marca-texto">Produtos notáveis</span></h1>
+      <p class="apoio">Identidades algébricas: da propriedade distributiva à simplificação de cálculos.</p>
+      <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 16 min de leitura</span></div>
+    </div>
+  </section>
+
+  <div class="cont leitura">
+  <div class="pg-cols">
+    <h2 id="o-que-sao">1. O que são produtos notáveis?</h2>
+    <p>Em álgebra, uma <strong>identidade</strong> é uma igualdade que vale para todos os valores admissíveis das variáveis. Os produtos notáveis são identidades que dão o desenvolvimento de certos produtos de expressões algébricas. Elas servem para desenvolver, simplificar e fatorar expressões, e também para facilitar cálculos numéricos.</p>
+    <p>Antes delas, precisamos da propriedade distributiva da multiplicação em relação à adição. Para quaisquer números reais \(a\), \(b\), \(c\) e \(d\):</p>
+<div class="conta">\[ a(b + c) = ab + ac \]</div><div class="conta">\[ (a + b)(c + d) = ac + ad + bc + bd \]</div>    <p>Na segunda igualdade, cada termo do primeiro fator é multiplicado por cada termo do segundo. É essa propriedade que fundamenta todos os produtos notáveis.</p>
+
+    <h2 id="quadrado-soma">2. Quadrado da soma</h2>
+    <p>Elevar uma soma ao quadrado é multiplicá-la por ela mesma. Para quaisquer números reais \(a\) e \(b\):</p>
+    <div class="definicao">
+      <span class="rotulo">Quadrado da soma</span>
+      <p style="margin:0">\((a + b)^2 = a^2 + 2ab + b^2\)</p>
+    </div>
+    <h3>Demonstração algébrica</h3>
+    <div class="conta">\[ \begin{aligned} (a + b)^2 &= (a + b)(a + b) \\ &= a^2 + ab + ba + b^2 \\ &= a^2 + 2ab + b^2 \end{aligned} \]</div>
+    <h3>Interpretação geométrica</h3>
+    <p>Para \(a > 0\) e \(b > 0\), um quadrado de lado \(a + b\) se divide em dois quadrados, de áreas \(a^2\) e \(b^2\), e dois retângulos de área \(ab\) cada. A soma das áreas das quatro regiões é a área do quadrado maior.</p>
+    <div class="figura">@@QS@@</div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 1</span>
+      <p class="enun">Desenvolva \((2x + 3)^2\).</p>
+      <p><strong>Resolução.</strong> Com \(a = 2x\) e \(b = 3\):</p>
+      <div class="conta">\[ \begin{aligned} (2x + 3)^2 &= (2x)^2 + 2 \cdot 2x \cdot 3 + 3^2 \\ &= 4x^2 + 12x + 9 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \((2x + 3)^2 = 4x^2 + 12x + 9\).</p>
+    </div>
+
+    <h2 id="quadrado-dif">3. Quadrado da diferença</h2>
+    <p>Para quaisquer números reais \(a\) e \(b\):</p>
+    <div class="definicao">
+      <span class="rotulo">Quadrado da diferença</span>
+      <p style="margin:0">\((a - b)^2 = a^2 - 2ab + b^2\)</p>
+    </div>
+    <h3>Demonstração algébrica</h3>
+    <div class="conta">\[ \begin{aligned} (a - b)^2 &= (a - b)(a - b) \\ &= a^2 - ab - ab + b^2 \\ &= a^2 - 2ab + b^2 \end{aligned} \]</div>
+    <p>O termo misto é \(-2ab\), mas o último termo é \(+b^2\), pois \((-b)^2 = b^2\).</p>
+    <h3>Interpretação geométrica</h3>
+    <p>Para \(a > b > 0\), retiramos de um quadrado de lado \(a\) duas faixas de largura \(b\). O quadrado de área \(b^2\), no canto, pertence às duas faixas: ao subtrair \(ab\) duas vezes, ele é descontado em duplicidade. Por isso somamos \(b^2\) de volta.</p>
+    <div class="figura">@@QD@@</div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 2</span>
+      <p class="enun">Desenvolva \((3x - 4)^2\).</p>
+      <p><strong>Resolução.</strong> Com \(a = 3x\) e \(b = 4\):</p>
+      <div class="conta">\[ \begin{aligned} (3x - 4)^2 &= (3x)^2 - 2 \cdot 3x \cdot 4 + 4^2 \\ &= 9x^2 - 24x + 16 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \((3x - 4)^2 = 9x^2 - 24x + 16\).</p>
+    </div>
+
+    <h2 id="soma-dif">4. Produto da soma pela diferença</h2>
+    <p>Para quaisquer números reais \(a\) e \(b\):</p>
+    <div class="definicao">
+      <span class="rotulo">Produto da soma pela diferença</span>
+      <p style="margin:0">\((a + b)(a - b) = a^2 - b^2\)</p>
+    </div>
+    <h3>Demonstração algébrica</h3>
+    <div class="conta">\[ \begin{aligned} (a + b)(a - b) &= a^2 - ab + ba - b^2 \\ &= a^2 - b^2 \end{aligned} \]</div>
+    <p>Os termos mistos se anulam. A expressão resultante é chamada de <strong>diferença de quadrados</strong>.</p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 3</span>
+      <p class="enun">Desenvolva \((5x + 2)(5x - 2)\).</p>
+      <p><strong>Resolução.</strong> Com \(a = 5x\) e \(b = 2\):</p>
+      <div class="conta">\[ \begin{aligned} (5x + 2)(5x - 2) &= (5x)^2 - 2^2 \\ &= 25x^2 - 4 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \((5x + 2)(5x - 2) = 25x^2 - 4\).</p>
+    </div>
+    <h3>Interpretação geométrica</h3>
+    <p>Para \(a > b > 0\), retiramos um quadrado de lado \(b\) de um quadrado de lado \(a\). O que sobra se reorganiza em um retângulo de lados \(a + b\) e \(a - b\), sem mudar a área: \(a^2 - b^2 = (a + b)(a - b)\).</p>
+    <div class="figura">@@SD@@</div>
+
+    <h2 id="cubo-soma">5. Cubo da soma</h2>
+    <p>Elevar uma soma ao cubo é multiplicar três fatores iguais a ela. Para quaisquer números reais \(a\) e \(b\):</p>
+    <div class="definicao">
+      <span class="rotulo">Cubo da soma</span>
+      <p style="margin:0">\((a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\)</p>
+    </div>
+    <h3>Demonstração algébrica</h3>
+    <div class="conta">\[ \begin{aligned} (a + b)^3 &= (a + b)(a + b)^2 \\ &= (a + b)(a^2 + 2ab + b^2) \\ &= a^3 + 2a^2b + ab^2 + a^2b + 2ab^2 + b^3 \\ &= a^3 + 3a^2b + 3ab^2 + b^3 \end{aligned} \]</div>
+    <p>Os coeficientes 3 surgem da reunião de termos semelhantes, e não de uma regra arbitrária.</p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 4</span>
+      <p class="enun">Desenvolva \((x + 2)^3\).</p>
+      <p><strong>Resolução.</strong> Com \(a = x\) e \(b = 2\):</p>
+      <div class="conta">\[ \begin{aligned} (x + 2)^3 &= x^3 + 3 \cdot x^2 \cdot 2 + 3 \cdot x \cdot 2^2 + 2^3 \\ &= x^3 + 6x^2 + 12x + 8 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \((x + 2)^3 = x^3 + 6x^2 + 12x + 8\).</p>
+    </div>
+
+    <h2 id="cubo-dif">6. Cubo da diferença</h2>
+    <p>Para quaisquer números reais \(a\) e \(b\):</p>
+    <div class="definicao">
+      <span class="rotulo">Cubo da diferença</span>
+      <p style="margin:0">\((a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3\)</p>
+    </div>
+    <h3>Demonstração algébrica</h3>
+    <div class="conta">\[ \begin{aligned} (a - b)^3 &= (a - b)(a - b)^2 \\ &= (a - b)(a^2 - 2ab + b^2) \\ &= a^3 - 2a^2b + ab^2 - a^2b + 2ab^2 - b^3 \\ &= a^3 - 3a^2b + 3ab^2 - b^3 \end{aligned} \]</div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 5</span>
+      <p class="enun">Desenvolva \((2x - 1)^3\).</p>
+      <p><strong>Resolução.</strong> Com \(a = 2x\) e \(b = 1\). Note que \(1^2 = 1\) e \(1^3 = 1\):</p>
+      <div class="conta">\[ \begin{aligned} (2x - 1)^3 &= (2x)^3 - 3 \cdot (2x)^2 \cdot 1 + 3 \cdot 2x \cdot 1^2 - 1^3 \\ &= 8x^3 - 12x^2 + 6x - 1 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \((2x - 1)^3 = 8x^3 - 12x^2 + 6x - 1\).</p>
+    </div>
+
+    <h2 id="termo-comum">7. Binômios com termo comum</h2>
+    <p>Outros padrões úteis também decorrem da distributividade. Para quaisquer números reais \(x\), \(p\) e \(q\):</p>
+    <div class="definicao">
+      <span class="rotulo">Termo comum</span>
+      <p style="margin:0">\((x + p)(x + q) = x^2 + (p + q)x + pq\)</p>
+    </div>
+    <h3>Demonstração</h3>
+    <div class="conta">\[ \begin{aligned} (x + p)(x + q) &= x^2 + xq + px + pq \\ &= x^2 + (p + q)x + pq \end{aligned} \]</div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 6</span>
+      <p class="enun">Desenvolva \((x - 3)(x + 7)\).</p>
+      <p><strong>Resolução.</strong> Com \(p = -3\) e \(q = 7\):</p>
+      <div class="conta">\[ \begin{aligned} (x - 3)(x + 7) &= x^2 + (-3 + 7)x + (-3) \cdot 7 \\ &= x^2 + 4x - 21 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \((x - 3)(x + 7) = x^2 + 4x - 21\).</p>
+    </div>
+
+    <h2 id="pratica">8. Colocando em prática</h2>
+    <p>Os produtos notáveis permitem fazer contas de cabeça e simplificar problemas de geometria.</p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 7</span>
+      <p class="enun">Calcule \(98^2\) sem usar o algoritmo usual da multiplicação.</p>
+      <p><strong>Resolução.</strong> Escrevemos \(98 = 100 - 2\):</p>
+      <div class="conta">\[ \begin{aligned} 98^2 &= (100 - 2)^2 \\ &= 100^2 - 2 \cdot 100 \cdot 2 + 2^2 \\ &= 10000 - 400 + 4 \\ &= 9604 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \(98^2 = 9.604\).</p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 8</span>
+      <p class="enun">Calcule \(103 \cdot 97\).</p>
+      <p><strong>Resolução.</strong> Escrevemos \(103 = 100 + 3\) e \(97 = 100 - 3\):</p>
+      <div class="conta">\[ \begin{aligned} 103 \cdot 97 &= (100 + 3)(100 - 3) \\ &= 100^2 - 3^2 \\ &= 10000 - 9 \\ &= 9991 \end{aligned} \]</div>
+      <p class="resposta"><strong>Resposta:</strong> \(103 \cdot 97 = 9.991\).</p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 9</span>
+      <p class="enun">A hipotenusa de um triângulo retângulo mede 101&nbsp;cm e um cateto mede 99&nbsp;cm. Determine a medida \(x\) do outro cateto.</p><div class="figura">@@E9@@</div>
+      <p><strong>Resolução.</strong> A hipotenusa é \(a = 101\), e os catetos são \(b = 99\) e \(c = x\). Pelo teorema de Pitágoras:</p>
+      <div class="conta">\[ \begin{aligned} x^2 &= 101^2 - 99^2 \\ &= (101 + 99)(101 - 99) \\ &= 200 \cdot 2 \\ &= 400 \\ \sqrt{x^2} &= \sqrt{400} \\ |x| &= 20 \\ x &= -20 \text{ ou } x = 20 \end{aligned} \]</div>
+      <p>Como \(x\) é uma medida, \(x > 0\). Logo, \(x = 20\).</p>
+      <p class="resposta"><strong>Resposta:</strong> o outro cateto mede 20&nbsp;cm.</p>
+    </div>
+
+    <h2 id="sintese">9. Síntese das identidades</h2>
+    <div class="tabela"><table>
+      <tr><th>Produto</th><th>Desenvolvimento</th></tr>
+      <tr><td>Quadrado da soma</td><td>\((a + b)^2 = a^2 + 2ab + b^2\)</td></tr>
+      <tr><td>Quadrado da diferença</td><td>\((a - b)^2 = a^2 - 2ab + b^2\)</td></tr>
+      <tr><td>Soma pela diferença</td><td>\((a + b)(a - b) = a^2 - b^2\)</td></tr>
+      <tr><td>Cubo da soma</td><td>\((a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\)</td></tr>
+      <tr><td>Cubo da diferença</td><td>\((a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3\)</td></tr>
+      <tr><td>Termo comum</td><td>\((x + p)(x + q) = x^2 + (p + q)x + pq\)</td></tr>
+    </table></div>
+
+    <div class="cuidado">
+      <h3>10. Fique atento!</h3>
+      <p><strong>Quadrado da soma não é soma dos quadrados.</strong> Em geral, \((a + b)^2 \neq a^2 + b^2\). A igualdade só ocorre, nos reais, quando \(ab = 0\).</p>
+      <p><strong>Quadrado da diferença não é diferença de quadrados.</strong> \((a - b)^2\) é o produto de dois fatores iguais; \(a^2 - b^2\) resulta do produto de dois fatores conjugados.</p>
+      <p><strong>Use parênteses ao substituir.</strong> \((3x)^2 = 9x^2\), e não \(3x^2\): a potência vale para todos os fatores do termo.</p>
+    </div>
+
+  </div>
+  </div>
+
+  <div class="cont">
+    <div class="leitura">
+      <p class="mao" style="margin:40px 0 0">agora é com você</p>
+      <h2 id="exercicio" style="margin-top:0">11. Tente resolver</h2>
+      <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+    </div>
+    @@ESC@@
+    <div class="leitura">
+      <h2 id="questoes">12. Mais questões para praticar</h2>
+      <p>Dez questões, todas com tutor e dicas. Tente sem olhar a resolução.</p>
+    </div>
+    @@Q@@
+  </div>
+
+  <div class="cont leitura">
+    <h2 id="alem">13. Indo além</h2>
+    <p>Até aqui, partimos de produtos e os transformamos em somas. Será que dá para fazer o caminho inverso? Por exemplo, como escrever \(x^2 + 6x + 9\) como um produto de fatores?</p>
+    <p class="mao">próximo estudo: fatoração de expressões algébricas, em breve</p>
+
+    <p class="pdf"><a class="bt" href="/posts/produtos-notaveis/produtos-notaveis.pdf" download>Baixar este post em PDF</a></p>
+    <p class="so-pdf">Mais questões no Estuda: estuda.profmariojonas.com.br</p>
+    <div class="estuda">
+      <div>
+        <h2>Quer treinar mais?</h2>
+        <p>No Estuda tem questões de álgebra e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
+      </div>
+      <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
+    </div>
+  </div>
+</main>
+<!--rodape-->
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/exercicio.js" defer></script>
+</body>
+</html>

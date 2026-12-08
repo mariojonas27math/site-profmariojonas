@@ -26,6 +26,7 @@
   .post h2,.leitura>h2{margin:8pt 0 4pt;break-after:avoid}
   .pg-cols>h2:first-child{margin-top:0}
   .pg-cols h2{font-size:12pt;break-after:avoid}
+  .pg-cols h2+p,.pg-cols h3+p,.pg-cols p:has(+.definicao),.pg-cols p:has(+.conta){break-after:avoid}
   .leitura p{margin:0 0 4pt;orphans:2;widows:2}
   .figura{margin:3pt 0;break-inside:avoid}
   .figura svg{width:62%;height:auto}
