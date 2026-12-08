@@ -60,6 +60,9 @@ def fig_ret_faixa(label):
 def fig_quad_area(area,lado,label):
     x0,y0,L=40,16,170
     b=caixa(x0,y0,L,L,"#DDF1E6",area,32)
-    b+='<path d="M%s %s h-14 v14 M%s %s h14 v-14"/>'%(x0+L,y0+L-14,x0,y0+L-14)
+    # marcas de 90° nos quatro cantos, sempre voltadas para dentro do quadrado
+    m=14; x1,y1=x0+L,y0+L
+    b+='<path d="M%s %s h%s v%s M%s %s h%s v%s M%s %s h%s v%s M%s %s h%s v%s" stroke-width="2"/>'%(
+        x0,y0+m,m,-m, x1,y0+m,-m,-m, x0,y1-m,m,m, x1,y1-m,-m,m)
     b+=italico(x0+L/2,y0+L+32,lado)+italico(x0+L+16,y0+L/2+9,lado,anchor="start")
     return svg("0 0 %d %d"%(x0+L+70,y0+L+46),b,label)

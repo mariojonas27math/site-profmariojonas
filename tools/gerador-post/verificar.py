@@ -28,6 +28,9 @@ try:
             if r["semtutor"]: prob.append("%s: %d cartão(ões) sem 4 mensagens do tutor" % (nome, r["semtutor"]))
             for e in erros: prob.append("console: " + e[:100])
             pg.screenshot(path="%s/%s.png" % (out, nome), full_page=True)
+            if nome == "desktop":
+                for i, f in enumerate(pg.query_selector_all(".figura svg")):
+                    f.screenshot(path="%s/figura-%02d.png" % (out, i + 1))
         b.close()
 finally:
     srv.terminate()

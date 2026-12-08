@@ -90,10 +90,12 @@ def cena(h,f,k,lh,lf,lhip,kind):
     b+='<path d="M%s %s H%s" stroke-width="4"/>'%(X0-40,Y0,max(base[0]+70,X0+150))
     if kind=="escada":
         dx,dy=base[0]-top[0],base[1]-top[1]; L=math.hypot(dx,dy); ux,uy=dx/L,dy/L; nx,ny=-uy,ux
-        for sg in (-1,1): b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="3"/>'%(top[0]+nx*5*sg,top[1]+ny*5*sg,base[0]+nx*5*sg,base[1]+ny*5*sg)
+        # os dois trilhos encostam na parede e no chão, sem atravessá-los
+        H,F=Y0-top[1],base[0]-X0; lam=1+10/(F*H/L)
+        for q in (1,lam): b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="3"/>'%(X0,Y0-H*q,X0+F*q,Y0)
         for t in [i/9 for i in range(1,9)]:
             cx,cy=top[0]+dx*t,top[1]+dy*t
-            b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="2"/>'%(cx-nx*5,cy-ny*5,cx+nx*5,cy+ny*5)
+            b+='<path d="M%.1f %.1f L%.1f %.1f" stroke-width="2"/>'%(cx,cy,cx+uy*10,cy-ux*10)
     else:
         b+='<path d="M%s %s L%s %s" stroke-width="3.5"/>'%(top[0],top[1],base[0],base[1])
     b+=canto(X0,Y0)

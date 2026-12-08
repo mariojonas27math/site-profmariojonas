@@ -46,7 +46,7 @@ def t_ret():
     x0,y0,w,h=70,20,240,180
     b='<path d="M%s %s H%s V%s H%s Z" fill="#DDF1E6"/>'%(x0,y0,x0+w,y0+h,x0)
     b+='<path d="M%s %s L%s %s" stroke-dasharray="9 7" stroke-width="3"/>'%(x0,y0+h,x0+w,y0)
-    b+='<path d="M%s %s H%s V%s"/>'%(x0,y0+h-14,x0+14,y0+h)
+    b+='<path d="M%s %s H%s V%s"/>'%(x0+w,y0+h-14,x0+w-14,y0+h)
     b+=txt(x0-12,y0+h/2+8,"30 m",26,anchor="end")+txt(x0+w/2,y0+h+30,"40 m",26)+txt(x0+w/2-14,y0+h/2-14,"d",30)
     return svg("0 0 360 245",b,"Terreno retangular de 30 m por 40 m com a diagonal d tracejada")
 fig_e7=t_ret()
