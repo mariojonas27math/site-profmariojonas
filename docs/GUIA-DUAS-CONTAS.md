@@ -63,5 +63,7 @@ Mesmo princípio: a central grava as teorias do banco em `~/Claude-Compartilhado
 - Letras: hipotenusa `a`, catetos `b` e `c` (ângulo reto em A; a = BC, b = AC, c = AB).
 - Exercícios sempre de múltipla escolha, com 3 dicas, tutor por alternativa errada e resolução (I, II, III, "Resposta: ... (alternativa X)").
 - Sem indicação de ano/série nos posts.
+- Figuras (padrão aprovado): SVG gerado por código com medidas conferidas; triângulos com fundo azul-claro (#DCEBFA) e escala automática; rótulos de 28 a 30 px; hipotenusa em traço grosso com a letra `a`; ângulo reto com quadradinho e ponto; cenas (escada, poste) com cotas (setas nas duas pontas e traços de chamada, texto girado na cota inclinada) e "Parede", "Poste", "Chão" escritos. Funções `dim`, `canto`, `cena`, `tri`, `tri_rot` em `tools/gerador-post/gen.py`.
+- Texto justificado (telas ≥ 640 px e PDF), incluindo questões e resoluções; equações no meio do texto nunca quebram.
 - Simulador interativo quando fizer sentido (Pitágoras tem um: `src/assets/simulador.js`).
 - Layout, cores e fontes do site estão aprovados (modelo Ilustrada 3). Não mudar.
