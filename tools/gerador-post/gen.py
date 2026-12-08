@@ -24,7 +24,7 @@ fig_class=svg("0 0 640 190",
 fig_lados=svg("0 0 280 210",
  '<path d="M60 160 L60 40 L230 160 Z"/><path d="M60 146 H74 V160"/>'
  +txt(40,34,"C",24,INK,"Lexend")+txt(36,184,"A",24,INK,"Lexend")+txt(244,184,"B",24,INK,"Lexend")
- +txt(34,106,"b")+txt(148,196,"c")+txt(162,86,"a"),
+ +txt(32,106,"b",30)+txt(148,200,"c",30)+txt(166,84,"a",30),
  "Triângulo retângulo ABC com ângulo reto em A: a hipotenusa a é o lado BC e os catetos são b (AC) e c (AB)")
 def tri_rot(cx,cy,deg,legv=84,legh=112):
     t=math.radians(deg); co,si=math.cos(t),math.sin(t)
@@ -47,41 +47,48 @@ def tri_rot(cx,cy,deg,legv=84,legh=112):
     return body
 fig_or=svg("0 0 680 190",tri_rot(113,95,0)+tri_rot(340,95,90)+tri_rot(567,95,205),
  "Três triângulos retângulos iguais em posições diferentes, com a hipotenusa a destacada em traço mais grosso")
-fig_dem=svg("0 0 270 270",
+fig_dem=svg("-14 -6 300 294",
  '<path d="M110 30 L230 110 L150 230 L30 150 Z" fill="#FFFFFF"/>'
  '<path d="M30 30 L110 30 L30 150 Z" fill="#DCEBFA"/><path d="M110 30 L230 30 L230 110 Z" fill="#DCEBFA"/>'
  '<path d="M230 110 L230 230 L150 230 Z" fill="#DCEBFA"/><path d="M30 150 L150 230 L30 230 Z" fill="#DCEBFA"/>'
  '<path d="M30 30 H230 V230 H30 Z"/><path d="M110 30 L230 110 L150 230 L30 150 Z"/>'
- +txt(130,138,"a²",34)+txt(70,22,"c",22)+txt(170,22,"b",22)+txt(246,74,"c",22)+txt(246,176,"b",22)
- +txt(90,254,"b",22)+txt(190,254,"c",22)+txt(14,94,"b",22)+txt(14,194,"c",22)+txt(178,58,"a",22),
+ +txt(130,138,"a²",34)+txt(70,22,"c",28)+txt(170,22,"b",28)+txt(246,74,"c",28)+txt(246,176,"b",28)
+ +txt(90,254,"b",28)+txt(190,254,"c",28)+txt(14,94,"b",28)+txt(14,194,"c",28)+txt(178,58,"a",28),
  "Quadrado de lado b mais c, formado por quatro triângulos retângulos iguais e um quadrado central de lado a")
 def fig_tri(v,h,lv,lh,lhyp,sc,label):
-    return svg("0 0 270 200", tri(60,160,v*sc,h*sc,lv,lh,lhyp), label)
+    sc=min(190/h,130/v); ox=round(70+(190-h*sc)/2,1)
+    return svg("0 0 300 215", tri(ox,172,v*sc,h*sc,lv,lh,lhyp,size=30), label)
 fig_e1=fig_tri(6,8,"6 cm","8 cm","x",14,"Triângulo retângulo com catetos de 6 cm e 8 cm e hipotenusa x")
 fig_e2=fig_tri(9,12,"9 cm","x","15 cm",10.5,"Triângulo retângulo com hipotenusa de 15 cm, um cateto de 9 cm e o outro cateto x")
 fig_e3=fig_tri(4,6,"4 cm","6 cm","x",20,"Triângulo retângulo com catetos de 4 cm e 6 cm e hipotenusa x")
+def solo(x0,x1,y):
+    h='<path d="M%s %s H%s"/>'%(x0,y,x1)
+    for x in range(int(x0)+8,int(x1),16): h+='<path d="M%s %s l-8 10" stroke-width="1.5"/>'%(x,y)
+    return h
 def ladder(h,f,hh,ff,ll):
-    k=30
-    return svg("0 0 250 230",
-      '<path d="M70 190 V40" stroke-width="4"/><path d="M30 190 H225"/><path d="M70 176 H84 V190"/><path d="M70 %s L%s 190" stroke-width="5"/>'%(190-h*k,70+f*k)
-      +txt(46,190-h*k/2+8,hh)+txt(70+f*k/2,214,ff)+txt(70+f*k/2+26,190-h*k/2-4,ll),
+    k=30; top=190-h*k; bx=70+f*k
+    rungs=''.join('<path d="M%.1f %.1f l-12 -8" stroke-width="2"/>'%(70+f*k*t*1.0,190-h*k*(1-t)) for t in (0.2,0.4,0.6,0.8))
+    return svg("0 0 260 240",
+      '<path d="M40 30 H70 V190 H40 Z" fill="#FCE3D3" stroke="none"/><path d="M70 30 V190" stroke-width="3"/>'+solo(40,235,190)
+      +'<path d="M70 176 H84 V190"/><path d="M70 %s L%s 190" stroke-width="5"/>'%(top,bx)
+      +txt(54,top+(190-top)/2+10,hh,30)+txt(70+f*k/2,226,ff,30)+txt(70+f*k/2+30,top+(190-top)/2-4,ll,30),
       "Parede vertical, chão horizontal e uma escada apoiada na parede")
 fig_esc=ladder(4,3,"h","3 m","5 m")
 fig_q1=fig_tri(5,12,"5 cm","12 cm","x",9,"Triângulo retângulo com catetos de 5 cm e 12 cm e hipotenusa x")
 fig_q2=fig_tri(8,15,"8 m","x","17 m",8,"Triângulo retângulo com hipotenusa de 17 m, um cateto de 8 m e o outro cateto x")
 fig_q3=fig_tri(7,9,"7 cm","9 cm","x",13,"Triângulo retângulo com catetos de 7 cm e 9 cm e hipotenusa x")
 def pole():
-    return svg("0 0 250 230",
-      '<path d="M60 190 V30" stroke-width="5"/><path d="M30 190 H225"/><path d="M60 176 H74 V190"/><path d="M60 30 L170 190" stroke-width="3"/>'
-      +txt(36,116,"h")+txt(115,214,"5 m")+txt(132,92,"13 m"),
+    return svg("0 0 260 240",
+      '<path d="M40 190 H235"/><path d="M60 190 V30" stroke-width="5"/>'+solo(30,235,190)+'<path d="M60 176 H74 V190"/><path d="M60 30 L170 190" stroke-width="3"/>'
+      +txt(34,120,"h",30)+txt(115,226,"5 m",30)+txt(136,90,"13 m",30),
       "Poste vertical, chão horizontal e um cabo do topo do poste até um ponto do chão a 5 m da base")
 fig_q4=pole()
-def terna(): 
-    sc=8
-    b=tri(20,150,3*sc,4*sc,"3","4","5",20,marker=8)
-    b+=tri(170,150,5*sc,12*sc,"5","12","13",20,marker=8)
-    b+=tri(330,150,8*sc,15*sc,"8","15","17",20,marker=8)
-    return svg("0 0 480 190",b,"Três triângulos retângulos com lados inteiros: 3, 4 e 5; 5, 12 e 13; 8, 15 e 17")
+def terna():
+    sc=10
+    b=tri(30,170,3*sc,4*sc,"3","4","5",24,marker=9)
+    b+=tri(150,170,5*sc,12*sc,"5","12","13",26,marker=12)
+    b+=tri(340,170,8*sc,15*sc,"8","15","17",26,marker=14)
+    return svg("0 0 540 215",b,"Três triângulos retângulos com lados inteiros: 3, 4 e 5; 5, 12 e 13; 8, 15 e 17")
 fig_terna=terna()
 
 def opts(lst):
