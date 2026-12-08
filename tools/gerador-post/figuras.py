@@ -57,3 +57,9 @@ def fig_ret_faixa(label):
     b+='<path d="M%s %s h%s M%s %s v12 M%s %s v12" stroke-width="2"/>'%(x0,y,A+K,x0,y-6,x0+A+K,y-6)
     b+=italico(x0+(A+K)/2,y+32,"x + 3")
     return svg("0 0 %d %d"%(x0+A+K+20,y+46),b,label)
+def fig_quad_area(area,lado,label):
+    x0,y0,L=40,16,170
+    b=caixa(x0,y0,L,L,"#DDF1E6",area,32)
+    b+='<path d="M%s %s h-14 v14 M%s %s h14 v-14"/>'%(x0+L,y0+L-14,x0,y0+L-14)
+    b+=italico(x0+L/2,y0+L+32,lado)+italico(x0+L+16,y0+L/2+9,lado,anchor="start")
+    return svg("0 0 %d %d"%(x0+L+70,y0+L+46),b,label)

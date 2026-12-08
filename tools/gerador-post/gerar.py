@@ -19,26 +19,25 @@ PROIBIDO = re.compile(r"gr[aá]tis|gratuit|doa[cç][aã]o|\b\d+\s?º\s?ano|\b\d+
 
 # ---------------------------------------------------------------- texto
 def inline(s):
-    partes = re.split(r"(\$\$.+?\$\$|\$(?:\\.|[^$\\])+?\$)", s)
-    out = []
-    for i, p in enumerate(partes):
-        if i % 2 == 1:
-            if p.startswith("$$"):
-                out.append("\\[ " + p[2:-2].strip() + " \\]")
-            else:
-                out.append("\\(" + p[1:-1].strip() + "\\)")
-        else:
-            p = p.replace("&", "&amp;").replace("&amp;nbsp;", "&nbsp;").replace("<", "&lt;").replace(">", "&gt;")
-            p = re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", r'<a href="\2">\1</a>', p)
-            p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
-            p = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", p)
-            p = re.sub(r"(\d) (cm²|cm³|cm|km/h|km|kg|mm|m²|m³|m|g|s|L|ml)\b(?![\w])", "\\1&nbsp;\\2", p)
-            out.append(p)
-    for i in range(1, len(out), 2):
-        m = re.match(r"[,.;:?!]", out[i + 1])
-        if m and out[i].startswith("\\("):
-            out[i] = '<span style="white-space:nowrap">%s%s</span>' % (out[i], m.group(0)); out[i + 1] = out[i + 1][1:]
-    return "".join(out)
+    eqs = []
+    def guarda(m):
+        p = m.group(0)
+        eqs.append("\\[ " + p[2:-2].strip() + " \\]" if p.startswith("$$") else "\\(" + p[1:-1].strip() + "\\)")
+        return "\x00%d\x00" % (len(eqs) - 1)
+    # equações saem do texto antes da formatação (negrito pode conter equação)
+    p = re.sub(r"\$\$.+?\$\$|\$(?:\\.|[^$\\])+?\$", guarda, s)
+    p = p.replace("&", "&amp;").replace("&amp;nbsp;", "&nbsp;").replace("<", "&lt;").replace(">", "&gt;")
+    p = re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", r'<a href="\2">\1</a>', p)
+    p = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p)
+    p = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", p)
+    p = re.sub(r"(\d) (cm²|cm³|cm|km/h|km|kg|mm|m²|m³|m|g|s|L|ml)\b(?![\w])", "\\1&nbsp;\\2", p)
+    # pontuação não se separa da equação no texto
+    def volta(m):
+        eq, pont = eqs[int(m.group(1))], m.group(2)
+        if pont and eq.startswith("\\("):
+            return '<span style="white-space:nowrap">%s%s</span>' % (eq, pont)
+        return eq + pont
+    return re.sub("\x00(\\d+)\x00([,.;:?!]?)", volta, p)
 
 def slug_id(t):
     t = re.sub(r"^\d+\.\s*", "", t).lower()
@@ -77,6 +76,8 @@ def figura(spec, ctx=""):
             return figuras.fig_fitas(g("l1", "75 cm"), g("l2", "1,5 m = 150 cm"), alt)
         if nome == "ret-faixa":
             return figuras.fig_ret_faixa(alt)
+        if nome == "quad-area":
+            return figuras.fig_quad_area(g("area", "49 m²"), g("lado", "x m"), alt)
         if nome == "quad-reorg":
             return figuras.fig_sd()
     except Exception as e:  # parâmetro faltando etc.
@@ -93,12 +94,13 @@ def tabela(linhas):
     h = '<div class="tabela%s"><table>\n<tr>' % (" larga" if larga else "") + "".join("<th>%s</th>" % inline(c) for c in rows[0]) + "</tr>\n"
     for r in rows[1:]:
         h += "<tr>"
-        for c in r:
+        for k, c in enumerate(r):
             cls = ""
             m = re.search(r"\{(ok|nao)\}\s*$", c)
             if m:
                 cls = ' class="%s"' % m.group(1); c = c[:m.start()].strip()
-            h += "<td%s>%s</td>" % (cls, inline(c))
+            rot = ' data-th="%s"' % _html.escape(rows[0][k].strip("*")) if larga and k and k < len(rows[0]) else ""
+            h += "<td%s%s>%s</td>" % (cls, rot, inline(c))
         h += "</tr>\n"
     return h + "</table></div>"
 
@@ -312,6 +314,7 @@ def main(caminho):
     plano = re.sub(r"<[^>]+>", " ", main_html + alem + "".join(q_cards) + "".join(t_cards))
     for m in PROIBIDO.finditer(plano): AVISOS.append("palavra/expressão proibida: '%s'" % m.group(0))
     if re.search(r"\\\([^)]*\*[^)]*\\\)", modelo): AVISOS.append("há '*' dentro de equação (use \\cdot)")
+    if re.search(r"(?<![\\a-z])cdot", texto): AVISOS.append("'cdot' sem barra invertida")
     cartao(fm, slug)
     print("OK: src/posts/%s/index.html | %d questões | gabarito %s" % (slug, len(letras), "".join(letras)))
     for a in AVISOS: print("AVISO:", a)

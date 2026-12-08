@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equações do segundo grau por fatoração · Prof. Mário Jonas</title>
+<meta name="description" content="Fatore o polinômio, encontre as raízes e confira quais valores resolvem o problema.">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/print.css" media="print">
+</head>
+<body>
+<!--topo:Blog-->
+<main id="conteudo" class="post">
+  <section class="faixa">
+    <div class="cont leitura">
+      <div class="trilha"><a href="/">Blog</a> › Álgebra</div>
+      <div class="etiquetas"><span class="etq borda">Teoria e exercícios</span><span class="etq">Equações</span><span class="etq">Simulador</span></div>
+      <h1><span class="marca-texto">Equações do segundo grau por fatoração</span></h1>
+      <p class="apoio">Resolução de equações quadráticas pela propriedade do produto nulo.</p>
+      <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 16 min de leitura</span></div>
+    </div>
+  </section>
+
+  <div class="cont leitura">
+  <div class="pg-cols">
+
+    <h2 id="da-equacao-ao-produto">1. Da equação ao produto</h2>
+    <p>Uma equação do segundo grau pode ser escrita na forma <span style="white-space:nowrap">\(ax^2+bx+c=0\),</span> com <span style="white-space:nowrap">\(a\),</span> \(b\) e \(c\) reais e <span style="white-space:nowrap">\(a\ne 0\).</span> Uma raiz é um valor de \(x\) que torna verdadeira a igualdade.</p>
+    <p>Para resolver por fatoração, primeiro obtenha uma expressão igual a zero. Em seguida, escreva o polinômio como produto de fatores. Se esses fatores forem do primeiro grau, você poderá encontrar as raízes resolvendo equações mais simples.</p>
+    <div class="dica">
+      <h3>Fatoração de expressões algébricas</h3>
+      <p>Em <a href="/posts/fatoracao-de-expressoes-algebricas/">Fatoração de expressões algébricas</a>, retome o fator comum, a diferença de quadrados e a soma e o produto. Essas técnicas ajudam a reconhecer os fatores antes de resolver a equação.</p>
+    </div>
+    <h2 id="propriedade-do-produto-nulo">2. Propriedade do produto nulo</h2>
+    <div class="definicao">
+      <span class="rotulo">Produto nulo</span>
+      <p style="margin:0">Para números reais \(a\) e <span style="white-space:nowrap">\(b\),</span> a igualdade \(a\cdot b=0\) vale se, e somente se, \(a=0\) ou <span style="white-space:nowrap">\(b=0\).</span> Os dois fatores também podem ser zero ao mesmo tempo.</p>
+    </div>
+    <p>Se um fator é zero, o produto vale zero. No sentido inverso, suponha que <span style="white-space:nowrap">\(a\cdot b=0\).</span> Se <span style="white-space:nowrap">\(a=0\),</span> já encontramos um fator nulo. Se <span style="white-space:nowrap">\(a\ne 0\),</span> podemos dividir os dois membros por \(a\) e obter <span style="white-space:nowrap">\(b=0\).</span></p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 1</span>
+      <p class="enun">Resolva \((x-4)(x+1)=0\) em <span style="white-space:nowrap">\(\mathbb{R}\).</span></p>
+    <p><strong>Resolução.</strong> Iguale cada fator a zero e resolva as duas possibilidades.</p>
+    <div class="conta">\[ \begin{aligned} x-4 &= 0 \qquad &x+1 &= 0\\ x &= 4 &x &= -1. \end{aligned} \]</div>
+    <p>Em <span style="white-space:nowrap">\(x=4\),</span> o primeiro fator é zero. Em <span style="white-space:nowrap">\(x=-1\),</span> o segundo fator é zero.</p>
+    <p class="resposta"><strong>Resposta:</strong> O conjunto solução é <span style="white-space:nowrap">\(S=\{-1,4\}\).</span></p>
+    </div>
+    <h2 id="equacao-com-fator-comum">3. Equação com fator comum</h2>
+    <div class="definicao">
+      <span class="rotulo">Retirada do fator comum</span>
+      <p style="margin:0">Se o termo constante é zero, então <span style="white-space:nowrap">\(ax^2+bx=x(ax+b)\).</span> A propriedade do produto nulo permite obter as soluções de \(x(ax+b)=0\) a partir de \(x=0\) ou <span style="white-space:nowrap">\(ax+b=0\).</span></p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 2</span>
+      <p class="enun">Resolva \(3x^2-12x=0\) em <span style="white-space:nowrap">\(\mathbb{R}\).</span></p>
+    <p><strong>Resolução.</strong> Coloque \(3x\) em evidência e iguale cada fator a zero.</p>
+    <div class="conta">\[ \begin{aligned} 3x^2-12x &= 3x(x-4)\\ 3x(x-4) &= 0\\ 3x &= 0 \quad \text{ou} \quad x-4=0\\ x &= 0 \quad \text{ou} \quad x=4. \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> O conjunto solução é <span style="white-space:nowrap">\(S=\{0,4\}\).</span></p>
+    </div>
+    <h2 id="equacao-com-diferenca-de-quadrados">4. Equação com diferença de quadrados</h2>
+    <div class="definicao">
+      <span class="rotulo">Dois fatores conjugados</span>
+      <p style="margin:0">Como <span style="white-space:nowrap">\((x-r)(x+r)=x^2-r^2\),</span> as soluções reais de \(x^2-r^2=0\) são \(x=r\) e <span style="white-space:nowrap">\(x=-r\).</span> Para <span style="white-space:nowrap">\(r=0\),</span> esses valores coincidem.</p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 3</span>
+      <p class="enun">Resolva \(x^2=25\) em <span style="white-space:nowrap">\(\mathbb{R}\).</span></p>
+    <p><strong>Resolução.</strong> Escreva a equação com zero no segundo membro e fatore.</p>
+    <div class="conta">\[ \begin{aligned} x^2-25 &= 0\\ (x-5)(x+5) &= 0\\ x-5 &= 0 \quad \text{ou} \quad x+5=0\\ x &= 5 \quad \text{ou} \quad x=-5. \end{aligned} \]</div>
+    <p>Você pode conferir pelo módulo.</p>
+    <div class="conta">\[ \begin{aligned} \sqrt{x^2} &= \sqrt{25}\\ |x| &= 5\\ x &= -5 \quad \text{ou} \quad x=5. \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> O conjunto solução é <span style="white-space:nowrap">\(S=\{-5,5\}\).</span></p>
+    </div>
+    <h2 id="equacoes-com-trinomios">5. Equações com trinômios</h2>
+    <div class="definicao">
+      <span class="rotulo">Fatoração de um trinômio</span>
+      <p style="margin:0">Se \(m+n=b\) e <span style="white-space:nowrap">\(mn=c\),</span> então <span style="white-space:nowrap">\(x^2+bx+c=(x+m)(x+n)\).</span> A distributiva confirma a identidade. As soluções da equação são \(-m\) e <span style="white-space:nowrap">\(-n\).</span> Quando <span style="white-space:nowrap">\(m=n\),</span> os fatores coincidem e a equação tem uma única solução real distinta, chamada raiz dupla.</p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 4</span>
+      <p class="enun">Resolva \(x^2+x-12=0\) em <span style="white-space:nowrap">\(\mathbb{R}\).</span></p>
+    <p><strong>Resolução.</strong> Procure dois inteiros com soma \(1\) e produto <span style="white-space:nowrap">\(-12\).</span> Como \(4+(-3)=1\) e <span style="white-space:nowrap">\(4\cdot(-3)=-12\),</span> use os fatores \(x+4\) e <span style="white-space:nowrap">\(x-3\).</span></p>
+    <div class="conta">\[ \begin{aligned} x^2+x-12 &= 0\\ (x+4)(x-3) &= 0\\ x+4 &= 0 \quad \text{ou} \quad x-3=0\\ x &= -4 \quad \text{ou} \quad x=3. \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> O conjunto solução é <span style="white-space:nowrap">\(S=\{-4,3\}\).</span></p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 5</span>
+      <p class="enun">Resolva \(x^2-6x+9=0\) em <span style="white-space:nowrap">\(\mathbb{R}\).</span></p>
+    <p><strong>Resolução.</strong> O termo do meio é <span style="white-space:nowrap">\(-2\cdot x\cdot 3=-6x\).</span> O trinômio é o quadrado de <span style="white-space:nowrap">\(x-3\).</span></p>
+    <div class="conta">\[ \begin{aligned} x^2-6x+9 &= 0\\ (x-3)(x-3) &= 0\\ x-3 &= 0\\ x &= 3. \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> O conjunto solução é <span style="white-space:nowrap">\(S=\{3\}\),</span> e \(3\) é uma raiz dupla.</p>
+    </div>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 6</span>
+      <p class="enun">Resolva \(2x^2+x-3=0\) em <span style="white-space:nowrap">\(\mathbb{R}\).</span></p>
+    <p><strong>Resolução.</strong> Escreva \(x\) como <span style="white-space:nowrap">\(3x-2x\).</span> Agrupe os termos para obter fatores de primeiro grau.</p>
+    <div class="conta">\[ \begin{aligned} 2x^2+x-3 &= 2x^2-2x+3x-3\\ &= 2x(x-1)+3(x-1)\\ &= (2x+3)(x-1). \end{aligned} \]</div>
+    <div class="conta">\[ \begin{aligned} (2x+3)(x-1) &= 0\\[6pt] 2x+3 &= 0 \quad \text{ou} \quad x-1=0\\[6pt] x &= -\frac{3}{2} \quad \text{ou} \quad x=1. \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> O conjunto solução é <span style="white-space:nowrap">\(S=\left\{-\frac{3}{2},1\right\}\).</span></p>
+    </div>
+    <h2 id="aplicacao-em-uma-medida">6. Aplicação em uma medida</h2>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 7</span>
+      <p class="enun">Um canteiro quadrado tem área de <span style="white-space:nowrap">\(49\,\mathrm{m^2}\).</span> Quanto mede cada lado?</p>
+    <p><strong>Resolução.</strong> Seja \(x\) a medida do lado em metros. Como se trata do lado de um quadrado de área positiva, <span style="white-space:nowrap">\(x>0\).</span> Pela fórmula da área, <span style="white-space:nowrap">\(x^2=49\).</span></p>
+    <div class="conta">\[ \begin{aligned} x^2-49 &= 0\\ (x-7)(x+7) &= 0\\ x &= 7 \quad \text{ou} \quad x=-7. \end{aligned} \]</div>
+    <p>A condição \(x>0\) seleciona a medida. A conferência pelo módulo dá</p>
+    <div class="conta">\[ \begin{aligned} \sqrt{x^2} &= \sqrt{49}\\ |x| &= 7\\ x &= -7 \quad \text{ou} \quad x=7. \end{aligned} \]</div>
+    <p>Como <span style="white-space:nowrap">\(x>0\),</span> temos <span style="white-space:nowrap">\(|x|=x=7\).</span> A área confere, pois <span style="white-space:nowrap">\(7\,\mathrm{m}\cdot 7\,\mathrm{m}=49\,\mathrm{m^2}\).</span></p>
+    <p class="resposta"><strong>Resposta:</strong> Cada lado do canteiro mede <span style="white-space:nowrap">\(7\,\mathrm{m}\).</span></p>
+    </div>
+    <div class="figura"><svg viewBox="0 0 280 232" width="280" height="232" role="img" aria-label="Canteiro quadrado com área de 49 metros quadrados e dois lados adjacentes rotulados com a medida desconhecida x." fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="16" width="170" height="170" fill="#DDF1E6"/><text x="125.0" y="111.2" font-family="Caveat" font-size="32" fill="#2B59C3" stroke="none" text-anchor="middle">49 m²</text><path d="M210 172 h-14 v14 M40 172 h14 v-14"/><text x="125.0" y="218" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="middle">x m</text><text x="226" y="110.0" font-family="Caveat" font-size="26" fill="#2B59C3" stroke="none" text-anchor="start">x m</text></svg></div>
+    <p>Agora experimente: escolha \(r\) e \(s\) no gráfico de <span style="white-space:nowrap">\(y=(x-r)(x-s)\).</span> Quais valores de \(x\) tornam o produto zero? O que acontece com a parábola no eixo horizontal quando <span style="white-space:nowrap">\(r=s\)?</span></p>
+    <p class="mao nota so-tela">experimente: mude r e s</p>
+    <div class="sim" id="sim-par">
+      <div class="sim-ctl">
+        <label for="par-r">\(r\): <output id="par-or">-2</output></label>
+        <input type="range" id="par-r" min="-5" max="5" step="1" value="-2">
+        <label for="par-s">\(s\): <output id="par-os">3</output></label>
+        <input type="range" id="par-s" min="-5" max="5" step="1" value="3">
+      </div>
+      <div class="figura sim-fig"><svg id="par-svg" viewBox="0 0 320 260" style="aspect-ratio:320/260" role="img" aria-label="Gráfico da parábola y = (x - r)(x - s) com as raízes marcadas no eixo horizontal" fill="none" stroke="#1F2A44" stroke-width="1.5"><path d="M20 126v8"/><path d="M40 126v8"/><path d="M60 126v8"/><path d="M80 126v8"/><path d="M100 126v8"/><path d="M120 126v8"/><path d="M140 126v8"/><path d="M160 126v8"/><path d="M180 126v8"/><path d="M200 126v8"/><path d="M220 126v8"/><path d="M240 126v8"/><path d="M260 126v8"/><path d="M280 126v8"/><path d="M300 126v8"/><path d="M10 130H310 M160 8V252" /><polyline points="42.0,8.5 44.0,13.0 46.0,17.3 48.0,21.6 50.0,25.9 52.0,30.0 54.0,34.1 56.0,38.2 58.0,42.1 60.0,46.0 62.0,49.8 64.0,53.6 66.0,57.2 68.0,60.8 70.0,64.4 72.0,67.8 74.0,71.2 76.0,74.6 78.0,77.8 80.0,81.0 82.0,84.1 84.0,87.2 86.0,90.1 88.0,93.0 90.0,95.9 92.0,98.6 94.0,101.3 96.0,104.0 98.0,106.5 100.0,109.0 102.0,111.4 104.0,113.8 106.0,116.0 108.0,118.2 110.0,120.4 112.0,122.4 114.0,124.4 116.0,126.4 118.0,128.2 120.0,130.0 122.0,131.7 124.0,133.4 126.0,134.9 128.0,136.4 130.0,137.9 132.0,139.2 134.0,140.5 136.0,141.8 138.0,142.9 140.0,144.0 142.0,145.0 144.0,146.0 146.0,146.8 148.0,147.6 150.0,148.4 152.0,149.0 154.0,149.6 156.0,150.2 158.0,150.6 160.0,151.0 162.0,151.3 164.0,151.6 166.0,151.7 168.0,151.8 170.0,151.9 172.0,151.8 174.0,151.7 176.0,151.6 178.0,151.3 180.0,151.0 182.0,150.6 184.0,150.2 186.0,149.6 188.0,149.0 190.0,148.4 192.0,147.6 194.0,146.8 196.0,146.0 198.0,145.0 200.0,144.0 202.0,142.9 204.0,141.8 206.0,140.5 208.0,139.2 210.0,137.9 212.0,136.4 214.0,134.9 216.0,133.4 218.0,131.7 220.0,130.0 222.0,128.2 224.0,126.4 226.0,124.4 228.0,122.4 230.0,120.4 232.0,118.2 234.0,116.0 236.0,113.8 238.0,111.4 240.0,109.0 242.0,106.5 244.0,104.0 246.0,101.3 248.0,98.6 250.0,95.9 252.0,93.0 254.0,90.1 256.0,87.2 258.0,84.1 260.0,81.0 262.0,77.8 264.0,74.6 266.0,71.2 268.0,67.8 270.0,64.4 272.0,60.8 274.0,57.2 276.0,53.6 278.0,49.8 280.0,46.0 282.0,42.1 284.0,38.2 286.0,34.1 288.0,30.0 290.0,25.9 292.0,21.6 294.0,17.3 296.0,13.0 298.0,8.5" stroke="#2B59C3" stroke-width="3"/><circle cx="120" cy="130" r="5" fill="#F6C3A0"/><text x="120" y="150" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">-2</text><circle cx="220" cy="130" r="5" fill="#F6C3A0"/><text x="220" y="150" font-family="Caveat" font-size="22" fill="#2B59C3" stroke="none" text-anchor="middle">3</text></svg></div>
+      <div class="conta sim-out" id="par-out" aria-live="polite">\[ \begin{aligned} y &= (x+2)(x-3) \\ &= x^2 - x - 6 \\ S &= \{-2,\ 3\} \end{aligned} \]</div>
+    </div>
+    <h2 id="fique-atento">7. Fique atento!</h2>
+    <div class="cuidado">
+      <h3>Fique atento!</h3>
+      <p><strong>Aplicar o produto nulo com segundo membro diferente de zero.</strong> Em <span style="white-space:nowrap">\(x(x-4)=5\),</span> reorganize a equação para obter zero antes de fatorar o polinômio resultante.</p>
+    <p><strong>Dividir a equação por <span style="white-space:nowrap">\(x\).</span></strong> Em <span style="white-space:nowrap">\(x(x-4)=0\),</span> essa divisão exclui o caso <span style="white-space:nowrap">\(x=0\).</span> Iguale os dois fatores a zero, um de cada vez.</p>
+    <p><strong>Copiar o sinal do fator para a raiz.</strong> O fator \(x+3\) é zero em <span style="white-space:nowrap">\(x=-3\).</span> Resolva a equação de primeiro grau para determinar o sinal.</p>
+    <p><strong>Usar qualquer raiz como medida.</strong> Em uma aplicação, confira as condições do enunciado. Para o lado de um quadrado de área positiva, mantenha a raiz positiva.</p>
+    </div>
+    <div class="tabela larga"><table>
+<tr><th><strong>Forma fatorada</strong></th><th><strong>Condição</strong></th><th><strong>Conjunto solução</strong></th></tr>
+<tr><td>\(x(ax+b)=0\)</td><td data-th="Condição">\(a\ne 0\)</td><td data-th="Conjunto solução">\(\left\{0,-\dfrac{b}{a}\right\}\)</td></tr>
+<tr><td>\((x-r)(x+r)=0\)</td><td data-th="Condição">\(r\in\mathbb{R}\)</td><td data-th="Conjunto solução">\(\{-r,r\}\)</td></tr>
+<tr><td>\((x-r)(x-s)=0\)</td><td data-th="Condição">\(r,s\in\mathbb{R}\) e \(r\ne s\)</td><td data-th="Conjunto solução">\(\{r,s\}\)</td></tr>
+<tr><td>\((x-r)^2=0\)</td><td data-th="Condição">\(r\in\mathbb{R}\)</td><td data-th="Conjunto solução">\(\{r\}\)</td></tr>
+</table></div>
+
+  </div>
+  </div>
+
+  <div class="cont">
+    <div class="leitura">
+      <p class="mao" style="margin:40px 0 0">agora é com você</p>
+      <h2 id="exercicio" style="margin-top:0">8. Tente resolver</h2>
+      <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+    </div>
+    <div class="exercicio" id="q1" data-certa="B">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Produto nulo</span></div>
+<p>Qual é o conjunto solução de \(2x^2-10x=0\) em <span style="white-space:nowrap">\(\mathbb{R}\)?</span></p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(\{5\}\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(\{0,5\}\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(\{-5,0\}\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(\{0,10\}\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(\{5\}\)?</span> Qual valor torna nulo o fator que você retirou?</p></template>
+<template data-tutor="B"><p>Isso! Agora me diga: Qual solução seria perdida se você dividisse a equação por <span style="white-space:nowrap">\(x\)?</span></p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(\{-5,0\}\)?</span> Qual sinal o número deve ter para anular <span style="white-space:nowrap">\(x-5\)?</span></p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(\{0,10\}\)?</span> Confira o quociente de \(10\) por \(2\) ao retirar o fator comum.</p></template>
+<template data-dica="1"><p>Procure um fator comum.</p></template>
+<template data-dica="2"><p>Retire \(2x\) e identifique o fator que sobra.</p></template>
+<template data-dica="3"><p>Iguale \(2x\) e \(x-5\) a zero, cada um em uma equação.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Fatore o primeiro membro.</span></div>
+    <div class="conta">\[ \begin{aligned} 2x^2-10x &= 2x(x-5) \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Aplique o produto nulo.</span></div>
+    <div class="conta">\[ \begin{aligned} 2x &= 0 \quad \text{ou} \quad x-5=0 \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Resolva as duas equações.</span></div>
+    <div class="conta">\[ \begin{aligned} x &= 0 \quad \text{ou} \quad x=5 \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> O conjunto solução é \(\{0,5\}\) (alternativa B).</p>
+</div>
+</div>
+</div>
+
+    <div class="leitura">
+      <h2 id="questoes">9. Mais questões para praticar</h2>
+      <p>Todas com tutor e dicas. Tente sem olhar a resolução.</p>
+    </div>
+    <div class="exercicio" id="q2" data-certa="D">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 1</span></div>
+<p>Qual é o conjunto solução de \(x^2-36=0\) em <span style="white-space:nowrap">\(\mathbb{R}\)?</span></p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(\{6\}\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(\{-6\}\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(\{-36,36\}\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(\{-6,6\}\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(\{6\}\)?</span> Qual valor anula o segundo fator?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(\{-6\}\)?</span> Qual valor anula o primeiro fator?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(\{-36,36\}\)?</span> Qual número elevado ao quadrado resulta em <span style="white-space:nowrap">\(36\)?</span></p></template>
+<template data-tutor="D"><p>Isso! Agora me diga: Por que duas soluções aparecem mesmo sendo uma única equação?</p></template>
+<template data-dica="1"><p>Identifique a diferença de quadrados.</p></template>
+<template data-dica="2"><p>Escreva \(36\) como o quadrado de um inteiro positivo.</p></template>
+<template data-dica="3"><p>Iguale \(x-6\) e \(x+6\) a zero separadamente.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Fatore a diferença de quadrados.</span></div>
+    <div class="conta">\[ \begin{aligned} x^2-36 &= (x-6)(x+6) \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Iguale cada fator a zero.</span></div>
+    <div class="conta">\[ \begin{aligned} x-6 &= 0 \quad \text{ou} \quad x+6=0 \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Encontre as raízes e confira pelo módulo.</span></div>
+    <div class="conta">\[ \begin{aligned} x^2 &= 36\\ \sqrt{x^2} &= \sqrt{36}\\ |x| &= 6\\ x &= -6 \quad \text{ou} \quad x=6 \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> O conjunto solução é \(\{-6,6\}\) (alternativa D).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q3" data-certa="A">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 2</span></div>
+<p>Qual é o conjunto solução de \(x^2+2x=15\) em <span style="white-space:nowrap">\(\mathbb{R}\)?</span></p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(\{-5,3\}\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(\{-3,5\}\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(\{-5,-3\}\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(\{3,5\}\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Isso! Agora me diga: Quais dois números aparecem nos fatores antes de você igualá-los a zero?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(\{-3,5\}\)?</span> Confira se os fatores associados a essas raízes produzem o termo <span style="white-space:nowrap">\(+2x\).</span></p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(\{-5,-3\}\)?</span> Qual sinal resolve a equação <span style="white-space:nowrap">\(x-3=0\)?</span></p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(\{3,5\}\)?</span> Qual valor resolve a equação <span style="white-space:nowrap">\(x+5=0\)?</span></p></template>
+<template data-dica="1"><p>Escreva a equação com zero no segundo membro.</p></template>
+<template data-dica="2"><p>Procure dois inteiros cuja soma seja \(2\) e cujo produto seja <span style="white-space:nowrap">\(-15\).</span></p></template>
+<template data-dica="3"><p>Use \((x+5)(x-3)=0\) e resolva cada fator.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Passe todos os termos para o primeiro membro.</span></div>
+    <div class="conta">\[ \begin{aligned} x^2+2x-15 &= 0 \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Use \(5+(-3)=2\) e \(5\cdot(-3)=-15\) para fatorar.</span></div>
+    <div class="conta">\[ \begin{aligned} x^2+2x-15 &= (x+5)(x-3) \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Aplique o produto nulo e resolva.</span></div>
+    <div class="conta">\[ \begin{aligned} x+5 &= 0 \quad \text{ou} \quad x-3=0\\ x &= -5 \quad \text{ou} \quad x=3 \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> O conjunto solução é \(\{-5,3\}\) (alternativa A).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q4" data-certa="C">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 3</span></div>
+<p>Qual é o conjunto solução de \(4x^2-12x+9=0\) em <span style="white-space:nowrap">\(\mathbb{R}\)?</span></p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(\left\{-\frac32,\frac32\right\}\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(\left\{-\frac32\right\}\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(\left\{\frac32\right\}\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(\{3\}\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(\left\{-\frac32,\frac32\right\}\)?</span> Confira se os dois fatores têm sinais opostos ou se são iguais.</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(\left\{-\frac32\right\}\)?</span> Resolva \(2x-3=0\) somando \(3\) aos dois membros.</p></template>
+<template data-tutor="C"><p>Isso! Agora me diga: Por que dois fatores iguais geram apenas um valor distinto?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(\{3\}\)?</span> Depois de isolar <span style="white-space:nowrap">\(2x\),</span> qual divisão ainda falta?</p></template>
+<template data-dica="1"><p>Verifique se o trinômio é um quadrado perfeito.</p></template>
+<template data-dica="2"><p>Compare o termo misto com <span style="white-space:nowrap">\(-2\cdot 2x\cdot 3\).</span></p></template>
+<template data-dica="3"><p>Iguale \(2x-3\) a zero e divida pelo coeficiente de <span style="white-space:nowrap">\(x\).</span></p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Reconheça o quadrado perfeito.</span></div>
+    <div class="conta">\[ \begin{aligned} 4x^2-12x+9 &= (2x)^2-2\cdot 2x\cdot 3+3^2\\ &= (2x-3)^2 \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Iguale o fator repetido a zero.</span></div>
+    <div class="conta">\[ \begin{aligned} 2x-3 &= 0 \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Resolva a equação de primeiro grau.</span></div>
+    <div class="conta">\[ \begin{aligned} 2x &= 3\\[6pt] x &= \frac{3}{2} \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> O conjunto solução é \(\left\{\frac32\right\}\) (alternativa C).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q5" data-certa="B">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 4</span></div>
+<p>Uma placa quadrada tem área de <span style="white-space:nowrap">\(81\,\mathrm{cm^2}\).</span> Qual é a medida de um lado?</p>
+<div class="alts alts-1" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(6\,\mathrm{cm}\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(9\,\mathrm{cm}\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(18\,\mathrm{cm}\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(20{,}25\,\mathrm{cm}\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(6\,\mathrm{cm}\)?</span> Confira a área obtida ao multiplicar esse comprimento por ele mesmo.</p></template>
+<template data-tutor="B"><p>Isso! Agora me diga: Por que apenas uma raiz pode representar a medida do lado?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(18\,\mathrm{cm}\)?</span> Confira se a medida indicada corresponde a um único lado do quadrado.</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(20{,}25\,\mathrm{cm}\)?</span> A área do quadrado é obtida multiplicando a medida do lado por ela mesma. Confira se dividir a área por quatro usa essa relação.</p></template>
+<template data-dica="1"><p>Escreva a área em função da medida do lado.</p></template>
+<template data-dica="2"><p>Chame de \(x\) a medida do lado em centímetros e fatore <span style="white-space:nowrap">\(x^2-81\).</span></p></template>
+<template data-dica="3"><p>Resolva \((x-9)(x+9)=0\) e use a condição <span style="white-space:nowrap">\(x>0\).</span></p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Use a fórmula da área com <span style="white-space:nowrap">\(x>0\).</span></span></div>
+    <div class="conta">\[ \begin{aligned} x^2 &= 81 \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Fatore e aplique o produto nulo.</span></div>
+    <div class="conta">\[ \begin{aligned} x^2-81 &= 0\\ (x-9)(x+9) &= 0\\ x &= -9 \quad \text{ou} \quad x=9 \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Confira pelo módulo e escolha a raiz positiva, pois \(x>0\) e \(|x|=x\) nesse domínio.</span></div>
+    <div class="conta">\[ \begin{aligned} \sqrt{x^2} &= \sqrt{81}\\ |x| &= 9\\ x &= -9 \quad \text{ou} \quad x=9\\ x &= 9 \quad (x>0). \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> O lado da placa mede \(9\,\mathrm{cm}\) (alternativa B).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q6" data-certa="D">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Questão 5</span></div>
+<p>Qual é o conjunto solução de \(3x^2+2=7x\) em <span style="white-space:nowrap">\(\mathbb{R}\)?</span></p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(\left\{-\frac13,2\right\}\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(\{1,2\}\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(\left\{\frac13,6\right\}\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(\left\{\frac13,2\right\}\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(\left\{-\frac13,2\right\}\)?</span> Confira o sinal necessário para anular <span style="white-space:nowrap">\(3x-1\).</span></p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(\{1,2\}\)?</span> Em <span style="white-space:nowrap">\(3x-1=0\),</span> lembre-se de isolar \(x\) depois de obter <span style="white-space:nowrap">\(3x=1\).</span></p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(\left\{\frac13,6\right\}\)?</span> Confira se, ao fatorar <span style="white-space:nowrap">\(3x^2-6x\),</span> o fator entre parênteses usa \(6\) ou o quociente de \(6\) por <span style="white-space:nowrap">\(3\).</span></p></template>
+<template data-tutor="D"><p>Isso! Agora me diga: Como você pode conferir uma das raízes diretamente na equação original?</p></template>
+<template data-dica="1"><p>Coloque todos os termos no primeiro membro e use agrupamento.</p></template>
+<template data-dica="2"><p>Divida o termo \(-7x\) em \(-6x-x\) e agrupe os termos dois a dois.</p></template>
+<template data-dica="3"><p>Iguale os fatores \(3x-1\) e \(x-2\) a zero.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Reorganize e separe o termo do meio.</span></div>
+    <div class="conta">\[ \begin{aligned} 3x^2-7x+2 &= 3x^2-6x-x+2 \end{aligned} \]</div>
+    <div class="passo"><span class="num">II)</span><span>Fatore por agrupamento.</span></div>
+    <div class="conta">\[ \begin{aligned} 3x^2-6x-x+2 &= 3x(x-2)-(x-2)\\ &= (3x-1)(x-2) \end{aligned} \]</div>
+    <div class="passo"><span class="num">III)</span><span>Aplique o produto nulo e isole <span style="white-space:nowrap">\(x\).</span></span></div>
+    <div class="conta">\[ \begin{aligned} 3x-1 &= 0 \quad \text{ou} \quad x-2=0\\[6pt] x &= \frac{1}{3} \quad \text{ou} \quad x=2 \end{aligned} \]</div>
+<p class="resposta"><strong>Resposta:</strong> O conjunto solução é \(\left\{\frac13,2\right\}\) (alternativa D).</p>
+</div>
+</div>
+</div>
+
+  </div>
+
+  <div class="cont leitura">
+    <h2 id="alem">10. Indo além</h2>
+    <p>Ao tentar fatorar <span style="white-space:nowrap">\(x^2-2=0\),</span> você encontra raízes reais, embora nenhuma delas seja inteira. Já em <span style="white-space:nowrap">\(x^2+2=0\),</span> nenhum número real tem o quadrado pedido. Como podemos prever quantas raízes reais uma equação quadrática tem a partir de seus coeficientes? Como encontrar essas raízes quando os fatores não aparecem de imediato?</p>
+    <p class="mao">próximo estudo: discriminante e fórmula resolutiva da equação do segundo grau, em breve</p>
+
+    <p class="pdf"><a class="bt" href="/posts/equacoes-do-segundo-grau-por-fatoracao/equacoes-do-segundo-grau-por-fatoracao.pdf" download>Baixar este post em PDF</a></p>
+    <p class="so-pdf">Mais questões no Estuda: estuda.profmariojonas.com.br</p>
+    <div class="estuda">
+      <div>
+        <h2>Quer treinar mais?</h2>
+        <p>No Estuda tem questões de álgebra e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
+      </div>
+      <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
+    </div>
+  </div>
+</main>
+<!--rodape-->
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/simulador-parabola.js" defer></script>
+<script src="/assets/exercicio.js" defer></script>
+</body>
+</html>
