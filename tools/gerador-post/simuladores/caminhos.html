@@ -1,0 +1,15 @@
+<p class="mao nota so-tela">experimente: mude a quantidade de caminhos de cada trecho</p>
+    <div class="sim" id="sim-caminhos">
+      <div class="sim-ctl">
+        <label for="cam-a">Casa → Mercado: <output id="cam-oa">2</output></label>
+        <input type="range" id="cam-a" min="1" max="4" step="1" value="2">
+        <label for="cam-b">Mercado → Praça: <output id="cam-ob">3</output></label>
+        <input type="range" id="cam-b" min="1" max="4" step="1" value="3">
+        <label for="cam-c">Casa → Escola: <output id="cam-oc">3</output></label>
+        <input type="range" id="cam-c" min="1" max="4" step="1" value="3">
+        <label for="cam-d">Escola → Praça: <output id="cam-od">2</output></label>
+        <input type="range" id="cam-d" min="1" max="4" step="1" value="2">
+      </div>
+      <div class="figura sim-fig"><svg id="cam-svg" viewBox="0 0 320 96" style="aspect-ratio:auto" role="img" aria-label="Quadradinhos que representam os trajetos completos pelo mercado e pela escola" fill="none" stroke="#1F2A44" stroke-width="1.5"></svg></div>
+      <div class="conta sim-out" id="cam-out" aria-live="polite">\[ 2\cdot3 + 3\cdot2 = 6 + 6 = 12 \]</div>
+    </div>

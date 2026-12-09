@@ -66,3 +66,46 @@ def fig_quad_area(area,lado,label):
         x0,y0+m,m,-m, x1,y0+m,-m,-m, x0,y1-m,m,m, x1,y1-m,-m,m)
     b+=italico(x0+L/2,y0+L+32,lado)+italico(x0+L+16,y0+L/2+9,lado,anchor="start")
     return svg("0 0 %d %d"%(x0+L+70,y0+L+46),b,label)
+
+def _curva(p1,p2,off):
+    (x1,y1),(x2,y2)=p1,p2; dx,dy=x2-x1,y2-y1; L=(dx*dx+dy*dy)**0.5; nx,ny=-dy/L,dx/L
+    cx,cy=(x1+x2)/2+nx*off,(y1+y2)/2+ny*off
+    return cx,cy
+def fig_mapa(label):
+    """Mapa Casa -> (Mercado | Escola) -> Praça com 2+3 e 3+2 caminhos."""
+    W,H=640,360
+    b='<defs><marker id="seta-mapa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#1F2A44" stroke="none"/></marker></defs>'
+    nos={"Casa":(70,180,"#DCEBFA"),"Mercado":(320,62,"#FFF1C9"),"Escola":(320,298,"#DDF1E6"),"Praça":(570,180,"#DCEBFA")}
+    w,h=104,46
+    def borda(n,m):
+        x1,y1,_=nos[n]; x2,y2,_=nos[m]
+        return (x1,y1),(x2,y2)
+    def liga(a,b_,k,prefixo,ini):
+        nonlocal b
+        (x1,y1),(x2,y2)=borda(a,b_)
+        dx,dy=x2-x1,y2-y1; L=(dx*dx+dy*dy)**0.5; ux,uy=dx/L,dy/L
+        # pontos de saída/chegada na borda dos retângulos
+        def corta(x,y,sx,sy):
+            t=min((w/2)/abs(sx) if sx else 1e9,(h/2)/abs(sy) if sy else 1e9); return x+sx*t,y+sy*t
+        s=corta(x1,y1,ux,uy); e=corta(x2,y2,-ux,-uy)
+        for i in range(k):
+            off=(i-(k-1)/2)*54
+            cx,cy=_curva(s,e,off*2)
+            b+='<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" stroke-width="2.2" marker-end="url(#seta-mapa)"/>'%(s[0],s[1],cx,cy,e[0],e[1])
+            mx,my=0.25*s[0]+0.5*cx+0.25*e[0],0.25*s[1]+0.5*cy+0.25*e[1]
+            b+='<text x="%.1f" y="%.1f" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">%s%d</text>'%(mx,my+5,prefixo,ini+i)
+    liga("Casa","Mercado",2,"M",1); liga("Mercado","Praça",3,"M",3)
+    liga("Casa","Escola",3,"E",1); liga("Escola","Praça",2,"E",4)
+    for n,(x,y,f) in nos.items():
+        b+='<rect x="%s" y="%s" width="%s" height="%s" rx="12" fill="%s"/>'%(x-w/2,y-h/2,w,h,f)
+        b+=lab(x,y+7,n,19)
+    return svg("0 0 %d %d"%(W,H),b,label)
+def fig_grade(label):
+    """Grade 2 x 3 com as retas H1..H3 e V1..V4 nomeadas."""
+    x0,y0,c=60,34,90
+    b='<rect x="%s" y="%s" width="%s" height="%s" fill="#FFF8E7"/>'%(x0,y0,3*c,2*c)
+    for i in range(4): b+='<path d="M%s %s v%s"/>'%(x0+i*c,y0,2*c)
+    for j in range(3): b+='<path d="M%s %s h%s"/>'%(x0,y0+j*c,3*c)
+    for i in range(4): b+=lab(x0+i*c,y0-12,"V%d"%(i+1),17)
+    for j in range(3): b+=lab(x0-30,y0+(2-j)*c+6,"H%d"%(j+1),17)
+    return svg("0 0 %d %d"%(x0+3*c+30,y0+2*c+20),b,label)

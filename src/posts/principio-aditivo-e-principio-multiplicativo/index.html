@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princípio aditivo e princípio multiplicativo · Prof. Mário Jonas</title>
+<meta name="description" content="Aprenda quando somar, quando multiplicar e como combinar as duas operações em problemas de contagem.">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/print.css" media="print">
+</head>
+<body>
+<!--topo:Blog-->
+<main id="conteudo" class="post">
+  <section class="faixa">
+    <div class="cont leitura">
+      <div class="trilha"><a href="/">Blog</a> › Análise combinatória</div>
+      <div class="etiquetas"><span class="etq borda">Teoria e exercícios</span><span class="etq">Contagem</span></div>
+      <h1><span class="marca-texto">Princípio aditivo e princípio multiplicativo</span></h1>
+      <p class="apoio">Contagem de possibilidades em casos separados e escolhas por etapas.</p>
+      <div class="autor"><span><strong>Prof. Mário Jonas</strong> · 16 min de leitura</span></div>
+    </div>
+  </section>
+
+  <div class="cont leitura">
+  <div class="pg-cols">
+
+    <h2 id="contar-possibilidades">1. Contar possibilidades</h2>
+    <p>Antes de fazer a conta, identifique o que vale como um resultado completo. Se você vai escolher um único livro, cada livro é um resultado. Se vai montar um trajeto com dois trechos, um resultado é o percurso completo, com os dois trechos escolhidos.</p>
+    <p>Essa distinção ajuda a decidir como contar. Você pode separar os resultados em casos ou construí-los por etapas. Em alguns problemas, as duas ideias aparecem juntas.</p>
+    <h2 id="principio-aditivo">2. Princípio aditivo</h2>
+    <div class="definicao">
+      <span class="rotulo">Princípio aditivo</span>
+      <p style="margin:0">Se os resultados possíveis estão distribuídos em casos que cobrem todas as possibilidades e nenhum resultado pertence a mais de um caso, o total é a soma das quantidades de resultados de cada caso. Para dois casos com \(m\) e \(n\) resultados, o total é <span style="white-space:nowrap">\(m+n\).</span></p>
+    </div>
+    <p>Ao reunir os casos, cada resultado entra na contagem uma única vez. É isso que justifica a soma.</p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 1</span>
+      <p class="enun">Uma biblioteca separou \(4\) romances e \(3\) livros de crônicas para uma atividade. Cada livro está em um único grupo. De quantas maneiras você pode escolher um livro?</p>
+    <p><strong>Resolução.</strong> A escolha termina assim que você pega um livro. Podemos contar separadamente as escolhas de romance e as de crônicas.</p>
+    <div class="conta">\[ 4+3=7 \]</div>
+    <p class="resposta"><strong>Resposta:</strong> Há \(7\) maneiras de escolher um livro.</p>
+    </div>
+    <h2 id="principio-multiplicativo">3. Princípio multiplicativo</h2>
+    <div class="definicao">
+      <span class="rotulo">Princípio multiplicativo</span>
+      <p style="margin:0">Suponha que cada resultado seja determinado por uma sequência de escolhas. Se há \(m\) opções na primeira etapa e, para cada uma delas, há exatamente \(n\) opções na segunda, o total é <span style="white-space:nowrap">\(m\cdot n\).</span> Com mais etapas, multiplicamos as quantidades de opções quando, em cada etapa, essa quantidade é a mesma para toda sequência válida de escolhas anteriores.</p>
+    </div>
+    <p>Cada opção da primeira etapa dá origem a um grupo com \(n\) resultados completos. Como cada resultado tem uma única primeira escolha, os grupos são separados. Somar \(m\) parcelas iguais a \(n\) equivale a calcular <span style="white-space:nowrap">\(m\cdot n\).</span></p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 2</span>
+      <p class="enun">Você tem \(3\) camisetas, \(2\) bermudas e \(2\) pares de tênis. Qualquer peça pode ser usada com qualquer outra. Quantos looks diferentes você pode montar com uma peça de cada tipo?</p>
+    <p><strong>Resolução.</strong> Escolha a camiseta, depois a bermuda e, por fim, o par de tênis. Para cada camiseta há \(2\) opções de bermuda. Para cada par de escolhas anterior há \(2\) opções de tênis.</p>
+    <div class="conta">\[ \begin{aligned} 3\cdot2\cdot2 &= 6\cdot2\\ &= 12 \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> Você pode montar \(12\) looks diferentes.</p>
+    </div>
+    <p>Mesmo quando uma escolha anterior elimina uma opção, o produto pode continuar válido.</p>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 3</span>
+      <p class="enun">Entre \(5\) pessoas candidatas, de quantas maneiras podemos preencher dois cargos distintos com pessoas diferentes?</p>
+    <p><strong>Resolução.</strong> Há \(5\) opções para o primeiro cargo. Qualquer que seja a pessoa escolhida, restam \(4\) opções para o segundo cargo.</p>
+    <div class="conta">\[ 5\cdot4=20 \]</div>
+    <p class="resposta"><strong>Resposta:</strong> Há \(20\) maneiras de preencher os dois cargos.</p>
+    </div>
+    <h2 id="como-usar-os-dois-principios-no-mesmo-pr">4. Como usar os dois princípios no mesmo problema</h2>
+    <div class="exemplo">
+      <span class="rotulo">Exemplo 4</span>
+      <p class="enun">Para ir de casa até a praça, você pode passar pelo mercado ou pela escola. Pelo mercado, há \(2\) caminhos no primeiro trecho e \(3\) no segundo. Pela escola, há \(3\) caminhos no primeiro trecho e \(2\) no segundo. Em cada caso, qualquer caminho do primeiro trecho pode ser seguido por qualquer caminho do segundo. Cada trajeto passa por apenas um desses pontos. Quantos trajetos completos existem?</p>
+    <p><strong>Resolução.</strong> Em cada caso, o trajeto envolve duas etapas. Multiplique as opções dentro de cada caso e some os totais, pois os trajetos pelo mercado e pela escola são distintos.</p>
+    <div class="conta">\[ \begin{aligned} 2\cdot3 + 3\cdot2 &= 6+6\\ &= 12 \end{aligned} \]</div>
+    <p class="resposta"><strong>Resposta:</strong> Existem \(12\) trajetos completos até a praça.</p>
+    </div>
+    <div class="figura"><svg viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Mapa de caminhos de Casa à Praça. Pelo Mercado há dois caminhos no primeiro trecho e três no segundo. Pela Escola há três no primeiro e dois no segundo." fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><defs><marker id="seta-mapa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#1F2A44" stroke="none"/></marker></defs><path d="M118.7 157.0 Q172.0 72.2 271.3 85.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="183.5" y="101.6" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">M1</text><path d="M118.7 157.0 Q218.0 169.8 271.3 85.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="206.5" y="150.4" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">M2</text><path d="M368.7 85.0 Q491.1 23.3 521.3 157.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="468.0" y="77.2" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">M3</text><path d="M368.7 85.0 Q445.0 121.0 521.3 157.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="445.0" y="126.0" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">M4</text><path d="M368.7 85.0 Q398.9 218.7 521.3 157.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="422.0" y="174.8" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">M5</text><path d="M118.7 203.0 Q241.1 141.3 271.3 275.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="218.0" y="195.2" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">E1</text><path d="M118.7 203.0 Q195.0 239.0 271.3 275.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="195.0" y="244.0" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">E2</text><path d="M118.7 203.0 Q148.9 336.7 271.3 275.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="172.0" y="292.8" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">E3</text><path d="M368.7 275.0 Q422.0 190.2 521.3 203.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="433.5" y="219.6" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">E4</text><path d="M368.7 275.0 Q468.0 287.8 521.3 203.0" stroke-width="2.2" marker-end="url(#seta-mapa)"/><text x="456.5" y="268.4" font-family="Lexend" font-size="15" font-weight="700" fill="#2B59C3" stroke="#fff" stroke-width="5" paint-order="stroke" text-anchor="middle">E5</text><rect x="18.0" y="157.0" width="104" height="46" rx="12" fill="#DCEBFA"/><text x="70" y="187" font-family="Lexend" font-style="normal" font-size="19" fill="#1F2A44" stroke="none" text-anchor="middle">Casa</text><rect x="268.0" y="39.0" width="104" height="46" rx="12" fill="#FFF1C9"/><text x="320" y="69" font-family="Lexend" font-style="normal" font-size="19" fill="#1F2A44" stroke="none" text-anchor="middle">Mercado</text><rect x="268.0" y="275.0" width="104" height="46" rx="12" fill="#DDF1E6"/><text x="320" y="305" font-family="Lexend" font-style="normal" font-size="19" fill="#1F2A44" stroke="none" text-anchor="middle">Escola</text><rect x="518.0" y="157.0" width="104" height="46" rx="12" fill="#DCEBFA"/><text x="570" y="187" font-family="Lexend" font-style="normal" font-size="19" fill="#1F2A44" stroke="none" text-anchor="middle">Praça</text></svg></div>
+    <div class="tabela"><table>
+<tr><th><strong>Estrutura da contagem</strong></th><th><strong>Condição</strong></th><th><strong>Total</strong></th></tr>
+<tr><td>Dois casos</td><td>Cada resultado pertence a um único caso</td><td>\(m+n\)</td></tr>
+<tr><td>Duas etapas</td><td>Cada opção da primeira etapa admite \(n\) opções na segunda</td><td>\(m\cdot n\)</td></tr>
+<tr><td>Dois casos com duas etapas em cada um</td><td>Os casos são separados e o número de opções da segunda etapa é constante dentro de cada caso</td><td>\(m\cdot n+p\cdot q\)</td></tr>
+</table></div>
+    <p>Mude as quantidades de caminhos e acompanhe o total: cada quadradinho é um trajeto completo.</p>
+    <p class="mao nota so-tela">experimente: mude a quantidade de caminhos de cada trecho</p>
+    <div class="sim" id="sim-caminhos">
+      <div class="sim-ctl">
+        <label for="cam-a">Casa → Mercado: <output id="cam-oa">2</output></label>
+        <input type="range" id="cam-a" min="1" max="4" step="1" value="2">
+        <label for="cam-b">Mercado → Praça: <output id="cam-ob">3</output></label>
+        <input type="range" id="cam-b" min="1" max="4" step="1" value="3">
+        <label for="cam-c">Casa → Escola: <output id="cam-oc">3</output></label>
+        <input type="range" id="cam-c" min="1" max="4" step="1" value="3">
+        <label for="cam-d">Escola → Praça: <output id="cam-od">2</output></label>
+        <input type="range" id="cam-d" min="1" max="4" step="1" value="2">
+      </div>
+      <div class="figura sim-fig"><svg id="cam-svg" viewBox="0 0 320 96" style="aspect-ratio:auto" role="img" aria-label="Quadradinhos que representam os trajetos completos pelo mercado e pela escola" fill="none" stroke="#1F2A44" stroke-width="1.5"></svg></div>
+      <div class="conta sim-out" id="cam-out" aria-live="polite">\[ 2\cdot3 + 3\cdot2 = 6 + 6 = 12 \]</div>
+    </div>
+    <h2 id="fique-atento">5. Fique atento!</h2>
+    <div class="cuidado">
+      <h3>Fique atento!</h3>
+      <p><strong>Somar as opções das etapas.</strong> Se um look só fica completo com camiseta e bermuda, cada resultado contém as duas peças. Conte as bermudas possíveis para cada camiseta.</p>
+    <p><strong>Somar casos que têm resultados em comum.</strong> Se um mesmo livro aparece em dois grupos elegíveis, a soma direta conta esse livro duas vezes. Separe os casos para que cada livro seja contado uma vez.</p>
+    <p><strong>Usar o mesmo fator quando a quantidade de opções muda.</strong> Se uma escolha inicial admite três continuações e outra admite apenas duas, conte as continuações de cada uma e some esses totais.</p>
+    </div>
+
+  </div>
+  </div>
+
+  <div class="cont">
+    <div class="leitura">
+      <p class="mao" style="margin:40px 0 0">agora é com você</p>
+      <h2 id="exercicio" style="margin-top:0">6. Tente resolver</h2>
+      <p>Escolha uma alternativa. Se errar, eu pergunto como você pensou. Se travar, peça uma dica.</p>
+    </div>
+    <div class="exercicio" id="q1" data-certa="B">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Um lanche por pedido</span></div>
+<p>Uma lanchonete oferece \(4\) sanduíches e \(3\) saladas. Você vai escolher um único item, e cada item aparece em apenas uma categoria. De quantas maneiras pode fazer a escolha?</p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(12\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(7\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(4\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(3\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(12\)?</span> Sua conta forma pares de itens. Quantos itens entram no pedido?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(4\)?</span> Quais escolhas da outra categoria também completam um pedido?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(3\)?</span> O enunciado também permite escolher um sanduíche?</p></template>
+<template data-tutor="B"><p>Isso! Agora me diga: o que permite somar as duas quantidades sem contar um item duas vezes?</p></template>
+<template data-dica="1"><p>Identifique o que forma um pedido completo.</p></template>
+<template data-dica="2"><p>Conte os pedidos de sanduíche e os pedidos de salada em casos separados.</p></template>
+<template data-dica="3"><p>Some <span style="white-space:nowrap">\(4+3\).</span></p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Há \(4\) pedidos possíveis no caso dos sanduíches. II) Há \(3\) pedidos possíveis no caso das saladas, com itens diferentes dos sanduíches. III) Some as quantidades dos casos.</span></div>
+    <div class="conta">\[ 4+3=7 \]</div>
+<p class="resposta"><strong>Resposta:</strong> Há \(7\) maneiras de escolher o item (alternativa B).</p>
+</div>
+</div>
+</div>
+
+    <div class="leitura">
+      <h2 id="questoes">7. Mais questões para praticar</h2>
+      <p>Todas com tutor e dicas. Tente sem olhar a resolução.</p>
+    </div>
+    <div class="exercicio" id="q2" data-certa="D">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Código de duas posições</span></div>
+<p>Um código começa com uma das letras A, B ou C e termina com um dos algarismos <span style="white-space:nowrap">\(0\),</span> <span style="white-space:nowrap">\(1\),</span> \(2\) ou <span style="white-space:nowrap">\(3\).</span> Todos os pares são permitidos. Quantos códigos podem ser formados?</p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(7\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(9\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(16\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(12\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(7\)?</span> Escolher só uma letra ou só um algarismo já completa o código?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(9\)?</span> O zero também pode ocupar a segunda posição?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(16\)?</span> Quantas letras estão disponíveis na primeira posição?</p></template>
+<template data-tutor="D"><p>Isso! Agora me diga: quantos códigos começam com a letra A?</p></template>
+<template data-dica="1"><p>Um código completo ocupa as duas posições.</p></template>
+<template data-dica="2"><p>Conte separadamente as opções da letra e as do algarismo.</p></template>
+<template data-dica="3"><p>Calcule <span style="white-space:nowrap">\(3\cdot4\).</span></p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>A primeira posição tem \(3\) opções de letra. II) Para cada letra, a segunda posição tem \(4\) opções de algarismo. III) Multiplique as quantidades das etapas.</span></div>
+    <div class="conta">\[ 3\cdot4=12 \]</div>
+<p class="resposta"><strong>Resposta:</strong> Podem ser formados \(12\) códigos (alternativa D).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q3" data-certa="A">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Dois cargos</span></div>
+<p>Entre \(6\) pessoas, serão escolhidos um representante e um suplente. Uma mesma pessoa pode concorrer aos dois cargos, mas só pode ocupar um deles. Quantas distribuições são possíveis?</p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(30\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(36\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(15\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(11\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(36\)?</span> A pessoa selecionada na primeira etapa continua disponível na segunda?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(15\)?</span> Trocar o representante pelo suplente mantém a mesma distribuição de cargos?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(11\)?</span> Cada escolha do primeiro cargo pode ser associada a quantas escolhas do segundo?</p></template>
+<template data-tutor="A"><p>Isso! Agora me diga: depois de escolher o representante, qual opção sai da lista de suplentes?</p></template>
+<template data-dica="1"><p>Considere a escolha de cada cargo uma etapa.</p></template>
+<template data-dica="2"><p>Descubra quantas pessoas ainda podem ser suplentes depois de escolhido o representante.</p></template>
+<template data-dica="3"><p>Calcule <span style="white-space:nowrap">\(6\cdot5\).</span></p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Qualquer uma das \(6\) pessoas pode ser representante. II) Para cada escolha de representante, restam \(5\) pessoas para a suplência. III) Como os cargos são distintos, multiplique as opções das etapas.</span></div>
+    <div class="conta">\[ 6\cdot5=30 \]</div>
+<p class="resposta"><strong>Resposta:</strong> Há \(30\) distribuições possíveis (alternativa A).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q4" data-certa="C">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Retângulos em uma grade</span></div>
+<p>Uma grade de \(2\) linhas por \(3\) colunas de quadradinhos é formada por \(3\) linhas horizontais e \(4\) verticais. Quantos retângulos, incluindo quadrados, têm lados sobre a grade e base na linha horizontal inferior?</p>
+<div class="figura" style="margin:12px 0"><svg viewBox="0 0 360 234" width="360" height="234" role="img" aria-label="Grade de dois por três quadradinhos, com as três retas horizontais H1, H2 e H3 de baixo para cima e as quatro retas verticais V1, V2, V3 e V4 da esquerda para a direita." fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="34" width="270" height="180" fill="#FFF8E7"/><path d="M60 34 v180"/><path d="M150 34 v180"/><path d="M240 34 v180"/><path d="M330 34 v180"/><path d="M60 34 h270"/><path d="M60 124 h270"/><path d="M60 214 h270"/><text x="60" y="22" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">V1</text><text x="150" y="22" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">V2</text><text x="240" y="22" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">V3</text><text x="330" y="22" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">V4</text><text x="30" y="220" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">H1</text><text x="30" y="130" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">H2</text><text x="30" y="40" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">H3</text></svg></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(6\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(8\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(12\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(18\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(6\)?</span> Cada par de verticais pode formar retângulos com quantas alturas?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(8\)?</span> Fixar as duas laterais exige escolher uma ou duas verticais?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(18\)?</span> Um retângulo com a base na linha horizontal do meio atende à condição?</p></template>
+<template data-tutor="C"><p>Isso! Agora me diga: por que contamos cada par de verticais apenas uma vez?</p></template>
+<template data-dica="1"><p>A base já tem sua altura fixada. Identifique as escolhas que ainda faltam.</p></template>
+<template data-dica="2"><p>Escolha a horizontal superior e um par de verticais, sempre registrando a da esquerda primeiro.</p></template>
+<template data-dica="3"><p>Multiplique \(2\) pelas \(3+2+1\) escolhas de pares de verticais.</p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Com a base fixada, as outras \(2\) linhas horizontais podem servir como lado superior. II) As três primeiras verticais, da esquerda para a direita, admitem respectivamente <span style="white-space:nowrap">\(3\),</span> \(2\) e \(1\) escolhas para a lateral direita.</span></div>
+    <div class="conta">\[ 3+2+1=6 \]</div>
+    <div class="passo"><span class="num">III)</span><span>Cada escolha da horizontal superior admite os mesmos \(6\) pares de verticais.</span></div>
+    <div class="conta">\[ 2\cdot6=12 \]</div>
+<p class="resposta"><strong>Resposta:</strong> Há \(12\) retângulos com a base na linha horizontal inferior (alternativa C).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q5" data-certa="B">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Escolha de trajeto</span></div>
+<p>Para chegar à biblioteca, você pode usar uma das \(3\) linhas diretas ou fazer uma viagem com conexão. Na viagem com conexão, há \(2\) linhas no primeiro trecho e \(4\) no segundo. Qualquer linha do primeiro trecho pode ser combinada com qualquer linha do segundo. Quantas opções de viagem existem?</p>
+<div class="alts alts-1" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(9\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(11\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(24\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(8\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(9\)?</span> Escolher só uma linha de qualquer trecho já completa uma viagem com conexão?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(24\)?</span> Quem escolhe uma linha direta também precisa escolher os dois trechos da conexão?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(8\)?</span> Quais viagens chegam à biblioteca sem passar pela conexão?</p></template>
+<template data-tutor="B"><p>Isso! Agora me diga: em qual dos dois casos a viagem precisa de duas escolhas?</p></template>
+<template data-dica="1"><p>Separe as viagens diretas das viagens com conexão.</p></template>
+<template data-dica="2"><p>Conte as viagens com conexão juntando uma escolha de cada trecho.</p></template>
+<template data-dica="3"><p>Calcule <span style="white-space:nowrap">\(3+2\cdot4\).</span></p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>As linhas diretas oferecem \(3\) viagens possíveis. II) Na conexão, combine as opções dos dois trechos.</span></div>
+    <div class="conta">\[ 2\cdot4=8 \]</div>
+    <div class="passo"><span class="num">III)</span><span>Some os totais dos dois casos.</span></div>
+    <div class="conta">\[ 3+8=11 \]</div>
+<p class="resposta"><strong>Resposta:</strong> Existem \(11\) opções de viagem (alternativa B).</p>
+</div>
+</div>
+</div>
+
+<div class="exercicio" id="q6" data-certa="D">
+<div class="questao">
+<div class="etiquetas"><span class="etq menta">Desafio dos números pares</span></div>
+<p>Com os algarismos <span style="white-space:nowrap">\(0\),</span> <span style="white-space:nowrap">\(1\),</span> <span style="white-space:nowrap">\(2\),</span> \(3\) e <span style="white-space:nowrap">\(4\),</span> quantos números pares de três algarismos distintos podem ser formados?</p>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(36\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(27\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(18\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(30\)</span></button></div>
+<div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
+<div class="retorno" aria-live="polite"></div>
+<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(36\)?</span> Nos casos que terminam em \(2\) ou <span style="white-space:nowrap">\(4\),</span> o zero pode ser colocado na centena?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(27\)?</span> Se a unidade já é zero, quantos algarismos diferentes podem ocupar a centena?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(18\)?</span> Os números que terminam em zero entram em qual parte da sua contagem?</p></template>
+<template data-tutor="D"><p>Isso! Agora me diga: por que há mais opções para a centena quando a unidade é zero?</p></template>
+<template data-dica="1"><p>Use o último algarismo para separar os casos.</p></template>
+<template data-dica="2"><p>Conte as opções da centena quando a unidade é zero e quando a unidade é \(2\) ou <span style="white-space:nowrap">\(4\).</span></p></template>
+<template data-dica="3"><p>Calcule <span style="white-space:nowrap">\(1\cdot4\cdot3+2\cdot3\cdot3\).</span></p></template>
+</div>
+<div class="resolucao">
+<span class="rotulo">Resolução</span>
+<div class="fechada"><span class="cadeado">A resolução aparece aqui quando você acertar.</span><button class="bt" data-acao="ver" hidden>Prefiro ver a resolução</button></div>
+<div data-aberta hidden>
+<div class="passo"><span class="num">I)</span><span>Com unidade zero, há \(4\) opções para a centena e \(3\) para a dezena.</span></div>
+    <div class="conta">\[ 1\cdot4\cdot3=12 \]</div>
+    <div class="passo"><span class="num">II)</span><span>Com unidade \(2\) ou <span style="white-space:nowrap">\(4\),</span> há \(2\) escolhas para a unidade, \(3\) para a centena, que exclui o zero e a unidade escolhida, e \(3\) para a dezena.</span></div>
+    <div class="conta">\[ 2\cdot3\cdot3=18 \]</div>
+    <div class="passo"><span class="num">III)</span><span>Os casos têm unidades diferentes. Some suas contagens.</span></div>
+    <div class="conta">\[ 12+18=30 \]</div>
+<p class="resposta"><strong>Resposta:</strong> Podem ser formados \(30\) números pares de três algarismos distintos (alternativa D).</p>
+</div>
+</div>
+</div>
+
+  </div>
+
+  <div class="cont leitura">
+    <h2 id="alem">8. Indo além</h2>
+    <p>As escolhas para representante e suplente mostram que trocar a ordem de duas pessoas pode mudar o resultado. Como você contaria as possibilidades de preencher qualquer número de cargos distintos com pessoas de um mesmo grupo, sem repetir ninguém?</p>
+    <p>próximo estudo: Arranjos simples</p>
+    <p class="mao">próximo estudo: arranjos simples, em breve</p>
+
+    <p class="pdf"><a class="bt" href="/posts/principio-aditivo-e-principio-multiplicativo/principio-aditivo-e-principio-multiplicativo.pdf" download>Baixar este post em PDF</a></p>
+    <p class="so-pdf">Mais questões no Estuda: estuda.profmariojonas.com.br</p>
+    <div class="estuda">
+      <div>
+        <h2>Quer treinar mais?</h2>
+        <p>No Estuda tem questões de análise combinatória e de todo o conteúdo, com o tutor que pergunta antes de entregar a resposta.</p>
+      </div>
+      <a class="bt bt-azul" href="https://estuda.profmariojonas.com.br">Conhecer o Estuda</a>
+    </div>
+  </div>
+</main>
+<!--rodape-->
+<script src="/assets/katex/katex.min.js" defer></script>
+<script src="/assets/simulador-caminhos.js" defer></script>
+<script src="/assets/exercicio.js" defer></script>
+</body>
+</html>

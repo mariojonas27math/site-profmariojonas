@@ -78,6 +78,10 @@ def figura(spec, ctx=""):
             return figuras.fig_ret_faixa(alt)
         if nome == "quad-area":
             return figuras.fig_quad_area(g("area", "49 m²"), g("lado", "x m"), alt)
+        if nome == "mapa-caminhos":
+            return figuras.fig_mapa(alt)
+        if nome == "grade":
+            return figuras.fig_grade(alt)
         if nome == "quad-reorg":
             return figuras.fig_sd()
     except Exception as e:  # parâmetro faltando etc.
