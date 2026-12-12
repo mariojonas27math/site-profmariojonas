@@ -54,7 +54,9 @@ const figurasPB = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, (s) =>
   pb(s).replace(/font-family="(Caveat|Lexend)"/g, 'font-family="Caladea, Cambria, serif"'));
 
 const ver = (arq) => crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, "assets", arq))).digest("hex").slice(0, 8);
-const icone = () => `<link rel="icon" href="/favicon.svg?v=${crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, "favicon.svg"))).digest("hex").slice(0, 8)}" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
+const marcaDe = (f) => `/${f}?v=${crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, f))).digest("hex").slice(0, 8)}`;
+// .ico e .png para quem não usa ícone em SVG (Safari); o SVG fica por último para os demais
+const icone = () => `<link rel="icon" href="${marcaDe("favicon.ico")}" sizes="48x48">\n<link rel="icon" href="${marcaDe("icone-32.png")}" type="image/png" sizes="32x32">\n<link rel="icon" href="${marcaDe("favicon.svg")}" type="image/svg+xml">\n<link rel="apple-touch-icon" href="${marcaDe("apple-touch-icon.png")}">`;
 const versionar = (html) => html.replace(/<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/g, icone()).replace(/\/assets\/([\w-]+\.(?:css|js))"/g, (_, f) => `/assets/${f}?v=${ver(f)}"`);
 
 function indice(html) {
