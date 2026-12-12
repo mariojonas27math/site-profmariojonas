@@ -1,0 +1,175 @@
+[
+ {
+  "area": "Álgebra",
+  "posts": [
+   {
+    "slug": "produtos-notaveis",
+    "titulo": "Produtos notáveis",
+    "partes": [
+     [
+      "quadrado-soma",
+      "Quadrado da soma"
+     ],
+     [
+      "quadrado-dif",
+      "Quadrado da diferença"
+     ],
+     [
+      "soma-dif",
+      "Produto da soma pela diferença"
+     ],
+     [
+      "cubo-soma",
+      "Cubo da soma"
+     ],
+     [
+      "cubo-dif",
+      "Cubo da diferença"
+     ],
+     [
+      "termo-comum",
+      "Binômios com termo comum"
+     ]
+    ]
+   },
+   {
+    "slug": "fatoracao-de-expressoes-algebricas",
+    "titulo": "Fatoração",
+    "partes": [
+     [
+      "fator-comum",
+      "Fator comum"
+     ],
+     [
+      "agrupamento",
+      "Agrupamento"
+     ],
+     [
+      "diferenca-de-quadrados",
+      "Diferença de quadrados"
+     ],
+     [
+      "trinomio-quadrado-perfeito",
+      "Trinômio quadrado perfeito"
+     ],
+     [
+      "trinomio-com-coeficiente-principal-igual",
+      "Trinômio com coeficiente principal 1"
+     ]
+    ]
+   },
+   {
+    "slug": "equacoes-do-segundo-grau-por-fatoracao",
+    "titulo": "Equações do 2º grau por fatoração",
+    "partes": [
+     [
+      "propriedade-do-produto-nulo",
+      "Propriedade do produto nulo"
+     ],
+     [
+      "equacao-com-fator-comum",
+      "Com fator comum"
+     ],
+     [
+      "equacao-com-diferenca-de-quadrados",
+      "Com diferença de quadrados"
+     ],
+     [
+      "equacoes-com-trinomios",
+      "Com trinômios"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Geometria",
+  "posts": [
+   {
+    "slug": "teorema-de-pitagoras",
+    "titulo": "Teorema de Pitágoras",
+    "partes": [
+     [
+      "triangulo",
+      "O triângulo retângulo"
+     ],
+     [
+      "teorema",
+      "O teorema"
+     ],
+     [
+      "demonstracao",
+      "Demonstração"
+     ],
+     [
+      "aplicacoes",
+      "Aplicações"
+     ]
+    ]
+   },
+   {
+    "slug": "ternas-pitagoricas",
+    "titulo": "Ternas pitagóricas",
+    "partes": [
+     [
+      "terna",
+      "O que é uma terna"
+     ],
+     [
+      "primitivas",
+      "Ternas primitivas"
+     ],
+     [
+      "euclides",
+      "Fórmula de Euclides"
+     ],
+     [
+      "aplicacoes",
+      "Aplicações"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "area": "Números e contagem",
+  "posts": [
+   {
+    "slug": "razao",
+    "titulo": "Razão",
+    "partes": [
+     [
+      "razao-como-comparacao",
+      "Razão como comparação"
+     ],
+     [
+      "razoes-equivalentes",
+      "Razões equivalentes"
+     ],
+     [
+      "razoes-entre-medidas",
+      "Razões entre medidas"
+     ]
+    ]
+   },
+   {
+    "slug": "principio-aditivo-e-principio-multiplicativo",
+    "titulo": "Contagem",
+    "partes": [
+     [
+      "principio-aditivo",
+      "Princípio aditivo"
+     ],
+     [
+      "principio-multiplicativo",
+      "Princípio multiplicativo"
+     ],
+     [
+      "como-usar-os-dois-principios-no-mesmo-pr",
+      "Os dois no mesmo problema"
+     ]
+    ]
+   }
+  ]
+ }
+]

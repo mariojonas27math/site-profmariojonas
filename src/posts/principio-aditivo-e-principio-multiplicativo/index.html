@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Princípio aditivo e princípio multiplicativo · Prof. Mário Jonas</title>
 <meta name="description" content="Aprenda quando somar, quando multiplicar e como combinar as duas operações em problemas de contagem.">
-<meta name="theme-color" content="#FFFCF6">
+<meta name="theme-color" content="#1F2A44">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/site.css">
@@ -16,7 +16,7 @@
 <main id="conteudo" class="post">
   <section class="faixa">
     <div class="cont leitura">
-      <div class="trilha"><a href="/">Blog</a> › Análise combinatória</div>
+      <div class="trilha"><a href="/blog/">Blog</a> / Análise combinatória</div>
       <div class="etiquetas"><span class="etq borda">Teoria e exercícios</span><span class="etq">Contagem</span></div>
       <h1><span class="marca-texto">Princípio aditivo e princípio multiplicativo</span></h1>
       <p class="apoio">Contagem de possibilidades em casos separados e escolhas por etapas.</p>
@@ -116,13 +116,14 @@
 <div class="questao">
 <div class="etiquetas"><span class="etq menta">Um lanche por pedido</span></div>
 <p>Uma lanchonete oferece \(4\) sanduíches e \(3\) saladas. Você vai escolher um único item, e cada item aparece em apenas uma categoria. De quantas maneiras pode fazer a escolha?</p>
-<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(12\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(7\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(4\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(3\)</span></button></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(12\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(7\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(1\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(4\)</span></button><button class="alt" data-alt="E"><b>E</b><span>\(3\)</span></button></div>
 <div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
 <div class="retorno" aria-live="polite"></div>
 <template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(12\)?</span> Sua conta forma pares de itens. Quantos itens entram no pedido?</p></template>
-<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(4\)?</span> Quais escolhas da outra categoria também completam um pedido?</p></template>
-<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(3\)?</span> O enunciado também permite escolher um sanduíche?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(4\)?</span> Quais escolhas da outra categoria também completam um pedido?</p></template>
+<template data-tutor="E"><p>Como você chegou em <span style="white-space:nowrap">\(3\)?</span> O enunciado também permite escolher um sanduíche?</p></template>
 <template data-tutor="B"><p>Isso! Agora me diga: o que permite somar as duas quantidades sem contar um item duas vezes?</p></template>
+<template data-tutor="C"><p>Uma escolha é feita, mas de quantas maneiras ela pode ser feita?</p></template>
 <template data-dica="1"><p>Identifique o que forma um pedido completo.</p></template>
 <template data-dica="2"><p>Conte os pedidos de sanduíche e os pedidos de salada em casos separados.</p></template>
 <template data-dica="3"><p>Some <span style="white-space:nowrap">\(4+3\).</span></p></template>
@@ -142,17 +143,18 @@
       <h2 id="questoes">7. Mais questões para praticar</h2>
       <p>Todas com tutor e dicas. Tente sem olhar a resolução.</p>
     </div>
-    <div class="exercicio" id="q2" data-certa="D">
+    <div class="exercicio" id="q2" data-certa="E">
 <div class="questao">
 <div class="etiquetas"><span class="etq menta">Código de duas posições</span></div>
 <p>Um código começa com uma das letras A, B ou C e termina com um dos algarismos <span style="white-space:nowrap">\(0\),</span> <span style="white-space:nowrap">\(1\),</span> \(2\) ou <span style="white-space:nowrap">\(3\).</span> Todos os pares são permitidos. Quantos códigos podem ser formados?</p>
-<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(7\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(9\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(16\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(12\)</span></button></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(24\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(7\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(9\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(16\)</span></button><button class="alt" data-alt="E"><b>E</b><span>\(12\)</span></button></div>
 <div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
 <div class="retorno" aria-live="polite"></div>
-<template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(7\)?</span> Escolher só uma letra ou só um algarismo já completa o código?</p></template>
-<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(9\)?</span> O zero também pode ocupar a segunda posição?</p></template>
-<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(16\)?</span> Quantas letras estão disponíveis na primeira posição?</p></template>
-<template data-tutor="D"><p>Isso! Agora me diga: quantos códigos começam com a letra A?</p></template>
+<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(7\)?</span> Escolher só uma letra ou só um algarismo já completa o código?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(9\)?</span> O zero também pode ocupar a segunda posição?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(16\)?</span> Quantas letras estão disponíveis na primeira posição?</p></template>
+<template data-tutor="E"><p>Isso! Agora me diga: quantos códigos começam com a letra A?</p></template>
+<template data-tutor="A"><p>Essa conta considera as duas ordens. O código sempre começa com a letra.</p></template>
 <template data-dica="1"><p>Um código completo ocupa as duas posições.</p></template>
 <template data-dica="2"><p>Conte separadamente as opções da letra e as do algarismo.</p></template>
 <template data-dica="3"><p>Calcule <span style="white-space:nowrap">\(3\cdot4\).</span></p></template>
@@ -163,7 +165,7 @@
 <div data-aberta hidden>
 <div class="passo"><span class="num">I)</span><span>A primeira posição tem \(3\) opções de letra. II) Para cada letra, a segunda posição tem \(4\) opções de algarismo. III) Multiplique as quantidades das etapas.</span></div>
     <div class="conta">\[ 3\cdot4=12 \]</div>
-<p class="resposta"><strong>Resposta:</strong> Podem ser formados \(12\) códigos (alternativa D).</p>
+<p class="resposta"><strong>Resposta:</strong> Podem ser formados \(12\) códigos (alternativa E).</p>
 </div>
 </div>
 </div>
@@ -172,13 +174,14 @@
 <div class="questao">
 <div class="etiquetas"><span class="etq menta">Dois cargos</span></div>
 <p>Entre \(6\) pessoas, serão escolhidos um representante e um suplente. Uma mesma pessoa pode concorrer aos dois cargos, mas só pode ocupar um deles. Quantas distribuições são possíveis?</p>
-<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(30\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(36\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(15\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(11\)</span></button></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(30\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(12\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(36\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(15\)</span></button><button class="alt" data-alt="E"><b>E</b><span>\(11\)</span></button></div>
 <div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
 <div class="retorno" aria-live="polite"></div>
-<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(36\)?</span> A pessoa selecionada na primeira etapa continua disponível na segunda?</p></template>
-<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(15\)?</span> Trocar o representante pelo suplente mantém a mesma distribuição de cargos?</p></template>
-<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(11\)?</span> Cada escolha do primeiro cargo pode ser associada a quantas escolhas do segundo?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(36\)?</span> A pessoa selecionada na primeira etapa continua disponível na segunda?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(15\)?</span> Trocar o representante pelo suplente mantém a mesma distribuição de cargos?</p></template>
+<template data-tutor="E"><p>Como você chegou em <span style="white-space:nowrap">\(11\)?</span> Cada escolha do primeiro cargo pode ser associada a quantas escolhas do segundo?</p></template>
 <template data-tutor="A"><p>Isso! Agora me diga: depois de escolher o representante, qual opção sai da lista de suplentes?</p></template>
+<template data-tutor="B"><p>São duas escolhas, uma depois da outra. Elas se somam ou se multiplicam?</p></template>
 <template data-dica="1"><p>Considere a escolha de cada cargo uma etapa.</p></template>
 <template data-dica="2"><p>Descubra quantas pessoas ainda podem ser suplentes depois de escolhido o representante.</p></template>
 <template data-dica="3"><p>Calcule <span style="white-space:nowrap">\(6\cdot5\).</span></p></template>
@@ -194,18 +197,19 @@
 </div>
 </div>
 
-<div class="exercicio" id="q4" data-certa="C">
+<div class="exercicio" id="q4" data-certa="D">
 <div class="questao">
 <div class="etiquetas"><span class="etq menta">Retângulos em uma grade</span></div>
 <p>Uma grade de \(2\) linhas por \(3\) colunas de quadradinhos é formada por \(3\) linhas horizontais e \(4\) verticais. Quantos retângulos, incluindo quadrados, têm lados sobre a grade e base na linha horizontal inferior?</p>
 <div class="figura" style="margin:12px 0"><svg viewBox="0 0 360 234" width="360" height="234" role="img" aria-label="Grade de dois por três quadradinhos, com as três retas horizontais H1, H2 e H3 de baixo para cima e as quatro retas verticais V1, V2, V3 e V4 da esquerda para a direita." fill="none" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="60" y="34" width="270" height="180" fill="#FFF8E7"/><path d="M60 34 v180"/><path d="M150 34 v180"/><path d="M240 34 v180"/><path d="M330 34 v180"/><path d="M60 34 h270"/><path d="M60 124 h270"/><path d="M60 214 h270"/><text x="60" y="22" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">V1</text><text x="150" y="22" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">V2</text><text x="240" y="22" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">V3</text><text x="330" y="22" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">V4</text><text x="30" y="220" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">H1</text><text x="30" y="130" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">H2</text><text x="30" y="40" font-family="Lexend" font-style="normal" font-size="17" fill="#1F2A44" stroke="none" text-anchor="middle">H3</text></svg></div>
-<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(6\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(8\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(12\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(18\)</span></button></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(6\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(3\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(8\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(12\)</span></button><button class="alt" data-alt="E"><b>E</b><span>\(18\)</span></button></div>
 <div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
 <div class="retorno" aria-live="polite"></div>
 <template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(6\)?</span> Cada par de verticais pode formar retângulos com quantas alturas?</p></template>
-<template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(8\)?</span> Fixar as duas laterais exige escolher uma ou duas verticais?</p></template>
-<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(18\)?</span> Um retângulo com a base na linha horizontal do meio atende à condição?</p></template>
-<template data-tutor="C"><p>Isso! Agora me diga: por que contamos cada par de verticais apenas uma vez?</p></template>
+<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(8\)?</span> Fixar as duas laterais exige escolher uma ou duas verticais?</p></template>
+<template data-tutor="E"><p>Como você chegou em <span style="white-space:nowrap">\(18\)?</span> Um retângulo com a base na linha horizontal do meio atende à condição?</p></template>
+<template data-tutor="D"><p>Isso! Agora me diga: por que contamos cada par de verticais apenas uma vez?</p></template>
+<template data-tutor="B"><p>Quantos pares de retas verticais existem? E quantas alturas são possíveis?</p></template>
 <template data-dica="1"><p>A base já tem sua altura fixada. Identifique as escolhas que ainda faltam.</p></template>
 <template data-dica="2"><p>Escolha a horizontal superior e um par de verticais, sempre registrando a da esquerda primeiro.</p></template>
 <template data-dica="3"><p>Multiplique \(2\) pelas \(3+2+1\) escolhas de pares de verticais.</p></template>
@@ -218,7 +222,7 @@
     <div class="conta">\[ 3+2+1=6 \]</div>
     <div class="passo"><span class="num">III)</span><span>Cada escolha da horizontal superior admite os mesmos \(6\) pares de verticais.</span></div>
     <div class="conta">\[ 2\cdot6=12 \]</div>
-<p class="resposta"><strong>Resposta:</strong> Há \(12\) retângulos com a base na linha horizontal inferior (alternativa C).</p>
+<p class="resposta"><strong>Resposta:</strong> Há \(12\) retângulos com a base na linha horizontal inferior (alternativa D).</p>
 </div>
 </div>
 </div>
@@ -227,13 +231,14 @@
 <div class="questao">
 <div class="etiquetas"><span class="etq menta">Escolha de trajeto</span></div>
 <p>Para chegar à biblioteca, você pode usar uma das \(3\) linhas diretas ou fazer uma viagem com conexão. Na viagem com conexão, há \(2\) linhas no primeiro trecho e \(4\) no segundo. Qualquer linha do primeiro trecho pode ser combinada com qualquer linha do segundo. Quantas opções de viagem existem?</p>
-<div class="alts alts-1" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(9\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(11\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(24\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(8\)</span></button></div>
+<div class="alts alts-1" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(9\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(11\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(6\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(24\)</span></button><button class="alt" data-alt="E"><b>E</b><span>\(8\)</span></button></div>
 <div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
 <div class="retorno" aria-live="polite"></div>
 <template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(9\)?</span> Escolher só uma linha de qualquer trecho já completa uma viagem com conexão?</p></template>
-<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(24\)?</span> Quem escolhe uma linha direta também precisa escolher os dois trechos da conexão?</p></template>
-<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(8\)?</span> Quais viagens chegam à biblioteca sem passar pela conexão?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(24\)?</span> Quem escolhe uma linha direta também precisa escolher os dois trechos da conexão?</p></template>
+<template data-tutor="E"><p>Como você chegou em <span style="white-space:nowrap">\(8\)?</span> Quais viagens chegam à biblioteca sem passar pela conexão?</p></template>
 <template data-tutor="B"><p>Isso! Agora me diga: em qual dos dois casos a viagem precisa de duas escolhas?</p></template>
+<template data-tutor="C"><p>Separe os casos: ir direto ou fazer a viagem com conexão.</p></template>
 <template data-dica="1"><p>Separe as viagens diretas das viagens com conexão.</p></template>
 <template data-dica="2"><p>Conte as viagens com conexão juntando uma escolha de cada trecho.</p></template>
 <template data-dica="3"><p>Calcule <span style="white-space:nowrap">\(3+2\cdot4\).</span></p></template>
@@ -251,17 +256,18 @@
 </div>
 </div>
 
-<div class="exercicio" id="q6" data-certa="D">
+<div class="exercicio" id="q6" data-certa="E">
 <div class="questao">
 <div class="etiquetas"><span class="etq menta">Desafio dos números pares</span></div>
 <p>Com os algarismos <span style="white-space:nowrap">\(0\),</span> <span style="white-space:nowrap">\(1\),</span> <span style="white-space:nowrap">\(2\),</span> \(3\) e <span style="white-space:nowrap">\(4\),</span> quantos números pares de três algarismos distintos podem ser formados?</p>
-<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(36\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(27\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(18\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(30\)</span></button></div>
+<div class="alts" role="group" aria-label="Alternativas"><button class="alt" data-alt="A"><b>A</b><span>\(36\)</span></button><button class="alt" data-alt="B"><b>B</b><span>\(27\)</span></button><button class="alt" data-alt="C"><b>C</b><span>\(24\)</span></button><button class="alt" data-alt="D"><b>D</b><span>\(18\)</span></button><button class="alt" data-alt="E"><b>E</b><span>\(30\)</span></button></div>
 <div class="acoes"><button class="bt bt-travei" data-acao="dica">Travei</button><button class="bt" data-acao="recomecar">Recomeçar</button></div>
 <div class="retorno" aria-live="polite"></div>
 <template data-tutor="A"><p>Como você chegou em <span style="white-space:nowrap">\(36\)?</span> Nos casos que terminam em \(2\) ou <span style="white-space:nowrap">\(4\),</span> o zero pode ser colocado na centena?</p></template>
 <template data-tutor="B"><p>Como você chegou em <span style="white-space:nowrap">\(27\)?</span> Se a unidade já é zero, quantos algarismos diferentes podem ocupar a centena?</p></template>
-<template data-tutor="C"><p>Como você chegou em <span style="white-space:nowrap">\(18\)?</span> Os números que terminam em zero entram em qual parte da sua contagem?</p></template>
-<template data-tutor="D"><p>Isso! Agora me diga: por que há mais opções para a centena quando a unidade é zero?</p></template>
+<template data-tutor="D"><p>Como você chegou em <span style="white-space:nowrap">\(18\)?</span> Os números que terminam em zero entram em qual parte da sua contagem?</p></template>
+<template data-tutor="E"><p>Isso! Agora me diga: por que há mais opções para a centena quando a unidade é zero?</p></template>
+<template data-tutor="C"><p>Separe os casos pelo último algarismo: zero ou outro par.</p></template>
 <template data-dica="1"><p>Use o último algarismo para separar os casos.</p></template>
 <template data-dica="2"><p>Conte as opções da centena quando a unidade é zero e quando a unidade é \(2\) ou <span style="white-space:nowrap">\(4\).</span></p></template>
 <template data-dica="3"><p>Calcule <span style="white-space:nowrap">\(1\cdot4\cdot3+2\cdot3\cdot3\).</span></p></template>
@@ -276,7 +282,7 @@
     <div class="conta">\[ 2\cdot3\cdot3=18 \]</div>
     <div class="passo"><span class="num">III)</span><span>Os casos têm unidades diferentes. Some suas contagens.</span></div>
     <div class="conta">\[ 12+18=30 \]</div>
-<p class="resposta"><strong>Resposta:</strong> Podem ser formados \(30\) números pares de três algarismos distintos (alternativa D).</p>
+<p class="resposta"><strong>Resposta:</strong> Podem ser formados \(30\) números pares de três algarismos distintos (alternativa E).</p>
 </div>
 </div>
 </div>

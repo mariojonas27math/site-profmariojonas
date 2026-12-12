@@ -1,0 +1,20 @@
+/* PDF da questão resolvida */
+@page{size:A4;margin:12mm 14mm 14mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff}
+  body{font-size:10.5pt;line-height:1.45}
+  .topo,.rodape,.skip,.barra,.no-pdf{display:none!important}
+  .folha{max-width:none;padding:0}
+  .timbre{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2.5pt solid #1F2A44;padding-bottom:8pt;margin-bottom:12pt}
+  .timbre img{height:34pt}.timbre span{font:700 10pt Archivo,sans-serif}
+  .marca-dagua{display:block;position:fixed;left:50%;top:50%;width:110mm;transform:translate(-50%,-50%) rotate(-32deg);opacity:.07;z-index:0}
+  h1{font-size:15pt}
+  .caixa{border:0;border-radius:0;padding:0;margin:10pt 0;background:transparent}
+  .caixa>h2{font-size:12pt;margin-bottom:6pt;break-after:avoid}
+  .caixa img{max-height:80mm;max-width:80%;break-inside:avoid}
+  .caixa p{margin:0 0 6pt}
+  .alternativas li.gab{background:transparent}
+  .assina{display:block!important;border-top:.6pt solid #1F2A44;margin-top:14pt;padding-top:6pt;text-align:center;font:500 9.5pt Archivo,sans-serif}
+}
+.assina{display:none}

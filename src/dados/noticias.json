@@ -1,0 +1,15 @@
+{
+  "_como_usar": "Uma notícia por item. Campos: id, data (AAAA-MM-DD), orgao, uf (vazio se for nacional), titulo, resumo, agora (o que o estudante faz agora), fonte, url, temas (enem, medicina, militares). Em datas: data (AAAA-MM-DD) e texto. Só entra o que foi conferido na fonte.",
+  "noticias": [
+    {"id":"ufg-preliminar","data":"2026-12-07","orgao":"UFG","uf":"GO","titulo":"UFG: saiu o resultado preliminar do Vestibular 2027","resumo":"O Instituto Verbena publicou as notas e a classificação. Pelo cronograma, o resultado final saiu em 11 de dezembro e a lista da 1ª chamada sai no dia 15.","agora":"Confira o resultado final no Portal do Candidato do Instituto Verbena antes da 1ª chamada.","fonte":"Estratégia Vestibulares","url":"https://vestibulares.estrategia.com/portal/noticias/vestibular-ufg-2027-resultado-preliminar-processo-seletivo/","temas":[]},
+    {"id":"unesp-1fase","data":"2026-12-07","orgao":"Unesp","uf":"SP","titulo":"Unesp: saiu o resultado da 1ª fase do Vestibular 2027","resumo":"A 2ª fase, com questões discursivas e redação, é neste domingo e nesta segunda, 13 e 14 de dezembro.","agora":"Confira o seu local de prova no site da Vunesp.","fonte":"Estratégia Vestibulares","url":"https://vestibulares.estrategia.com/portal/noticias/vestibular-unesp-2027-resultado-da-1a-fase-esta-disponivel/","temas":[],"destaque":true},
+    {"id":"unb-16","data":"2026-11-23","orgao":"UnB","uf":"DF","titulo":"UnB: gabarito definitivo e resultado provisório saem em 16 de dezembro","resumo":"No mesmo dia saem as notas provisórias dos itens de resposta construída e da redação, no site do Cebraspe.","agora":"Se precisar, entre com recurso contra o resultado provisório em 17 e 18 de dezembro.","fonte":"Correio Braziliense","url":"https://www.correiobraziliense.com.br/euestudante/vestibular-e-pas/2026/11/7542843-gabarito-preliminar-da-unb-nesta-segunda-feira-23-o-definitivo-em-16-de-dezembro.html","temas":[]},
+    {"id":"enem-nota","data":"2026-11-16","orgao":"ENEM","uf":"","titulo":"ENEM 2026: as notas saem em 18 de janeiro de 2027","resumo":"A nota é consultada na Página do Participante, com a conta gov.br, e vale para o Sisu 2027.","agora":"Enquanto a nota não sai, refaça as questões que deixaram dúvida. As de Matemática estão resolvidas aqui.","fonte":"Estratégia","url":"https://portal.estrategia.com/vestibular-e-enem/enem/resultado-do-enem-2026-sera-divulgado-em-janeiro/","temas":["enem"]}
+  ],
+  "datas": [
+    {"data":"2026-12-13","texto":"Unesp, 2ª fase (dias 13 e 14)"},
+    {"data":"2026-12-15","texto":"UFG, 1ª chamada"},
+    {"data":"2026-12-16","texto":"UnB, resultado provisório"},
+    {"data":"2027-01-18","texto":"ENEM 2026, notas"}
+  ]
+}
