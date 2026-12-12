@@ -54,7 +54,8 @@ const figurasPB = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, (s) =>
   pb(s).replace(/font-family="(Caveat|Lexend)"/g, 'font-family="Caladea, Cambria, serif"'));
 
 const ver = (arq) => crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, "assets", arq))).digest("hex").slice(0, 8);
-const versionar = (html) => html.replace(/\/assets\/([\w-]+\.(?:css|js))"/g, (_, f) => `/assets/${f}?v=${ver(f)}"`);
+const icone = () => `<link rel="icon" href="/favicon.svg?v=${crypto.createHash("md5").update(fs.readFileSync(path.join(SRC, "favicon.svg"))).digest("hex").slice(0, 8)}" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
+const versionar = (html) => html.replace(/<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/g, icone()).replace(/\/assets\/([\w-]+\.(?:css|js))"/g, (_, f) => `/assets/${f}?v=${ver(f)}"`);
 
 function indice(html) {
   if (!/<main[^>]*class="post"/.test(html)) return html;
