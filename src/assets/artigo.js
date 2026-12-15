@@ -1,12 +1,12 @@
-// Conta larga demais para a tela: diminui a letra (até 72%); só depois disso rola de lado.
+// Conta larga demais para a tela: diminui a letra (até 68%); só depois disso rola de lado.
 function ajustar() {
-  document.querySelectorAll(".artigo .conta").forEach((c) => {
+  document.querySelectorAll(".artigo .conta, .caixa .conta").forEach((c) => {
     const k = c.querySelector(".katex");
     if (!k || !c.offsetWidth) return;
     k.style.fontSize = "";
     if (c.scrollWidth > c.clientWidth + 1) {
       const base = parseFloat(getComputedStyle(k).fontSize);
-      k.style.fontSize = base * Math.max(0.72, (c.clientWidth - 4) / c.scrollWidth) + "px";
+      k.style.fontSize = base * Math.max(0.68, (c.clientWidth - 4) / c.scrollWidth) + "px";
     }
   });
 }

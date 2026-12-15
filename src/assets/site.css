@@ -172,3 +172,10 @@ th{font:700 15px var(--t);background:var(--mc)}
 .marca-dagua,.timbre{display:none}
 /* algarismos das fórmulas em Caladea */
 @font-face{font-family:KaTeX_Main;font-weight:400;src:url(/assets/fontes/caladea-latin-400-normal.woff2) format("woff2");unicode-range:U+0030-0039}
+/* resoluções das provas */
+.caixa .conta{margin:10px 0;overflow-x:auto;overflow-y:hidden;text-align:center}
+.caixa .katex{font-size:1.08em}
+.caixa .katex-display{margin:6px 0;padding:2px 0}
+.caixa p .katex{white-space:nowrap;display:inline-block}
+.caixa table{margin:12px auto;max-width:100%}
+@media(max-width:599px){.caixa table{display:block;width:fit-content;overflow-x:auto;font-size:13.5px}.caixa table td,.caixa table th{padding:4px 5px}}

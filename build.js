@@ -156,6 +156,16 @@ function artigos() {
   }
 }
 
+// MathML do banco → LaTeX da própria fórmula, para o KaTeX compor como no resto do site
+// número e "R$" não se partem em duas linhas
+const juntos = (t) => t.replace(/R\$ (?=\d)/g, "R$$\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0");
+const doBanco = (html) => juntos(html).replace(/<math([^>]*)>[\s\S]*?<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>[\s\S]*?<\/math>/g, (_, atr, t) => {
+  const tex = t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16))).replace(/&amp;/g, "&")
+    // o banco marca com caixa o termo que se cancela (o Word não aceita risco); no site, risco de mesmo tamanho
+    .replace(/\\boxed\{([^{}]*)\}/g, (_, x) => `\\cancel{${x.startsWith("-") ? x : "\\phantom{-}" + x}}`);
+  return /display="block"/.test(atr) ? `<div class="conta">\\[${tex}\\]</div>` : `\\(${tex}\\)`;
+});
+
 // ---------- provas resolvidas ----------
 function provas() {
   const p = ler("enem-2026.json");
@@ -170,22 +180,21 @@ function provas() {
 <ul class="grade-q">${p.questoes.map((q) => `<li><a href="${base}questao-${q.n}/"><b>${q.n}</b><span>${esc(q.gabarito === "anulada" ? "Anulada pelo Inep" : q.tema)}</span></a></li>`).join("")}</ul></div>` }));
   p.questoes.forEach((q, i) => {
     const anterior = p.questoes[i - 1], proxima = p.questoes[i + 1];
-    const alts = q.alternativas.map((a, k) => `<li${"ABCDE"[k] === q.gabarito ? ' class="gab"' : ""}>${a}</li>`).join("");
+    const alts = q.alternativas.map((a, k) => `<li${"ABCDE"[k] === q.gabarito ? ' class="gab"' : ""}>${doBanco(a)}</li>`).join("");
     const resolucao = q.revisao
       ? `<p>Gabarito: <strong>${q.gabarito}</strong>. A explicação passo a passo desta questão está em revisão.</p>`
-      : q.resolucao;
+      : doBanco(q.resolucao);
     const corpo = `<article class="folha">
 <div class="timbre"><img src="/assets/marca/logo_cor.svg" alt="Prof. Mário Jonas"><span>ENEM 2026, questão ${q.n}</span></div>
-<img class="marca-dagua" src="/assets/marca/logo_cor.svg" alt="">
 <div class="barra"><a class="bt" href="${base}">Todas as questões</a></div>
 <h1>ENEM 2026, questão ${q.n}</h1>
 <p class="nota">${esc(q.area)}: ${esc(q.tema.toLowerCase())}. Matemática, caderno azul.</p>
-<section class="caixa"><h2>Enunciado</h2>${q.enunciado}<ul class="alternativas">${alts}</ul></section>
+<section class="caixa"><h2>Enunciado</h2>${doBanco(q.enunciado)}<ul class="alternativas">${alts}</ul></section>
 <section class="caixa"><h2>Resolução</h2>${resolucao}</section>
 <p class="assina">Resolução: Prof. Mário Jonas, profmariojonas.com.br</p>
 <div class="barra">${anterior ? `<a class="bt" href="${base}questao-${anterior.n}/">Questão ${anterior.n}</a>` : "<span></span>"}${proxima ? `<a class="bt" href="${base}questao-${proxima.n}/">Questão ${proxima.n}</a>` : ""}</div>
 </article>`;
-    escrever(`provas/enem/2026/questao-${q.n}/index.html`, pagina({ titulo: `ENEM 2026, questão ${q.n} resolvida · Prof. Mário Jonas`, descricao: `Questão ${q.n} de Matemática do ENEM 2026 resolvida passo a passo.`, atual: "Provas resolvidas", corpo, css: ["prova.css"], math: true }));
+    escrever(`provas/enem/2026/questao-${q.n}/index.html`, pagina({ titulo: `ENEM 2026, questão ${q.n} resolvida · Prof. Mário Jonas`, descricao: `Questão ${q.n} de Matemática do ENEM 2026 resolvida passo a passo.`, atual: "Provas resolvidas", corpo, css: ["prova.css"], js: ["artigo.js"], math: true }));
   });
 }
 

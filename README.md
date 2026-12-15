@@ -13,3 +13,9 @@ usam o formato antigo e serão migrados aos poucos.
 
 ## PDF
 O site não oferece mais PDF para baixar. Os arquivos antigos estão em `arquivo-pdf/` (fora do que vai para o ar).
+
+## Provas resolvidas e banco de questões
+
+O enunciado, as alternativas, o gabarito, a resolução e as figuras das provas saem do banco de questões.
+**Sempre que o banco mudar**, atualize o site: `python3 tools/sincronizar_banco.py`, depois `node build.js`,
+confira as páginas e faça commit e push. Não edite `src/dados/enem-2026.json` à mão.
