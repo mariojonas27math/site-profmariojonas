@@ -5,6 +5,8 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const katex = require("katex");
+const { artigo, indiceDaSerie, limpo } = require("./lib/artigo");
+const SERIES = [require("./src/dados/artigos/serie-produtos-notaveis")];
 
 const SRC = path.join(__dirname, "src");
 const DIST = path.join(__dirname, "dist");
@@ -136,12 +138,22 @@ function blog() {
   const areas = ler("blog.json");
   const corpo = `<div class="cont"><div class="titulo-pagina"><h1>Blog</h1><p>Um assunto de cada vez: a definição, exemplos e exercícios. Sem propaganda.</p></div>
 ${areas.map((a) => `<section class="area"><h2>${a.area}</h2><div class="grupos">${a.posts.map((p) => {
+    const serie = SERIES.find((s) => s.slug === p.slug);
+    if (serie) return `<div><h3><a href="/posts/${serie.slug}/">${serie.nome}</a></h3><ul>${serie.posts.map((x) => `<li><a href="/posts/${x.slug}/">${x.titulo}</a></li>`).join("")}</ul></div>`;
     const html = fs.readFileSync(path.join(SRC, "posts", p.slug, "index.html"), "utf8");
     const titulos = Object.fromEntries([...html.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => [m[1], m[2]]));
     for (const [id] of p.partes) if (!titulos[id] && !html.includes(`id="${id}"`)) throw new Error(`blog.json: ${p.slug} não tem #${id}`);
     return `<div><h3><a href="/posts/${p.slug}/">${p.titulo}</a></h3><ul>${p.partes.map(([id, nome]) => `<li><a href="/posts/${p.slug}/#${id}">${nome}</a></li>`).join("")}</ul></div>`;
   }).join("")}</div></section>`).join("")}</div>`;
   escrever("blog/index.html", pagina({ titulo: "Blog · Prof. Mário Jonas", descricao: "Posts de Matemática por assunto, com exemplos resolvidos e exercícios com dicas.", atual: "Blog", corpo }));
+}
+
+// ---------- artigos em folha única ----------
+function artigos() {
+  for (const serie of SERIES) {
+    escrever(`posts/${serie.slug}/index.html`, pagina({ titulo: `${serie.nome} · Prof. Mário Jonas`, descricao: serie.abertura, atual: "Blog", corpo: indiceDaSerie(serie), css: ["artigo.css"] }));
+    serie.posts.forEach((a, i) => escrever(`posts/${a.slug}/index.html`, pagina({ titulo: `${a.titulo} · Prof. Mário Jonas`, descricao: `${a.titulo}: definição, demonstração, exemplos resolvidos e cinco exercícios com dicas.`, atual: "Blog", corpo: artigo(serie, i), css: ["artigo.css"], js: ["artigo.js"], math: true })));
+  }
 }
 
 // ---------- provas resolvidas ----------
@@ -162,11 +174,10 @@ function provas() {
     const resolucao = q.revisao
       ? `<p>Gabarito: <strong>${q.gabarito}</strong>. A explicação passo a passo desta questão está em revisão.</p>`
       : q.resolucao;
-    const pdf = fs.existsSync(path.join(SRC, "provas/enem/2026/pdf", `enem-2026-questao-${q.n}.pdf`));
     const corpo = `<article class="folha">
 <div class="timbre"><img src="/assets/marca/logo_cor.svg" alt="Prof. Mário Jonas"><span>ENEM 2026, questão ${q.n}</span></div>
 <img class="marca-dagua" src="/assets/marca/logo_cor.svg" alt="">
-<div class="barra"><a class="bt" href="${base}">Todas as questões</a>${pdf ? `<a class="bt bt-marinho" href="${base}pdf/enem-2026-questao-${q.n}.pdf" download>Baixar em PDF</a>` : '<button type="button" class="bt bt-marinho" onclick="print()">Baixar em PDF</button>'}</div>
+<div class="barra"><a class="bt" href="${base}">Todas as questões</a></div>
 <h1>ENEM 2026, questão ${q.n}</h1>
 <p class="nota">${esc(q.area)}: ${esc(q.tema.toLowerCase())}. Matemática, caderno azul.</p>
 <section class="caixa"><h2>Enunciado</h2>${q.enunciado}<ul class="alternativas">${alts}</ul></section>
@@ -193,10 +204,11 @@ fs.rmSync(DIST, { recursive: true, force: true });
 copiar(SRC, DIST);
 // fontes da marca
 const F = path.join(DIST, "assets/fontes");
-for (const [fam, pesos] of [["archivo", ["500-normal", "700-normal", "800-normal"]], ["literata", ["400-normal", "400-italic", "700-normal"]], ["caladea", ["400-normal", "400-italic", "700-normal"]]])
+for (const [fam, pesos] of [["archivo", ["500-normal", "700-normal", "800-normal"]], ["literata", ["400-normal", "400-italic", "700-normal"]], ["caladea", ["400-normal", "400-italic", "700-normal"]], ["carlito", ["400-normal", "700-normal"]]])
   for (const w of pesos) fs.copyFileSync(path.join(__dirname, "node_modules/@fontsource", fam, "files", `${fam}-latin-${w}.woff2`), path.join(F, `${fam}-latin-${w}.woff2`));
 inicio();
 blog();
+artigos();
 provas();
 // CSS e fontes do KaTeX servidos pelo próprio site
 const K = path.join(__dirname, "node_modules/katex/dist");

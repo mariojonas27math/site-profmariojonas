@@ -1,0 +1,57 @@
+const { m, al, p, fig, bloco } = require("./_util");
+const r = String.raw;
+module.exports = {
+  slug: "binomios-com-termo-comum", titulo: "Binômios com termo comum",
+  chamada: "A soma vai para o meio, o produto vai para o fim.",
+  abertura: "Dois fatores que começam com o mesmo termo têm um desenvolvimento fácil de montar.",
+  definicao: p(`Sejam ${m("x")}, ${m("a")} e ${m("b")} números reais. No produto dos binômios ${m("x+a")} e ${m("x+b")}, o termo ${m("x")} é o <b>termo comum</b>:`)
+    + `<div class="formula">${bloco(r`(x+a)(x+b) = x^{2} + (a+b)x + ab`)}</div>` + p(`O coeficiente de ${m("x")} é a soma de ${m("a")} e ${m("b")}. O termo sem ${m("x")} é o produto deles.`),
+  demonstracao: p(`Aplicamos a propriedade distributiva e colocamos ${m("x")} em evidência nos termos do meio:`)
+    + al([["(x+a)(x+b)", "x^{2} + bx + ax + ab"], ["", "x^{2} + (a+b)x + ab"]])
+    + p("Logo, a identidade vale para quaisquer números reais."),
+  geometria: p(`Para ${m("x")}, ${m("a")} e ${m("b")} positivos, o retângulo de lados ${m("x+a")} e ${m("x+b")} se divide em quatro regiões.`)
+    + fig("retangulo", 250, "Retângulo dividido em quatro regiões de áreas x ao quadrado, bx, ax e ab"),
+  atencao: `Os sinais fazem parte dos números. Em ${m("(x-7)(x+2)")}, temos ${m("a=-7")} e ${m("b=2")}.`,
+  exemplos: [
+    { enun: `Desenvolva ${m("(x+3)(x+5)")}.`,
+      passos: [["Calcular a soma e o produto", al([["3+5", "8"], [r`3 \cdot 5`, "15"]])],
+        ["Montar o desenvolvimento", al([["(x+3)(x+5)", "x^{2} + 8x + 15"]])]],
+      fim: `${m("(x+3)(x+5) = x^{2} + 8x + 15")}.` },
+    { enun: `Desenvolva ${m("(x-7)(x+2)")}.`,
+      passos: [["Calcular a soma e o produto", p(`Aqui ${m("a=-7")} e ${m("b=2")}:`) + al([["-7+2", "-5"], [r`(-7) \cdot 2`, "-14"]])],
+        ["Montar o desenvolvimento", al([["(x-7)(x+2)", "x^{2} - 5x - 14"]])]],
+      fim: `${m("(x-7)(x+2) = x^{2} - 5x - 14")}.` },
+  ],
+  exercicios: [
+    { enun: `A expressão ${m("(x+4)(x+9)")} é igual a`,
+      alts: [m("x^{2}+36x+13"), m("x^{2}+13x+36"), m("x^{2}+5x+36"), m("x^{2}+36"), m("x^{2}+13x+13")], certa: "B",
+      dicas: ["O termo comum é x.", "Some 4 e 9.", "Multiplique 4 e 9."],
+      passos: [["Calcular a soma e o produto", al([["4+9", "13"], [r`4 \cdot 9`, "36"]])],
+        ["Montar o desenvolvimento", al([["(x+4)(x+9)", "x^{2} + 13x + 36"]])]],
+      fim: `a expressão é igual a ${m("x^{2}+13x+36")}.` },
+    { enun: `Um terreno retangular foi desenhado como na figura, com medidas em metros. Sua área, em metro quadrado, é` + fig("retangulo-terreno", 270, "Retângulo de lados x mais 5 e x mais 2"),
+      alts: [m("x^{2}+7x+10"), m("x^{2}+10x+7"), m("2x+7"), m("x^{2}+10"), m("4x+14")], certa: "A",
+      dicas: [`Os lados medem ${m("x+5")} e ${m("x+2")}.`, "Área do retângulo é o produto dos lados.", "A soma vai para o meio e o produto para o fim."],
+      passos: [["Ler as medidas na figura", p(`A largura é ${m("x+5")} e a altura é ${m("x+2")}.`)],
+        ["Calcular a área", al([["(x+5)(x+2)", r`x^{2} + (5+2)x + 5 \cdot 2`], ["", "x^{2} + 7x + 10"]])]],
+      fim: `a área do terreno é ${m("x^{2}+7x+10")} metros quadrados.` },
+    { enun: `O valor de ${m(r`102 \cdot 105`)} é`,
+      alts: [m(r`10\,010`), m(r`10\,700`), m(r`10\,710`), m(r`10\,170`), m(r`11\,000`)], certa: "C",
+      dicas: ["Os dois números estão perto de 100.", `${m("(100+2)(100+5)")}.`, "O termo comum é 100."],
+      passos: [["Escrever os fatores com o mesmo termo", al([["102", "100+2"], ["105", "100+5"]])],
+        ["Aplicar a identidade", al([["(100+2)(100+5)", r`100^{2} + (2+5) \cdot 100 + 2 \cdot 5`], ["", r`10\,000 + 700 + 10`], ["", r`10\,710`]])]],
+      fim: `${m(r`102 \cdot 105`)} é igual a ${m(r`10\,710`)}.` },
+    { enun: `A expressão ${m("(x-3)(x+7)")} é igual a`,
+      alts: [m("x^{2}-4x-21"), m("x^{2}+10x-21"), m("x^{2}+4x+21"), m("x^{2}+4x-21"), m("x^{2}-21")], certa: "D",
+      dicas: [`Aqui ${m("a=-3")} e ${m("b=7")}.`, `Some ${m("-3")} e 7.`, `Multiplique ${m("-3")} e 7.`],
+      passos: [["Calcular a soma e o produto", al([["-3+7", "4"], [r`(-3) \cdot 7`, "-21"]])],
+        ["Montar o desenvolvimento", al([["(x-3)(x+7)", "x^{2} + 4x - 21"]])]],
+      fim: `a expressão é igual a ${m("x^{2}+4x-21")}.` },
+    { enun: `Sabendo que ${m("x^{2}+kx-24 = (x-3)(x+n)")} para todo número real ${m("x")}, o valor de ${m("k")} é`,
+      alts: [m("-11"), m("-5"), "11", "8", "5"], certa: "E",
+      dicas: [`O termo sem ${m("x")} é o produto de ${m("-3")} por ${m("n")}.`, `Descubra ${m("n")} primeiro.`, `${m("k")} é a soma de ${m("-3")} com ${m("n")}.`],
+      passos: [["Descobrir n", p(`O produto de ${m("-3")} por ${m("n")} é ${m("-24")}:`) + al([["-3n", "-24"], ["n", "8"]])],
+        ["Calcular k", al([["k", "-3 + n"], ["", "-3 + 8"], ["", "5"]])]],
+      fim: `o valor de ${m("k")} é 5.` },
+  ],
+};

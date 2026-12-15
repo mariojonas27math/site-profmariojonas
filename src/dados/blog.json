@@ -5,32 +5,7 @@
    {
     "slug": "produtos-notaveis",
     "titulo": "Produtos notáveis",
-    "partes": [
-     [
-      "quadrado-soma",
-      "Quadrado da soma"
-     ],
-     [
-      "quadrado-dif",
-      "Quadrado da diferença"
-     ],
-     [
-      "soma-dif",
-      "Produto da soma pela diferença"
-     ],
-     [
-      "cubo-soma",
-      "Cubo da soma"
-     ],
-     [
-      "cubo-dif",
-      "Cubo da diferença"
-     ],
-     [
-      "termo-comum",
-      "Binômios com termo comum"
-     ]
-    ]
+    "partes": []
    },
    {
     "slug": "fatoracao-de-expressoes-algebricas",

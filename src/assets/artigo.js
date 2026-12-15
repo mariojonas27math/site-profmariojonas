@@ -1,0 +1,41 @@
+// Conta larga demais para a tela: diminui a letra (até 72%); só depois disso rola de lado.
+function ajustar() {
+  document.querySelectorAll(".artigo .conta").forEach((c) => {
+    const k = c.querySelector(".katex");
+    if (!k || !c.offsetWidth) return;
+    k.style.fontSize = "";
+    if (c.scrollWidth > c.clientWidth + 1) {
+      const base = parseFloat(getComputedStyle(k).fontSize);
+      k.style.fontSize = base * Math.max(0.72, (c.clientWidth - 4) / c.scrollWidth) + "px";
+    }
+  });
+}
+window.addEventListener("load", ajustar);
+window.addEventListener("resize", ajustar);
+if (document.fonts) document.fonts.ready.then(ajustar);
+
+// Exercícios do artigo: alternativa certa abre a resolução; errada pede o raciocínio; até 3 dicas.
+document.querySelectorAll(".q").forEach((q) => {
+  const certa = q.dataset.certa;
+  const ops = q.querySelectorAll(".op");
+  const dicas = q.querySelectorAll(".dica");
+  const pedir = q.querySelector(".pedir");
+  const ver = q.querySelector(".ver");
+  const resol = q.querySelector(".resol");
+  const erro = q.querySelector(".msg.erro");
+  const certo = q.querySelector(".msg.certo");
+  let n = 0;
+  const abrir = () => { resol.hidden = false; ver.hidden = true; ajustar(); };
+  ops.forEach((b) => b.addEventListener("click", () => {
+    const ok = b.dataset.l === certa;
+    ops.forEach((x) => x.classList.remove("errada"));
+    b.classList.add(ok ? "certa" : "errada");
+    erro.hidden = ok; certo.hidden = !ok;
+    if (ok) { ops.forEach((x) => (x.disabled = true)); pedir.hidden = true; abrir(); }
+  }));
+  pedir.addEventListener("click", () => {
+    if (n < dicas.length) dicas[n++].hidden = false;
+    if (n === dicas.length) pedir.hidden = true;
+  });
+  ver.addEventListener("click", abrir);
+});

@@ -6,11 +6,10 @@ Blog do Prof. Mário Jonas (profmariojonas.com.br). Site estático: posts em `sr
 - Cloudflare Pages: comando de build `npm install && node build.js`, pasta de saída `dist`
 - Novo post: copie `src/posts/teorema-de-pitagoras/` e edite; use `\( ... \)` e `\[ ... \]` para fórmulas.
 
-## PDF de cada post
-O botão "Baixar este post em PDF" baixa um arquivo pronto (A4, layout em `src/assets/print.css`).
-Para gerar/atualizar o PDF de um post (precisa de Python + Playwright, rode no computador, não na Cloudflare):
+## Artigos em folha única
+Um assunto por página. O texto fica em `src/dados/artigos/<post>.js`, a ordem da série em `serie-*.js`,
+o molde em `lib/artigo.js` e as figuras (preto e branco) em `src/assets/fig/`. Os posts em `src/posts/` ainda
+usam o formato antigo e serão migrados aos poucos.
 
-    node build.js && python3 tools/gerar_pdf.py <pasta-do-post>
-
-O PDF é salvo em `src/posts/<pasta>/<pasta>.pdf`; faça commit dele junto com o post.
-O texto das seções 1 a 5 fica dentro de `<div class="pg-cols">` (veja o post de Pitágoras e `tools/gerador-post/`) para o PDF ficar em duas colunas.
+## PDF
+O site não oferece mais PDF para baixar. Os arquivos antigos estão em `arquivo-pdf/` (fora do que vai para o ar).
