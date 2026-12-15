@@ -33,12 +33,13 @@
 .exemplo-a{border-top:1px solid var(--linha);padding-top:18px}
 .aten{background:var(--mc);border-radius:6px;padding:11px 16px;text-align:left}
 .aten b{font:800 15px var(--t)}
-.q{display:flex;gap:11px;border-top:1px solid var(--linha);padding-top:18px}
+.q{display:flex;gap:11px;border-top:1px solid var(--linha);padding-top:24px}
+.artigo>div>section.q,.artigo>section.q{margin-top:28px}
 .q .num{flex:none;width:26px;height:26px;border:1.5px solid var(--marinho);border-radius:4px;display:flex;align-items:center;justify-content:center;font:800 13px var(--t)}
 .q-corpo{flex:1;min-width:0}
 .q .enun{margin-bottom:10px}
-.ops{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.op{flex:1 1 112px;min-height:48px;padding:4px 8px;border-radius:6px;border:1.5px solid var(--linha);background:#fff;color:var(--marinho);font:400 17px Carlito,Calibri,sans-serif;cursor:pointer}
+.ops{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.op{display:block;width:100%;min-height:48px;padding:6px 16px;border-radius:6px;border:1.5px solid var(--linha);background:#fff;color:var(--marinho);font:400 17px Carlito,Calibri,sans-serif;text-align:left;cursor:pointer}
 .op:hover{border-color:var(--marinho)}
 .op.certa{border-color:var(--certo);background:var(--certo-c)}
 .op.errada{border-color:var(--erro);background:var(--erro-c)}
@@ -52,7 +53,7 @@
 .resol{margin-top:8px}
 .alt-final{text-align:right}
 .alt-final b{display:inline-block;background:var(--mc);border-radius:6px;padding:7px 16px;font:800 16px var(--t)}
-.estuda{border-top:1px solid var(--linha);padding-top:18px}
+.artigo p.fecho-estuda{margin:40px 0 0;border-top:1px solid var(--linha);padding-top:22px;text-align:left}
 .artigo h2.continue{border-top:1px solid var(--linha);padding-top:24px}
 .proximos a{display:block;text-decoration:none;border-top:1px solid var(--linha);padding:12px 0;text-align:left}
 .proximos b{display:block;font:700 17px var(--t)}
@@ -64,5 +65,9 @@
   .artigo{flex:none;max-width:none;padding:24px 16px}
   .q{gap:8px}
 }
-.op{flex:1 1 auto;min-width:112px;white-space:nowrap}
-@media(max-width:599px){.ops{flex-direction:column}.op{text-align:left;padding:4px 14px;white-space:normal}}
+/* fórmula no meio da frase não se parte em duas linhas */
+.artigo p .katex,.artigo .enun .katex{white-space:nowrap;display:inline-block}
+.artigo .conta .katex,.artigo .formula .katex{display:block}
+.artigo .q .enun{text-align:left}
+/* no celular a linha é curta: justificar abre buracos entre as palavras */
+@media(max-width:599px){.artigo{text-align:left}}
