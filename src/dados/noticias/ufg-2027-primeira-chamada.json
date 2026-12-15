@@ -7,7 +7,7 @@
   "titulo": "Vestibular UFG 2027: saiu a lista de aprovados em 1ª chamada",
   "lide": "O resultado final saiu em 11 de dezembro, e a relação dos aprovados em 1ª chamada foi publicada em 15 de dezembro. Quem foi aprovado tem de 17 de dezembro a 15 de janeiro para enviar os documentos.",
   "resumo": [
-    "O **resultado final** saiu em **11 de dezembro**, e a **relação dos aprovados em 1ª chamada**, em **15 de dezembro**. As duas listas estão no site do Instituto Verbena.",
+    "O **resultado final** saiu em **11 de dezembro**. A **relação dos aprovados em 1ª chamada** e a **lista do cadastro de reserva** saíram em **15 de dezembro**, às 10h, no site do Instituto Verbena.",
     "O **envio online de documentos** (1ª chamada) e a **manifestação de interesse** (cadastro de reserva) vão de **17 de dezembro a 15 de janeiro**, até as 17h do último dia.",
     "As **entrevistas presenciais** e a análise dos documentos acontecem em **21, 22, 25, 26 e 27 de janeiro**.",
     "Depois vêm a **2ª, a 3ª e a 4ª chamadas**, para os habilitados do cadastro de reserva, com lista final em **12 de março de 2027**."
@@ -31,7 +31,7 @@
           ],
           [
             "15/12",
-            "Relação dos aprovados em 1ª chamada, já publicada no site do Instituto Verbena. O cronograma marca para o mesmo dia a lista dos classificados para o cadastro de reserva."
+            "Relação dos aprovados em 1ª chamada e lista dos classificados para o cadastro de reserva, já publicadas no site do Instituto Verbena."
           ],
           [
             "16/12",
@@ -84,7 +84,7 @@
       "id": "o-que-fazer",
       "titulo": "O que fazer agora",
       "lista": [
-        "**Procure o seu nome** na relação dos aprovados em 1ª chamada, no site do Instituto Verbena. Se o seu nome não está lá, veja se você consta no cadastro de reserva.",
+        "**Procure o seu nome** na relação dos aprovados em 1ª chamada. Se não estiver lá, veja a lista do cadastro de reserva. Os dois links estão no topo desta página.",
         "**Separe os documentos** que o edital pede para a sua opção de participação. As instruções estão nos anexos IV (aprovados) e V (cadastro de reserva), na versão consolidada pelo Edital Complementar nº 01/2026.",
         "**Envie tudo antes das 17h de 15 de janeiro**, o último dia do prazo. Quanto mais cedo, menos risco de ficar de fora por um imprevisto.",
         "**Quem está no cadastro de reserva também precisa agir.** É preciso manifestar interesse pela vaga e passar pela análise de documentos e pela entrevista. A habilitação não garante a vaga."
@@ -220,9 +220,9 @@
       "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/"
     },
     {
-      "nome": "Edital nº 16/2026",
+      "nome": "Edital de Abertura nº 16/2026",
       "desc": "Regras completas do processo seletivo",
-      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/editais/VESTIBULAR_UFG_2027_EDITAL.pdf"
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/editais/VESTIBULAR_UFG_2027_EDITAL_.pdf"
     },
     {
       "nome": "Anexo I: cronograma",
@@ -231,17 +231,44 @@
     },
     {
       "nome": "Edital Complementar nº 01/2026",
-      "desc": "Versão atual dos anexos II (cursos e vagas), IV (matrícula dos aprovados) e V (cadastro de reserva)",
+      "desc": "Alterações de 23 de outubro nos anexos II, IV e V",
       "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/EDITAL_COMPLEMENTAR_N1_2026_VESTIBULAR_UFG_2027.pdf"
+    },
+    {
+      "nome": "Anexo II: cursos e vagas",
+      "desc": "Versão consolidada pelo Edital Complementar nº 01/2026",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/VESTIBULAR_UFG_2027_ANEXO_II_QUADRO_DE_CURSOS_E_VAGAS.pdf"
+    },
+    {
+      "nome": "Anexo IV: matrícula dos aprovados",
+      "desc": "Documentos e instruções da 1ª chamada, versão consolidada",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/VESTIBULAR_UFG_2027_ANEXO_IV_INSTRU%C3%87OES_APROVADOS_MATRICULA.pdf"
+    },
+    {
+      "nome": "Anexo V: cadastro de reserva",
+      "desc": "Como se habilitar para as chamadas seguintes, versão consolidada",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/VESTIBULAR_UFG_2027_ANEXO_V_INSTRU%C3%87%C3%95ES_PARA_O_CADASTRO-DE-RESERVA.pdf"
     }
   ],
   "fonte": {
     "nome": "Instituto Verbena/UFG, Edital nº 16/2026, Edital Complementar nº 01/2026 e página do vestibular",
-    "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/editais/VESTIBULAR_UFG_2027_EDITAL.pdf"
-  },
-  "acesso": {
-    "texto": "Ver as listas no site do Instituto Verbena",
-    "desc": "Resultado final e relação dos aprovados em 1ª chamada, na página oficial do Vestibular UFG 2027",
     "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/"
-  }
+  },
+  "acessos": [
+    {
+      "texto": "Aprovados em 1ª chamada",
+      "desc": "Relação oficial, publicada em 15 de dezembro, às 10h (PDF)",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/2026_12_15a_PS_Vestibular_UFG_Relacao_dos_candidatos_convocados_em_1__chamada.pdf"
+    },
+    {
+      "texto": "Cadastro de reserva",
+      "desc": "Classificados para compor o cadastro, publicada em 15 de dezembro, às 10h (PDF)",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/2026_12_15b_PS_Vestibular_UFG_Cadastro_Reserva.pdf"
+    },
+    {
+      "texto": "Resultado final do processo seletivo",
+      "desc": "Publicado em 11 de dezembro, às 14h (PDF)",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/2026_12_11_PS_Vestibular_UFG_Resultado_Processo_Seletivo_Final.pdf"
+    }
+  ]
 }

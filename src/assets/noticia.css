@@ -48,3 +48,4 @@
 .acesso:hover{color:#fff;background:#2a3858}
 .acesso strong{font:700 18px var(--t)}.acesso span{font-size:15px;color:#DCE0DA}
 .acesso strong::after{content:" →"}
+.acessos{margin:24px 0 0;display:grid;gap:10px}.acessos-t{margin:0!important;font:700 14px var(--t);color:var(--lt)}.acessos .acesso{margin:0}
