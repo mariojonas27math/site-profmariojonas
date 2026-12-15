@@ -1,0 +1,247 @@
+{
+  "id": "ufg-2027-primeira-chamada",
+  "data": "2026-12-15",
+  "conferido": "2026-12-15",
+  "orgao": "UFG",
+  "uf": "GO",
+  "titulo": "Vestibular UFG 2027: saiu a lista de aprovados em 1ª chamada",
+  "lide": "O resultado final saiu em 11 de dezembro, e a relação dos aprovados em 1ª chamada foi publicada em 15 de dezembro. Quem foi aprovado tem de 17 de dezembro a 15 de janeiro para enviar os documentos.",
+  "resumo": [
+    "O **resultado final** saiu em **11 de dezembro**, e a **relação dos aprovados em 1ª chamada**, em **15 de dezembro**. As duas listas estão no site do Instituto Verbena.",
+    "O **envio online de documentos** (1ª chamada) e a **manifestação de interesse** (cadastro de reserva) vão de **17 de dezembro a 15 de janeiro**, até as 17h do último dia.",
+    "As **entrevistas presenciais** e a análise dos documentos acontecem em **21, 22, 25, 26 e 27 de janeiro**.",
+    "Depois vêm a **2ª, a 3ª e a 4ª chamadas**, para os habilitados do cadastro de reserva, com lista final em **12 de março de 2027**."
+  ],
+  "secoes": [
+    {
+      "id": "datas",
+      "titulo": "Calendário do processo",
+      "paragrafos": [
+        "As datas vêm do Anexo I (cronograma) do Edital nº 16/2026, e os horários seguem o de Brasília. Os resultados já publicados foram conferidos na página oficial do Vestibular UFG 2027."
+      ],
+      "tabela": {
+        "cab": [
+          "Data",
+          "O que acontece"
+        ],
+        "linhas": [
+          [
+            "11/12",
+            "Resultado final do processo seletivo, já publicado."
+          ],
+          [
+            "15/12",
+            "Relação dos aprovados em 1ª chamada, já publicada no site do Instituto Verbena. O cronograma marca para o mesmo dia a lista dos classificados para o cadastro de reserva."
+          ],
+          [
+            "16/12",
+            "Escalonamento dos cursos para as entrevistas presenciais."
+          ],
+          [
+            "17/12 a 15/01",
+            "Envio online de documentos (1ª chamada) e manifestação de interesse pela vaga (cadastro de reserva), até as 17h do último dia."
+          ],
+          [
+            "19/01",
+            "Listas de quem enviou documentos ou manifestou interesse. Para os cursos com entrada no 1º e no 2º semestre, sai também a definição do semestre de ingresso."
+          ],
+          [
+            "21 a 22/01 e 25 a 27/01",
+            "Entrevistas presenciais e análise online da documentação pessoal e de escolaridade."
+          ],
+          [
+            "01/02",
+            "Listas preliminares dos matriculados em 1ª chamada e dos habilitados no cadastro de reserva."
+          ],
+          [
+            "02 e 03/02",
+            "Recursos online contra indeferimento de matrícula, de entrevista ou de documentos, até as 17h do último dia."
+          ],
+          [
+            "19/02",
+            "Resultado dos recursos e lista final dos matriculados em 1ª chamada."
+          ],
+          [
+            "22/02",
+            "Aprovados em 2ª chamada, entre os habilitados do cadastro de reserva. Confirmação de matrícula online em 24 e 25/02."
+          ],
+          [
+            "02/03",
+            "Aprovados em 3ª chamada. Confirmação de matrícula online em 03 e 04/03."
+          ],
+          [
+            "08/03",
+            "Aprovados em 4ª chamada. Confirmação de matrícula online em 09 e 10/03."
+          ],
+          [
+            "12/03",
+            "Lista dos que confirmaram a matrícula na 4ª chamada."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "o-que-fazer",
+      "titulo": "O que fazer agora",
+      "lista": [
+        "**Procure o seu nome** na relação dos aprovados em 1ª chamada, no site do Instituto Verbena. Se o seu nome não está lá, veja se você consta no cadastro de reserva.",
+        "**Separe os documentos** que o edital pede para a sua opção de participação. As instruções estão nos anexos IV (aprovados) e V (cadastro de reserva), na versão consolidada pelo Edital Complementar nº 01/2026.",
+        "**Envie tudo antes das 17h de 15 de janeiro**, o último dia do prazo. Quanto mais cedo, menos risco de ficar de fora por um imprevisto.",
+        "**Quem está no cadastro de reserva também precisa agir.** É preciso manifestar interesse pela vaga e passar pela análise de documentos e pela entrevista. A habilitação não garante a vaga."
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "titulo": "Como a nota é calculada",
+      "paragrafos": [
+        "A prova objetiva tem **96 questões** de múltipla escolha, com cinco alternativas e uma correta, valendo 1 ponto cada. São 24 de cada área: Linguagens, Ciências Humanas, Ciências da Natureza e Matemática. A **redação** vale 24 pontos, é lida por dois corretores independentes e a nota é a média entre eles. Quem tira **menos de 10 pontos na redação** é eliminado.",
+        "A nota final soma os pontos da prova objetiva e da redação, mas **cada curso dá um peso diferente a cada área**. Os cursos estão organizados em nove grupos, e a soma dos pesos de cada grupo é 10. Quanto maior o peso, mais aquela área pesa na sua classificação."
+      ],
+      "tabela": {
+        "cab": [
+          "Grupo",
+          "Exemplos de cursos",
+          "Redação",
+          "Natureza",
+          "Humanas",
+          "Linguagens",
+          "Matemática"
+        ],
+        "destaque": 6,
+        "linhas": [
+          [
+            "1",
+            "Agronomia, Medicina Veterinária, Zootecnia",
+            "2,0",
+            "3,0",
+            "1,0",
+            "2,0",
+            "2,0"
+          ],
+          [
+            "2",
+            "História, Letras, Pedagogia, Filosofia",
+            "2,5",
+            "1,0",
+            "2,5",
+            "3,0",
+            "1,0"
+          ],
+          [
+            "3",
+            "Matemática, Física, Química, Ciências Biológicas",
+            "1,5",
+            "2,5",
+            "1,0",
+            "2,0",
+            "3,0"
+          ],
+          [
+            "4",
+            "Psicologia, Geografia, Jornalismo, Relações Internacionais",
+            "2,5",
+            "1,0",
+            "2,0",
+            "2,5",
+            "2,0"
+          ],
+          [
+            "5",
+            "Ciência da Computação, Engenharia de Software, Sistemas de Informação",
+            "2,0",
+            "1,0",
+            "1,0",
+            "2,0",
+            "4,0"
+          ],
+          [
+            "6",
+            "Engenharia Civil, Engenharia Elétrica, Arquitetura e Urbanismo",
+            "1,5",
+            "2,5",
+            "1,0",
+            "2,0",
+            "3,0"
+          ],
+          [
+            "7",
+            "Direito, Administração, Ciências Contábeis",
+            "2,5",
+            "1,0",
+            "2,0",
+            "2,5",
+            "2,0"
+          ],
+          [
+            "8",
+            "Medicina, Enfermagem, Odontologia, Educação Física",
+            "2,0",
+            "3,0",
+            "1,5",
+            "2,0",
+            "1,5"
+          ],
+          [
+            "9",
+            "Ciências da Segurança",
+            "3,0",
+            "1,0",
+            "2,5",
+            "2,0",
+            "1,5"
+          ]
+        ]
+      },
+      "depois": [
+        "A lista completa de cursos de cada grupo está no Quadro 5 do edital. Repare que **Matemática pesa de 1,0 a 4,0**, conforme o curso. É o maior peso nos grupos 3, 5 e 6, onde estão, por exemplo, Matemática, Ciência da Computação e as engenharias.",
+        "Em caso de empate, o **primeiro critério é a menor renda familiar**, para quem enviou os documentos de renda previstos no edital. Depois valem as notas por área, em uma ordem que muda de grupo para grupo, e, por último, a maior idade."
+      ]
+    },
+    {
+      "id": "vagas",
+      "titulo": "Vagas, cotas e cursos",
+      "paragrafos": [
+        "O Vestibular UFG 2027 oferece vagas para os câmpus de Aparecida de Goiânia e de Goiânia (Colemar Natal e Silva e Samambaia), entre outros. A relação de cursos, graus, turnos e vagas está no Anexo II, na versão consolidada pelo Edital Complementar nº 01/2026.",
+        "Cerca de **50% das vagas são reservadas** (Lei nº 12.711/2012). Todas as modalidades de reserva exigem ter cursado o ensino médio inteiro em escola pública. Nas modalidades LB, a renda familiar por pessoa precisa ser de até 1 salário mínimo, e nas LI não há limite de renda. Quem concorre às vagas reservadas passa pela análise de documentos e pelas entrevistas previstas no edital."
+      ]
+    },
+    {
+      "id": "universidade",
+      "titulo": "Sobre a UFG e o Instituto Verbena",
+      "paragrafos": [
+        "A Universidade Federal de Goiás é uma universidade pública e gratuita, com sede em Goiânia. O vestibular é executado pela Pró-Reitoria de Graduação e pelo Instituto Verbena/UFG, órgão que substituiu o antigo Centro de Seleção. É no site do Instituto Verbena que saem as listas, os resultados e os avisos de cada etapa."
+      ]
+    }
+  ],
+  "documentos": [
+    {
+      "nome": "Página do Vestibular UFG 2027",
+      "desc": "Resultados, listas e avisos do Instituto Verbena",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/"
+    },
+    {
+      "nome": "Edital nº 16/2026",
+      "desc": "Regras completas do processo seletivo",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/editais/VESTIBULAR_UFG_2027_EDITAL.pdf"
+    },
+    {
+      "nome": "Anexo I: cronograma",
+      "desc": "Todas as datas",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/editais/VESTIBULAR_UFG_2027_ANEXO_I_CRONOGRAMA.pdf"
+    },
+    {
+      "nome": "Edital Complementar nº 01/2026",
+      "desc": "Versão atual dos anexos II (cursos e vagas), IV (matrícula dos aprovados) e V (cadastro de reserva)",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/EDITAL_COMPLEMENTAR_N1_2026_VESTIBULAR_UFG_2027.pdf"
+    }
+  ],
+  "fonte": {
+    "nome": "Instituto Verbena/UFG, Edital nº 16/2026, Edital Complementar nº 01/2026 e página do vestibular",
+    "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/editais/VESTIBULAR_UFG_2027_EDITAL.pdf"
+  },
+  "acesso": {
+    "texto": "Ver as listas no site do Instituto Verbena",
+    "desc": "Resultado final e relação dos aprovados em 1ª chamada, na página oficial do Vestibular UFG 2027",
+    "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/"
+  }
+}

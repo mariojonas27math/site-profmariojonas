@@ -6,6 +6,7 @@ const path = require("path");
 const crypto = require("crypto");
 const katex = require("katex");
 const { artigo, indiceDaSerie, limpo } = require("./lib/artigo");
+const { noticia } = require("./lib/noticia");
 const SERIES = [require("./src/dados/artigos/serie-produtos-notaveis")];
 
 const SRC = path.join(__dirname, "src");
@@ -119,7 +120,7 @@ function inicio() {
     const [regiao, estados] = Object.entries(REGIOES).find(([, e]) => e[n.uf]) || ["", {}];
     return `<article class="noticia${i ? "" : " manchete"}" data-uf="${n.uf}" data-regiao="${regiao}" data-estado="${estados[n.uf] || ""}" data-temas="${n.temas.join(" ")}">
 <div class="marca"><span class="orgao">${esc(n.orgao)}</span><span class="quando">${porExtenso(n.data)}</span></div>
-<div class="texto"><h2>${esc(n.titulo)}</h2><p>${esc(n.resumo)}</p>${n.agora ? `<p class="agora"><b>O que fazer agora</b>${esc(n.agora)}</p>` : ""}<a class="fonte" href="${esc(n.url)}" rel="noopener">Fonte: ${esc(n.fonte)}</a></div></article>`;
+<div class="texto"><h2>${n.pagina ? `<a class="titulo-link" href="/noticias/${n.id}/">${esc(n.titulo)}</a>` : esc(n.titulo)}</h2><p>${esc(n.resumo)}</p>${n.agora ? `<p class="agora"><b>O que fazer agora</b>${esc(n.agora)}</p>` : ""}${n.pagina ? `<a class="le-mais" href="/noticias/${n.id}/">Ler a notícia completa</a>` : `<a class="fonte" href="${esc(n.url)}" rel="noopener">Fonte: ${esc(n.fonte)}</a>`}</div></article>`;
   }).join("\n");
   const painel = `<div class="painel" role="group" aria-label="Escolher região e estado" hidden><div>${Object.keys(REGIOES).map((r) => `<button type="button" data-regiao-nome="${r}">${r}</button>`).join("")}</div>${Object.entries(REGIOES).map(([r, e]) => `<div data-estados="${r}" hidden><button type="button" class="toda">Toda a região ${r}</button>${Object.entries(e).map(([uf, nome]) => `<button type="button" data-uf="${uf}">${nome}</button>`).join("")}</div>`).join("")}</div>`;
   const chip = (t, nome) => `<button type="button" class="chip" data-tema="${t}" aria-pressed="${t === ""}">${nome}</button>`;
@@ -131,6 +132,16 @@ function inicio() {
 <aside class="lado"><section><h2>Próximas datas</h2><ul class="datas">${datas.map((d) => `<li data-data="${d.data}"><b>${d.data.slice(8)}/${d.data.slice(5, 7)}</b><span>${esc(d.texto)}</span></li>`).join("")}</ul></section>
 <section><h2>Para estudar</h2><a class="lista" href="/provas/enem/2026/"><strong>Provas resolvidas</strong><span>ENEM 2026, questão por questão.</span></a><a class="lista" href="/blog/"><strong>Blog</strong><span>Um assunto de cada vez.</span></a></section></aside></div></div>`;
   escrever("index.html", pagina({ titulo: "Notícias de vestibulares · Prof. Mário Jonas", descricao: "Notícias de vestibulares de todo o país, provas resolvidas e blog de Matemática do Prof. Mário Jonas.", atual: "", corpo, js: ["noticias.js"] }));
+}
+
+// ---------- páginas de notícias ----------
+function noticias() {
+  const dir = path.join(SRC, "dados", "noticias");
+  if (!fs.existsSync(dir)) return;
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const n = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    escrever(`noticias/${n.id}/index.html`, pagina({ titulo: `${n.titulo} · Prof. Mário Jonas`, descricao: n.lide.replace(/\*\*/g, ""), atual: "", corpo: noticia(n), css: ["noticia.css"] }));
+  }
 }
 
 // ---------- blog por assunto ----------
@@ -216,6 +227,7 @@ const F = path.join(DIST, "assets/fontes");
 for (const [fam, pesos] of [["archivo", ["500-normal", "700-normal", "800-normal"]], ["literata", ["400-normal", "400-italic", "700-normal"]], ["caladea", ["400-normal", "400-italic", "700-normal"]], ["carlito", ["400-normal", "700-normal"]]])
   for (const w of pesos) fs.copyFileSync(path.join(__dirname, "node_modules/@fontsource", fam, "files", `${fam}-latin-${w}.woff2`), path.join(F, `${fam}-latin-${w}.woff2`));
 inicio();
+noticias();
 blog();
 artigos();
 provas();

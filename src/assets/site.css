@@ -73,6 +73,8 @@ img,svg{max-width:100%}
 .manchete h2{font-size:clamp(26px,4vw,36px);font-weight:800;line-height:1.12}
 .manchete p{font-size:19px}
 .manchete .agora{background:var(--lc);border-radius:6px;padding:14px 16px;margin-top:16px;font-size:17px}
+.noticia .titulo-link{text-decoration:none;color:inherit}.noticia .titulo-link:hover{color:var(--lt);text-decoration:underline}
+.noticia .le-mais{font:700 15px var(--t);min-height:44px;display:inline-flex;align-items:center;color:var(--lt)}
 .vazio{padding:24px 0;border-top:1px solid var(--linha)}
 .lado h2{font-size:20px;margin-bottom:6px}
 .datas{margin:0;padding:0;list-style:none}
