@@ -1,9 +1,9 @@
 const { m, al, p, fig, bloco } = require("./_util");
 const r = String.raw;
 module.exports = {
-  slug: "binomios-com-termo-comum", titulo: "Binômios com termo comum",
+  slug: "binomios-com-termo-comum", titulo: "Produto de Stevin",
   chamada: "A soma vai para o meio, o produto vai para o fim.",
-  abertura: "Dois fatores que começam com o mesmo termo têm um desenvolvimento fácil de montar.",
+  abertura: "São os binômios com um termo comum: dois fatores que começam igual e têm um desenvolvimento fácil de montar.",
   definicao: p(`Sejam ${m("x")}, ${m("a")} e ${m("b")} números reais. No produto dos binômios ${m("x+a")} e ${m("x+b")}, o termo ${m("x")} é o <b>termo comum</b>:`)
     + `<div class="formula">${bloco(r`(x+a)(x+b) = x^{2} + (a+b)x + ab`)}</div>` + p(`O coeficiente de ${m("x")} é a soma de ${m("a")} e ${m("b")}. O termo sem ${m("x")} é o produto deles.`),
   demonstracao: p(`Aplicamos a propriedade distributiva e colocamos ${m("x")} em evidência nos termos do meio:`)
