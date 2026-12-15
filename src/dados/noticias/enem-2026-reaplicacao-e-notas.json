@@ -1,0 +1,124 @@
+{
+  "id": "enem-2026-reaplicacao-e-notas",
+  "data": "2026-12-15",
+  "conferido": "2026-12-15",
+  "orgao": "Enem",
+  "uf": "",
+  "titulo": "Enem 2026: reaplicação nos dias 15 e 16 e notas em 18 de janeiro",
+  "lide": "A reaplicação do Enem 2026 está marcada para hoje e amanhã, 15 e 16 de dezembro, para quem teve o pedido aprovado. As notas de todos os participantes saem em 18 de janeiro de 2027, na Página do Participante.",
+  "resumo": [
+    "As provas foram aplicadas em **8 e 15 de novembro**. O gabarito oficial e os cadernos de prova saíram em **18 de novembro**.",
+    "A **reaplicação** está marcada para **15 e 16 de dezembro**. Faz a prova quem pediu entre 16 e 20 de novembro e teve o pedido aprovado, com resultado em 27 de novembro.",
+    "As **notas** saem em **18 de janeiro de 2027**, na Página do Participante.",
+    "Com a nota, o estudante concorre a vagas do Sisu, do Prouni e do Fies. O Inep fala em cerca de 1,5 milhão de oportunidades."
+  ],
+  "acessos": [
+    {
+      "texto": "Página do Participante",
+      "desc": "É aqui que sai a nota, em 18 de janeiro de 2027",
+      "url": "https://enem.inep.gov.br/participante/"
+    },
+    {
+      "texto": "Provas e gabaritos",
+      "desc": "Gabarito oficial e cadernos de prova de 2026",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "datas",
+      "titulo": "Calendário do processo",
+      "paragrafos": [
+        "As datas vêm de comunicados do Inep, conferidos em 15 de dezembro. A página de Provas e Gabaritos do Inep mostra atualização de 18 de novembro."
+      ],
+      "tabela": {
+        "cab": [
+          "Data",
+          "O que acontece"
+        ],
+        "linhas": [
+          [
+            "08/11",
+            "1ª aplicação das provas."
+          ],
+          [
+            "15/11",
+            "2ª aplicação das provas."
+          ],
+          [
+            "16 a 20/11",
+            "Pedidos de reaplicação."
+          ],
+          [
+            "18/11",
+            "Gabarito oficial e cadernos de prova."
+          ],
+          [
+            "27/11",
+            "Resultado dos pedidos de reaplicação."
+          ],
+          [
+            "15 e 16/12",
+            "Provas da reaplicação."
+          ],
+          [
+            "18/01/2027",
+            "Divulgação das notas, na Página do Participante."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "o-que-fazer",
+      "titulo": "O que fazer agora",
+      "lista": [
+        "**Quem tem reaplicação** faz a prova hoje e amanhã. Na dúvida sobre local e horário, consulte a Página do Participante.",
+        "**Quem fez a prova em novembro** pode comparar as respostas com o gabarito oficial e refazer as questões que deixaram dúvida.",
+        "**Em 18 de janeiro**, entre na Página do Participante para ver a sua nota. As datas de inscrição do Sisu, do Prouni e do Fies são divulgadas pelo MEC, em edital próprio."
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "titulo": "Como a nota é calculada",
+      "paragrafos": [
+        "Cada uma das quatro áreas (Linguagens, Ciências Humanas, Ciências da Natureza e Matemática) recebe uma nota, e a redação vale até 1.000 pontos. Nas provas objetivas, a nota sai da Teoria de Resposta ao Item (TRI), que não é a soma simples dos acertos: ela considera a dificuldade de cada questão e a coerência das respostas.",
+        "O peso de cada nota depende do curso e da instituição. O Sisu, o Prouni e as universidades definem os seus."
+      ]
+    },
+    {
+      "id": "vagas",
+      "titulo": "Para que serve a nota",
+      "paragrafos": [
+        "O Sisu reúne vagas de instituições públicas de ensino superior. O Prouni oferece bolsas em instituições privadas, e o Fies financia mensalidades. Várias universidades também aceitam a nota do Enem em seus próprios processos seletivos."
+      ]
+    },
+    {
+      "id": "universidade",
+      "titulo": "Sobre o Inep",
+      "paragrafos": [
+        "O Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep) é uma autarquia federal ligada ao Ministério da Educação. É o órgão que organiza o Enem e divulga os gabaritos e as notas."
+      ]
+    }
+  ],
+  "documentos": [
+    {
+      "nome": "Inep: resultados do Enem serão divulgados em 18 de janeiro",
+      "desc": "Comunicado oficial",
+      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/resultados-do-enem-serao-divulgados-em-18-de-janeiro"
+    },
+    {
+      "nome": "Provas e gabaritos do Enem",
+      "desc": "Página do Inep",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos"
+    },
+    {
+      "nome": "Página do Participante",
+      "desc": "Consulta da nota",
+      "url": "https://enem.inep.gov.br/participante/"
+    }
+  ],
+  "fonte": {
+    "nome": "Inep, comunicados e página de Provas e Gabaritos do Enem",
+    "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/resultados-do-enem-serao-divulgados-em-18-de-janeiro"
+  }
+}

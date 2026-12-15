@@ -1,0 +1,143 @@
+{
+  "id": "pas-unb-2026-etapas",
+  "data": "2026-12-15",
+  "conferido": "2026-12-15",
+  "orgao": "UnB",
+  "uf": "DF",
+  "titulo": "PAS/UnB: saiu o gabarito preliminar do PAS 1; veja as datas de cada etapa",
+  "lide": "O gabarito preliminar da prova do PAS 1 foi publicado em 11 de dezembro. O PAS 2 tinha prova marcada para 13 de dezembro, e o PAS 3 teve prova em 29 de novembro, com resultado final previsto para 17 de fevereiro de 2027.",
+  "resumo": [
+    "**PAS 1** (subprograma 2026-2028): a prova foi em **6 de dezembro**, e o **gabarito preliminar** saiu em **11 de dezembro**, às 19h.",
+    "**PAS 2** (subprograma 2025-2027): a prova estava marcada para **13 de dezembro**, no Distrito Federal e em Anápolis, Formosa, Goiânia e Valparaíso de Goiás. Quando conferimos, o gabarito ainda não estava na página do subprograma.",
+    "**PAS 3** (subprograma 2024-2026): a prova foi em **29 de novembro**. O resultado final e a 1ª chamada estão previstos para **17 de fevereiro de 2027**.",
+    "O resultado provisório dos itens de resposta construída (tipo D) e da redação do PAS 1 tem data provável de **16 de fevereiro de 2027**."
+  ],
+  "acessos": [
+    {
+      "texto": "PAS 1 (2026-2028)",
+      "desc": "Editais, gabarito preliminar e avisos",
+      "url": "https://www.cebraspe.org.br/pas/subprogramas/2026_2028/1"
+    },
+    {
+      "texto": "PAS 2 (2025-2027)",
+      "desc": "Editais, locais de prova e avisos",
+      "url": "https://www.cebraspe.org.br/pas/subprogramas/2025_2027/2"
+    },
+    {
+      "texto": "PAS 3 (2024-2026)",
+      "desc": "Editais, cotas e resultados",
+      "url": "https://www.cebraspe.org.br/pas/subprogramas/2024_2026/3"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "datas",
+      "titulo": "Calendário do processo",
+      "paragrafos": [
+        "As datas vêm das páginas dos subprogramas e dos editais no site do Cebraspe, conferidos em 15 de dezembro. As datas marcadas como previstas ou prováveis podem mudar. O prazo de recursos e a data do gabarito definitivo do PAS 1 não estavam confirmados na página oficial quando conferimos."
+      ],
+      "tabela": {
+        "cab": [
+          "Data",
+          "O que acontece"
+        ],
+        "linhas": [
+          [
+            "29/11",
+            "PAS 3: prova."
+          ],
+          [
+            "06/12",
+            "PAS 1: prova."
+          ],
+          [
+            "11/12",
+            "PAS 1: gabarito preliminar da prova de conhecimentos, às 19h."
+          ],
+          [
+            "13/12",
+            "PAS 2: prova, conforme o cronograma."
+          ],
+          [
+            "14/12",
+            "PAS 3: Edital nº 31, com a relação provisória das cotas de escola pública (EP)."
+          ],
+          [
+            "29/12",
+            "PAS 3: relação final das cotas de escola pública, data provável."
+          ],
+          [
+            "16/02/2027",
+            "PAS 1: resultado provisório dos itens tipo D e da redação, data provável."
+          ],
+          [
+            "17/02/2027",
+            "PAS 3: resultado final e 1ª chamada, previstos."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "o-que-fazer",
+      "titulo": "O que fazer agora",
+      "lista": [
+        "**PAS 1:** compare as suas respostas com o gabarito preliminar. Se discordar de algum item, o prazo e as regras do recurso ficam no edital da etapa.",
+        "**PAS 2:** acompanhe a página do subprograma, onde deve sair o gabarito.",
+        "**PAS 3:** quem concorre às vagas reservadas para escola pública acompanha os editais de cotas. A relação final está prevista para 29 de dezembro."
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "titulo": "Como funciona o PAS",
+      "paragrafos": [
+        "O Programa de Avaliação Seriada (PAS) da UnB tem três etapas, uma ao fim de cada ano do ensino médio. O nome do subprograma mostra o período: o PAS 1 de 2026 abre o subprograma 2026-2028, que termina com o PAS 3, em 2028.",
+        "O Guia do PAS usa a fórmula AF = AP1 + 2·AP2 + 3·AP3 para chegar ao argumento final, em que AP1, AP2 e AP3 são os argumentos de cada etapa. Ou seja, a 1ª etapa pesa 1, a 2ª pesa 2 e a 3ª pesa 3."
+      ]
+    },
+    {
+      "id": "vagas",
+      "titulo": "Vagas e cotas",
+      "paragrafos": [
+        "O resultado final do PAS 3, somado às notas das etapas anteriores, define a classificação para as vagas da UnB. A 1ª chamada está prevista para 17 de fevereiro de 2027. As regras de reserva de vagas estão no edital do PAS 3."
+      ]
+    },
+    {
+      "id": "universidade",
+      "titulo": "Sobre a UnB e o Cebraspe",
+      "paragrafos": [
+        "A Universidade de Brasília é uma universidade pública federal e gratuita. A seleção é feita pelo Cebraspe, que publica os editais, os gabaritos e os resultados de cada etapa."
+      ]
+    }
+  ],
+  "documentos": [
+    {
+      "nome": "Página do PAS, no site do Cebraspe",
+      "desc": "Todos os subprogramas",
+      "url": "https://www.cebraspe.org.br/pas/"
+    },
+    {
+      "nome": "PAS 1 (2026-2028)",
+      "desc": "Editais e avisos",
+      "url": "https://www.cebraspe.org.br/pas/subprogramas/2026_2028/1"
+    },
+    {
+      "nome": "PAS 2 (2025-2027)",
+      "desc": "Editais e avisos",
+      "url": "https://www.cebraspe.org.br/pas/subprogramas/2025_2027/2"
+    },
+    {
+      "nome": "PAS 3 (2024-2026)",
+      "desc": "Editais e avisos",
+      "url": "https://www.cebraspe.org.br/pas/subprogramas/2024_2026/3"
+    },
+    {
+      "nome": "Guia do PAS",
+      "desc": "Regras e fórmula do argumento final (PDF)",
+      "url": "https://cdn.cebraspe.org.br/files_wp/Uploads/2026/Guia%20do%20PAS_v2.pdf"
+    }
+  ],
+  "fonte": {
+    "nome": "Cebraspe, páginas dos subprogramas do PAS e Guia do PAS",
+    "url": "https://www.cebraspe.org.br/pas/"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "fuvest-2027-segunda-fase",
+  "data": "2026-12-15",
+  "conferido": "2026-12-15",
+  "orgao": "Fuvest",
+  "uf": "SP",
+  "titulo": "Fuvest 2027: 2ª fase aplicada e 1ª chamada marcada para 26 de janeiro",
+  "lide": "As provas da 2ª fase foram nos dias 6 e 7 de dezembro, e a 1ª chamada está marcada para 26 de janeiro de 2027, segundo o calendário oficial. Quem vai prestar a Fuvest no fim de 2027 deve ficar atento: a 2ª fase do vestibular de 2028 terá outro formato.",
+  "resumo": [
+    "A **2ª fase** foi aplicada em **6 e 7 de dezembro**. Os enunciados e as abordagens esperadas dos dois dias já estão no site da Fuvest.",
+    "A **1ª chamada** está marcada para **26 de janeiro de 2027**. O processo tem duas chamadas e uma lista de espera.",
+    "São **mais de 8 mil vagas** na USP, e cada candidato escolhe **até 4 cursos**.",
+    "Na **Fuvest 2028**, a 2ª fase muda: 8 questões de Linguagens e redação no 1º dia, 10 questões no 2º e **6 tipos de prova**, no lugar de 22."
+  ],
+  "acessos": [
+    {
+      "texto": "Estrutura da 2ª fase de 2028",
+      "desc": "Documento oficial com o novo formato (PDF)",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2028-fase2-estrutura-da-prova.pdf"
+    },
+    {
+      "texto": "2ª fase, dia 1: enunciados e abordagens esperadas",
+      "desc": "Prova de 6 de dezembro (PDF)",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2027-fase2-dia1-enunciados-e-abordagens-esperadas.pdf"
+    },
+    {
+      "texto": "2ª fase, dia 2: enunciados e abordagens esperadas",
+      "desc": "Prova de 7 de dezembro (PDF)",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2027-fase2-dia2-enunciados-e-abordagens-esperadas.pdf"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "datas",
+      "titulo": "Calendário do processo",
+      "paragrafos": [
+        "As datas vêm do calendário do site da Fuvest, conferido em 15 de dezembro. Esta notícia ainda não traz as datas de matrícula e de 2ª chamada, que devem ser conferidas no calendário oficial."
+      ],
+      "tabela": {
+        "cab": [
+          "Data",
+          "O que acontece"
+        ],
+        "linhas": [
+          [
+            "17/08 a 09/10",
+            "Inscrições, já encerradas."
+          ],
+          [
+            "01/11",
+            "1ª fase, com 80 questões."
+          ],
+          [
+            "12/11",
+            "Divulgação das notas de corte da 1ª fase."
+          ],
+          [
+            "20/11",
+            "Lista dos convocados para a 2ª fase e locais de prova."
+          ],
+          [
+            "06/12",
+            "2ª fase, dia 1: Português (10 questões) e redação."
+          ],
+          [
+            "07/12",
+            "2ª fase, dia 2: 12 questões, com 2 a 4 componentes conforme a carreira."
+          ],
+          [
+            "08 a 11/12",
+            "Provas de Competências Específicas (Música, Artes Visuais e Artes Cênicas)."
+          ],
+          [
+            "26/01/2027",
+            "1ª chamada, prevista no calendário oficial."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "o-que-fazer",
+      "titulo": "O que fazer agora",
+      "lista": [
+        "**Quem fez a 2ª fase** espera a lista da 1ª chamada, em 26 de janeiro de 2027. Acompanhe pelo site da Fuvest.",
+        "**Para estudar o que caiu**, use os enunciados e as abordagens esperadas dos dois dias, que já estão publicados. Tente resolver a questão antes de ler a abordagem.",
+        "**Quem presta a Fuvest no fim de 2027** pode começar a treinar no formato novo, descrito logo abaixo."
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "titulo": "As provas: o que foi em 2027 e o que muda em 2028",
+      "paragrafos": [
+        "A 1ª fase tem 80 questões e define quem segue para a 2ª. A 2ª fase de 2027 teve dois dias de prova, com quatro horas de duração cada um. Em 2028, o desenho dos dois dias muda, como mostra a tabela."
+      ],
+      "tabela": {
+        "cab": [
+          "",
+          "Fuvest 2027 (já aplicada)",
+          "Fuvest 2028"
+        ],
+        "linhas": [
+          [
+            "Dia 1",
+            "10 questões de Português e redação",
+            "8 questões de Linguagens e redação, igual para todos os candidatos"
+          ],
+          [
+            "Dia 2",
+            "12 questões, com 2 a 4 componentes conforme a carreira",
+            "10 questões, em um de 6 tipos de prova"
+          ],
+          [
+            "Tipos de prova",
+            "22",
+            "6: Matemática; Ciências da Natureza; Humanas e Sociais Aplicadas; Matemática e Natureza; Matemática e Humanas; Natureza e Humanas"
+          ]
+        ]
+      },
+      "depois": [
+        "A Fuvest informa que a interdisciplinaridade também será valorizada na nova estrutura.",
+        "O cálculo da nota e os critérios de classificação estão na resolução do vestibular. O programa das provas e as nove leituras obrigatórias estão no programa do vestibular. Os dois documentos estão na lista ao final desta página."
+      ]
+    },
+    {
+      "id": "vagas",
+      "titulo": "Vagas, cursos e modalidades",
+      "paragrafos": [
+        "A Fuvest oferece mais de 8 mil vagas na USP. Cada candidato escolhe até 4 cursos. As vagas se dividem em ampla concorrência (AC), escola pública (EP) e pretos, pardos e indígenas (PPI). A relação de cursos e vagas por modalidade está na resolução do vestibular."
+      ]
+    },
+    {
+      "id": "universidade",
+      "titulo": "Sobre a USP e a Fuvest",
+      "paragrafos": [
+        "A Universidade de São Paulo é pública e gratuita, mantida pelo Estado de São Paulo, com câmpus na capital e no interior. A Fuvest é a fundação que organiza o vestibular, publica as listas e divulga os comunicados de cada etapa."
+      ]
+    }
+  ],
+  "documentos": [
+    {
+      "nome": "Página do Vestibular da USP, no site da Fuvest",
+      "desc": "Calendário, listas e comunicados",
+      "url": "https://www.fuvest.br/vestibular-da-usp/"
+    },
+    {
+      "nome": "Resolução do vestibular",
+      "desc": "Regras, cursos, vagas e cálculo da nota",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2027-resolucao-DOE.pdf"
+    },
+    {
+      "nome": "Programa do vestibular",
+      "desc": "Conteúdo das provas e leituras obrigatórias",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2027-programa-vestibular.pdf"
+    },
+    {
+      "nome": "Guia de provas",
+      "desc": "Orientações para os dias de prova",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2027-guia-provas.pdf"
+    },
+    {
+      "nome": "Notas de corte da 1ª fase",
+      "desc": "Divulgadas em 12 de novembro",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2027-notas-de-corte.pdf"
+    },
+    {
+      "nome": "Convocados para a 2ª fase",
+      "desc": "Lista publicada em 20 de novembro",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2027-convocados-segunda-fase.pdf"
+    },
+    {
+      "nome": "Estrutura da 2ª fase de 2028",
+      "desc": "Novo formato das provas",
+      "url": "https://www.fuvest.br/wp-content/uploads/fuvest2028-fase2-estrutura-da-prova.pdf"
+    }
+  ],
+  "fonte": {
+    "nome": "Fuvest, página do Vestibular da USP e calendário",
+    "url": "https://www.fuvest.br/vestibular-da-usp/"
+  }
+}
