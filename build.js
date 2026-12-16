@@ -178,6 +178,30 @@ const doBanco = (html) => juntos(html).replace(/<math([^>]*)>[\s\S]*?<annotation
 });
 
 // ---------- provas resolvidas ----------
+// cadernos do 2º dia: nome, número do caderno no Inep
+const CORES = [["azul", "Azul", 7], ["amarelo", "Amarelo", 5], ["cinza", "Cinza", 6], ["verde", "Verde", 8]];
+const inep = (tipo, cd) => `https://download.inep.gov.br/enem/provas_e_gabaritos/2026_${tipo}_impresso_D2_CD${cd}.pdf`;
+
+function gradeDaProva(p, base) {
+  const cad = ler("enem-2026-cadernos.json");
+  const abas = CORES.map(([id, nome], i) => `<button type="button" data-cor="${id}" aria-pressed="${i === 0}">${nome}</button>`).join("");
+  const itens = p.questoes.map((q) => {
+    const nums = [q.n, ...cad[q.n]];
+    const anulada = q.gabarito === "anulada";
+    return `<li ${CORES.map(([id], i) => `data-${id}="${nums[i]}"`).join(" ")}><a href="${base}questao-${q.n}/"><span class="linha"><b>${q.n}</b>${anulada ? "" : `<em hidden>${q.gabarito}</em>`}</span><span>${esc(anulada ? "Anulada pelo Inep" : q.tema)}</span></a></li>`;
+  }).join("");
+  const docs = [["PV", "Provas", "Prova"], ["GB", "Gabaritos", "Gabarito"]].map(([tipo, titulo, um]) => `<div class="docs"><h2>${titulo}</h2>${CORES.map(([id, nome, cd]) => `<a class="doc ${id}" href="${inep(tipo, cd)}" target="_blank" rel="noopener">${um} ${nome.toLowerCase()}</a>`).join("")}</div>`).join("");
+  return `<div class="prova-indice">
+<p class="rotulo">Qual é a cor do seu caderno?</p>
+<div class="abas" role="group" aria-label="Cor do caderno">${abas}</div>
+<div class="quadro" data-cor="azul">
+<div class="controle"><label><input type="checkbox" id="ver-gabarito"> Mostrar gabarito</label></div>
+<ul class="grade-q">${itens}</ul>
+</div>
+<section class="documentos" aria-label="Documentos oficiais do Inep"><div class="colunas">${docs}</div><p>Arquivos oficiais do Inep.</p></section>
+</div>`;
+}
+
 function provas() {
   const p = ler("enem-2026.json");
   const base = "/provas/enem/2026/";
@@ -186,10 +210,12 @@ function provas() {
     corpo: `<div class="cont"><div class="titulo-pagina"><h1>Provas resolvidas</h1><p>Escolha a prova e o ano. Depois, a questão.</p></div><h2>ENEM</h2><div class="opcoes"><a class="bt" href="${base}">2026</a></div></div>` }));
   escrever("provas/enem/index.html", pagina({ titulo: "ENEM resolvido · Prof. Mário Jonas", descricao: desc, atual: "Provas resolvidas",
     corpo: `<div class="cont"><div class="titulo-pagina"><h1>ENEM</h1><p>Escolha o ano.</p></div><div class="opcoes"><a class="bt" href="${base}">2026</a></div></div>` }));
-  escrever("provas/enem/2026/index.html", pagina({ titulo: "ENEM 2026 resolvido: Matemática · Prof. Mário Jonas", descricao: desc, atual: "Provas resolvidas",
-    corpo: `<div class="cont"><div class="titulo-pagina"><h1>ENEM 2026, Matemática</h1><p>Caderno azul, 2º dia. Clique na questão para ver a resolução.</p></div>
-<ul class="grade-q">${p.questoes.map((q) => `<li><a href="${base}questao-${q.n}/"><b>${q.n}</b><span>${esc(q.gabarito === "anulada" ? "Anulada pelo Inep" : q.tema)}</span></a></li>`).join("")}</ul></div>` }));
+  escrever("provas/enem/2026/index.html", pagina({ titulo: "ENEM 2026 resolvido: Matemática · Prof. Mário Jonas", descricao: desc, atual: "Provas resolvidas", css: ["prova.css"], js: ["prova.js"],
+    corpo: `<div class="cont"><div class="titulo-pagina"><h1>ENEM 2026, Matemática</h1><p>2º dia. Escolha a cor do caderno e clique na questão para ver a resolução.</p></div>
+${gradeDaProva(p, base)}</div>` }));
+  const cad = ler("enem-2026-cadernos.json");
   p.questoes.forEach((q, i) => {
+    const nums = [q.n, ...cad[q.n]];
     const anterior = p.questoes[i - 1], proxima = p.questoes[i + 1];
     const alts = q.alternativas.map((a, k) => `<li${"ABCDE"[k] === q.gabarito ? ' class="gab"' : ""}>${doBanco(a)}</li>`).join("");
     const resolucao = q.revisao
@@ -199,13 +225,14 @@ function provas() {
 <div class="timbre"><img src="/assets/marca/logo_cor.svg" alt="Prof. Mário Jonas"><span>ENEM 2026, questão ${q.n}</span></div>
 <div class="barra"><a class="bt" href="${base}">Todas as questões</a></div>
 <h1>ENEM 2026, questão ${q.n}</h1>
-<p class="nota">${esc(q.area)}: ${esc(q.tema.toLowerCase())}. Matemática, caderno azul.</p>
+<p class="nota">${esc(q.area)}: ${esc(q.tema.toLowerCase())}. Matemática.</p>
+<p class="nas-cores" ${CORES.map(([id], k) => `data-${id}="${nums[k]}"`).join(" ")}>${CORES.map(([id, nome], k) => `<span data-c="${id}">${nome} ${nums[k]}</span>`).join("")}</p>
 <section class="caixa"><h2>Enunciado</h2>${doBanco(q.enunciado)}<ul class="alternativas">${alts}</ul></section>
 <section class="caixa"><h2>Resolução</h2>${resolucao}</section>
 <p class="assina">Resolução: Prof. Mário Jonas, profmariojonas.com.br</p>
 <div class="barra">${anterior ? `<a class="bt" href="${base}questao-${anterior.n}/">Questão ${anterior.n}</a>` : "<span></span>"}${proxima ? `<a class="bt" href="${base}questao-${proxima.n}/">Questão ${proxima.n}</a>` : ""}</div>
 </article>`;
-    escrever(`provas/enem/2026/questao-${q.n}/index.html`, pagina({ titulo: `ENEM 2026, questão ${q.n} resolvida · Prof. Mário Jonas`, descricao: `Questão ${q.n} de Matemática do ENEM 2026 resolvida passo a passo.`, atual: "Provas resolvidas", corpo, css: ["prova.css"], js: ["artigo.js"], math: true }));
+    escrever(`provas/enem/2026/questao-${q.n}/index.html`, pagina({ titulo: `ENEM 2026, questão ${q.n} resolvida · Prof. Mário Jonas`, descricao: `Questão ${q.n} de Matemática do ENEM 2026 resolvida passo a passo.`, atual: "Provas resolvidas", corpo, css: ["prova.css"], js: ["artigo.js", "prova.js"], math: true }));
   });
 }
 

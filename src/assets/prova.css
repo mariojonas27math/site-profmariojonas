@@ -18,3 +18,30 @@
   .assina{display:block!important;border-top:.6pt solid #1F2A44;margin-top:14pt;padding-top:6pt;text-align:center;font:500 9.5pt Archivo,sans-serif}
 }
 .assina{display:none}
+
+/* índice da prova: abas por cor de caderno e gabarito */
+.rotulo{margin:0 0 8px;font:700 16px var(--t)}
+.abas{display:flex;gap:4px}
+.abas button{flex:1;max-width:150px;min-height:48px;border:1px solid var(--linha);border-bottom:0;border-radius:10px 10px 0 0;font:600 16px var(--t);color:var(--marinho);cursor:pointer}
+.abas button[aria-pressed="true"]{font-weight:800;box-shadow:inset 0 4px 0 var(--marinho)}
+[data-cor="azul"]{background:#E6F0FA}.abas [data-cor="amarelo"],.quadro[data-cor="amarelo"]{background:#FBF4D5}
+.abas [data-cor="cinza"],.quadro[data-cor="cinza"]{background:#E6E8EA}.abas [data-cor="verde"],.quadro[data-cor="verde"]{background:#E3F2E8}
+.quadro{border:1px solid var(--linha);border-radius:0 10px 10px 10px;padding:16px}
+.controle{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 10px;font:600 15px var(--t)}
+.controle label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.controle input{width:20px;height:20px;accent-color:var(--marinho)}
+.prova-indice .grade-q{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grade-q li[hidden]{display:none}
+.grade-q .linha{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grade-q em{font:800 17px var(--t);font-style:normal;color:#fff;background:var(--marinho);border-radius:6px;min-width:30px;line-height:30px;text-align:center}
+.grade-q em[hidden]{display:none}
+.documentos{margin:28px 0 0;text-align:center}.documentos h2{font-size:18px;margin:0 0 2px}
+.colunas{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:0 auto}
+.docs{display:flex;flex-direction:column;gap:10px}
+.doc{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 8px;border-radius:8px;font:600 15px var(--t);color:var(--marinho);text-decoration:none}
+.doc.azul{background:#C3E0FC}.doc.amarelo{background:#FEF9B8}.doc.cinza{background:#D2D4D6}.doc.verde{background:#ADDCA6}
+.doc:hover{box-shadow:inset 0 0 0 2px var(--marinho)}
+.documentos p{margin:12px 0 0;font:500 13px var(--t);color:var(--cinza)}
+.nas-cores{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.nas-cores span{font:600 13px var(--t);border:1px solid var(--linha);border-radius:6px;padding:4px 10px;background:#fff}
+.nas-cores span.sua{background:var(--marinho);color:#fff;border-color:var(--marinho)}
