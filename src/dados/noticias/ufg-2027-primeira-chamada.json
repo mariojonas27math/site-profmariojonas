@@ -1,7 +1,7 @@
 {
   "id": "ufg-2027-primeira-chamada",
   "data": "2026-12-15",
-  "conferido": "2026-12-15",
+  "conferido": "2026-12-16",
   "orgao": "UFG",
   "uf": "GO",
   "titulo": "Vestibular UFG 2027: saiu a lista de aprovados em 1ª chamada",
@@ -9,7 +9,7 @@
   "resumo": [
     "O **resultado final** saiu em **11 de dezembro**. A **relação dos aprovados em 1ª chamada** e a **lista do cadastro de reserva** saíram em **15 de dezembro**, às 10h, no site do Instituto Verbena.",
     "O **envio online de documentos** (1ª chamada) e a **manifestação de interesse** (cadastro de reserva) vão de **17 de dezembro a 15 de janeiro**, até as 17h do último dia.",
-    "As **entrevistas presenciais** e a análise dos documentos acontecem em **21, 22, 25, 26 e 27 de janeiro**.",
+    "As **entrevistas presenciais**, para quem concorre nas opções LB, PcD, PPI ou quilombola, acontecem em **21, 22, 25, 26 e 27 de janeiro**. A ordem dos cursos nas entrevistas sai em **21 de dezembro**.",
     "Depois vêm a **2ª, a 3ª e a 4ª chamadas**, para os habilitados do cadastro de reserva, com lista final em **12 de março de 2027**."
   ],
   "secoes": [
@@ -17,7 +17,7 @@
       "id": "datas",
       "titulo": "Calendário do processo",
       "paragrafos": [
-        "As datas vêm do Anexo I (cronograma) do Edital nº 16/2026, e os horários seguem o de Brasília. Os resultados já publicados foram conferidos na página oficial do Vestibular UFG 2027."
+        "As datas vêm do Anexo I (cronograma) do Edital nº 16/2026, na versão consolidada pelo Edital Complementar nº 02/2026, e os horários seguem o de Brasília. Os resultados já publicados foram conferidos na página oficial do Vestibular UFG 2027."
       ],
       "tabela": {
         "cab": [
@@ -34,12 +34,12 @@
             "Relação dos aprovados em 1ª chamada e lista dos classificados para o cadastro de reserva, já publicadas no site do Instituto Verbena."
           ],
           [
-            "16/12",
-            "Escalonamento dos cursos para as entrevistas presenciais."
-          ],
-          [
             "17/12 a 15/01",
             "Envio online de documentos (1ª chamada) e manifestação de interesse pela vaga (cadastro de reserva), até as 17h do último dia."
+          ],
+          [
+            "21/12",
+            "Escalonamento dos cursos para as entrevistas presenciais de quem concorre nas opções LB, PcD, PPI ou quilombola. A data era 16/12 e mudou pelo Edital Complementar nº 02/2026."
           ],
           [
             "19/01",
@@ -47,7 +47,7 @@
           ],
           [
             "21 a 22/01 e 25 a 27/01",
-            "Entrevistas presenciais e análise online da documentação pessoal e de escolaridade."
+            "Entrevistas presenciais (opções LB, PcD, PPI ou quilombola) e análise online da documentação pessoal e de escolaridade de todos."
           ],
           [
             "01/02",
@@ -87,7 +87,8 @@
         "**Procure o seu nome** na relação dos aprovados em 1ª chamada. Se não estiver lá, veja a lista do cadastro de reserva. Os dois links estão no topo desta página.",
         "**Separe os documentos** que o edital pede para a sua opção de participação. As instruções estão nos anexos IV (aprovados) e V (cadastro de reserva), na versão consolidada pelo Edital Complementar nº 01/2026.",
         "**Envie tudo antes das 17h de 15 de janeiro**, o último dia do prazo. Quanto mais cedo, menos risco de ficar de fora por um imprevisto.",
-        "**Quem está no cadastro de reserva também precisa agir.** É preciso manifestar interesse pela vaga e passar pela análise de documentos e pela entrevista. A habilitação não garante a vaga."
+        "**Se você concorre nas opções LB, PcD, PPI ou quilombola**, veja em 21 de dezembro o escalonamento dos cursos. Ele diz em que dia das entrevistas de janeiro entra o seu curso.",
+        "**Quem está no cadastro de reserva também precisa agir.** É preciso manifestar interesse pela vaga e passar pela análise de documentos e, nas opções LB, PcD, PPI ou quilombola, pela entrevista. A habilitação não garante a vaga."
       ]
     },
     {
@@ -226,13 +227,18 @@
     },
     {
       "nome": "Anexo I: cronograma",
-      "desc": "Todas as datas",
-      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/editais/VESTIBULAR_UFG_2027_ANEXO_I_CRONOGRAMA.pdf"
+      "desc": "Todas as datas, versão consolidada pelo Edital Complementar nº 02/2026",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/VESTIBULAR_UFG_2027_ANEXO_I_CRONOGRAMA_CONSOLIDADO.pdf"
     },
     {
       "nome": "Edital Complementar nº 01/2026",
       "desc": "Alterações de 23 de outubro nos anexos II, IV e V",
       "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/EDITAL_COMPLEMENTAR_N1_2026_VESTIBULAR_UFG_2027.pdf"
+    },
+    {
+      "nome": "Edital Complementar nº 02/2026",
+      "desc": "Muda a data do escalonamento das entrevistas, publicado em 16 de dezembro",
+      "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/anexos/EDITAL_COMPLEMENTAR_N2_2026_VESTIBULAR_UFG_2027.pdf"
     },
     {
       "nome": "Anexo II: cursos e vagas",
@@ -251,7 +257,7 @@
     }
   ],
   "fonte": {
-    "nome": "Instituto Verbena/UFG, Edital nº 16/2026, Edital Complementar nº 01/2026 e página do vestibular",
+    "nome": "Instituto Verbena/UFG, Edital nº 16/2026, Editais Complementares nº 01/2026 e nº 02/2026 e página do vestibular",
     "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/"
   },
   "acessos": [
@@ -270,5 +276,9 @@
       "desc": "Publicado em 11 de dezembro, às 14h (PDF)",
       "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/2026_12_11_PS_Vestibular_UFG_Resultado_Processo_Seletivo_Final.pdf"
     }
-  ]
+  ],
+  "atualizado": {
+    "data": "2026-12-16",
+    "texto": "A UFG publicou o **Edital Complementar nº 02/2026**, que muda a divulgação do escalonamento dos cursos para as entrevistas presenciais de **16 para 21 de dezembro**. As outras datas continuam as mesmas."
+  }
 }
