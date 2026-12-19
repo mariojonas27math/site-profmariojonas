@@ -265,4 +265,14 @@ fs.copyFileSync(path.join(K, "katex.min.css"), path.join(DIST, "assets/katex/kat
 fs.copyFileSync(path.join(K, "katex.min.js"), path.join(DIST, "assets/katex/katex.min.js"));
 for (const f of fs.readdirSync(path.join(K, "fonts")).filter((f) => f.endsWith(".woff2")))
   fs.copyFileSync(path.join(K, "fonts", f), path.join(DIST, "assets/katex/fonts", f));
+// cabeçalhos de segurança (o Cloudflare Pages lê dist/_headers)
+fs.writeFileSync(path.join(DIST, "_headers"), `/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+`);
 console.log("Site montado em dist/");
