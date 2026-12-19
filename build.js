@@ -220,7 +220,7 @@ ${gradeDaProva(p, base)}</div>` }));
     const alts = q.alternativas.map((a, k) => `<li${"ABCDE"[k] === q.gabarito ? ' class="gab"' : ""}>${doBanco(a)}</li>`).join("");
     const resolucao = q.revisao
       ? `<p>Gabarito: <strong>${q.gabarito}</strong>. A explicação passo a passo desta questão está em revisão.</p>`
-      : doBanco(q.resolucao);
+      : doBanco(q.resolucao).replace(/^(\s*<p>)\s*<strong>Resolução\.<\/strong>\s*/, "$1");  // o título da caixa já diz "Resolução"
     const corpo = `<article class="folha">
 <div class="timbre"><img src="/assets/marca/logo_cor.svg" alt="Prof. Mário Jonas"><span>ENEM 2026, questão ${q.n}</span></div>
 <div class="barra"><a class="bt" href="${base}">Todas as questões</a></div>
