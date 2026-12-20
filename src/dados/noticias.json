@@ -2,13 +2,28 @@
  "_como_usar": "Uma notícia por item. Campos: id, data (AAAA-MM-DD), orgao, uf (vazio se for nacional), titulo, resumo, agora (o que o estudante faz agora), fonte, url, temas (enem, medicina, militares). Em datas: data (AAAA-MM-DD) e texto. Só entra o que foi conferido na fonte.",
  "noticias": [
   {
+   "id": "sisu-2027-inscricoes",
+   "pagina": true,
+   "data": "2026-12-18",
+   "orgao": "Sisu",
+   "uf": "",
+   "titulo": "Sisu 2027: inscrições de 19 a 23 de janeiro, com notas do Enem de 2024 a 2026",
+   "resumo": "O edital saiu no Diário Oficial de 18 de dezembro. As inscrições vão de 19 a 23 de janeiro, e o resultado sai em 29 de janeiro.",
+   "agora": "Veja a sua nota do Enem em 18 de janeiro e faça a inscrição na página do Sisu até as 23h59 de 23 de janeiro.",
+   "fonte": "MEC",
+   "url": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=530&pagina=64&data=18%2F12%2F2026&captchafield=firstAccess",
+   "temas": [
+    "enem"
+   ]
+  },
+  {
    "id": "ufg-2027-primeira-chamada",
    "pagina": true,
    "data": "2026-12-15",
    "orgao": "UFG",
    "uf": "GO",
    "titulo": "Vestibular UFG 2027: saiu a lista de aprovados em 1ª chamada",
-   "resumo": "A relação dos aprovados em 1ª chamada saiu em 15 de dezembro, e o envio de documentos vai de 17 de dezembro a 15 de janeiro. Atualizado em 16 de dezembro: o escalonamento das entrevistas passou para 21 de dezembro.",
+   "resumo": "O envio de documentos dos aprovados em 1ª chamada está aberto desde 17 de dezembro e vai até as 17h de 15 de janeiro. A ordem dos cursos nas entrevistas sai em 21 de dezembro.",
    "agora": "Procure o seu nome no site do Instituto Verbena e separe os documentos para enviar até as 17h de 15 de janeiro.",
    "fonte": "Instituto Verbena/UFG",
    "url": "https://sistemas.institutoverbena.ufg.br/2026/vestibular-ufg/sistema/arquivos/editais/VESTIBULAR_UFG_2027_EDITAL.pdf",
@@ -20,8 +35,8 @@
    "data": "2026-12-15",
    "orgao": "ENEM",
    "uf": "",
-   "titulo": "Enem 2026: reaplicação nos dias 15 e 16 e notas em 18 de janeiro",
-   "resumo": "A reaplicação está marcada para 15 e 16 de dezembro. As notas saem em 18 de janeiro de 2027, na Página do Participante.",
+   "titulo": "Enem 2026: notas saem em 18 de janeiro, e o Sisu abre no dia seguinte",
+   "resumo": "As notas saem em 18 de janeiro de 2027, na Página do Participante. As inscrições do Sisu vão de 19 a 23 de janeiro.",
    "agora": "Quem fez a prova pode comparar as respostas com o gabarito oficial e refazer as questões que deixaram dúvida.",
    "fonte": "Inep",
    "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/resultados-do-enem-serao-divulgados-em-18-de-janeiro",
@@ -35,8 +50,8 @@
    "data": "2026-12-15",
    "orgao": "UnB",
    "uf": "DF",
-   "titulo": "PAS/UnB: saiu o gabarito preliminar do PAS 1; veja as datas de cada etapa",
-   "resumo": "O gabarito preliminar do PAS 1 saiu em 11 de dezembro. O resultado final e a 1ª chamada do PAS 3 estão previstos para 17 de fevereiro de 2027.",
+   "titulo": "PAS/UnB: saiu o gabarito preliminar do PAS 2; veja as datas de cada etapa",
+   "resumo": "O gabarito preliminar do PAS 2 saiu em 18 de dezembro. O resultado final e a 1ª chamada do PAS 3 estão previstos para 17 de fevereiro de 2027.",
    "agora": "Compare as suas respostas com o gabarito preliminar e acompanhe a página do seu subprograma.",
    "fonte": "Cebraspe",
    "url": "https://www.cebraspe.org.br/pas/",
@@ -71,12 +86,8 @@
  ],
  "datas": [
   {
-   "data": "2026-12-16",
-   "texto": "Enem, último dia da reaplicação"
-  },
-  {
-   "data": "2026-12-17",
-   "texto": "UFG, início do envio de documentos"
+   "data": "2026-12-21",
+   "texto": "UFG, ordem dos cursos nas entrevistas"
   },
   {
    "data": "2026-12-29",
@@ -91,6 +102,14 @@
    "texto": "Enem 2026, notas"
   },
   {
+   "data": "2027-01-19",
+   "texto": "Sisu, início das inscrições"
+  },
+  {
+   "data": "2027-01-23",
+   "texto": "Sisu, fim das inscrições, até as 23h59"
+  },
+  {
    "data": "2027-01-26",
    "texto": "Fuvest, 1ª chamada"
   },
@@ -99,8 +118,12 @@
    "texto": "Unesp, lista geral e 1ª chamada"
   },
   {
+   "data": "2027-01-29",
+   "texto": "Sisu, resultado da chamada regular"
+  },
+  {
    "data": "2027-02-16",
-   "texto": "PAS 1, resultado provisório (provável)"
+   "texto": "PAS 2, resultado provisório (provável)"
   },
   {
    "data": "2027-02-17",

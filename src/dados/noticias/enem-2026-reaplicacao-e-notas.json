@@ -1,15 +1,16 @@
 {
   "id": "enem-2026-reaplicacao-e-notas",
   "data": "2026-12-15",
-  "conferido": "2026-12-15",
+  "conferido": "2026-12-20",
   "orgao": "Enem",
   "uf": "",
-  "titulo": "Enem 2026: reaplicação nos dias 15 e 16 e notas em 18 de janeiro",
-  "lide": "A reaplicação do Enem 2026 está marcada para hoje e amanhã, 15 e 16 de dezembro, para quem teve o pedido aprovado. As notas de todos os participantes saem em 18 de janeiro de 2027, na Página do Participante.",
+  "titulo": "Enem 2026: notas saem em 18 de janeiro, e o Sisu abre no dia seguinte",
+  "lide": "As notas do Enem 2026 saem em 18 de janeiro de 2027, na Página do Participante. A reaplicação, para quem teve o pedido aprovado, foi nos dias 15 e 16 de dezembro.",
   "resumo": [
     "As provas foram aplicadas em **8 e 15 de novembro**. O gabarito oficial e os cadernos de prova saíram em **18 de novembro**.",
-    "A **reaplicação** está marcada para **15 e 16 de dezembro**. Faz a prova quem pediu entre 16 e 20 de novembro e teve o pedido aprovado, com resultado em 27 de novembro.",
+    "A **reaplicação** foi em **15 e 16 de dezembro**, para quem pediu entre 16 e 20 de novembro e teve o pedido aprovado.",
     "As **notas** saem em **18 de janeiro de 2027**, na Página do Participante.",
+    "As **inscrições do Sisu 2027** vão de **19 a 23 de janeiro**, conforme o edital publicado pelo MEC em 18 de dezembro.",
     "Com a nota, o estudante concorre a vagas do Sisu, do Prouni e do Fies. O Inep fala em cerca de 1,5 milhão de oportunidades."
   ],
   "acessos": [
@@ -29,7 +30,7 @@
       "id": "datas",
       "titulo": "Calendário do processo",
       "paragrafos": [
-        "As datas vêm de comunicados do Inep, conferidos em 15 de dezembro. A página de Provas e Gabaritos do Inep mostra atualização de 18 de novembro."
+        "As datas do Enem vêm de comunicados do Inep, conferidos em 15 de dezembro. A data do Sisu vem do Edital nº 98/2026 do MEC, publicado no Diário Oficial de 18 de dezembro e conferido em 20 de dezembro."
       ],
       "tabela": {
         "cab": [
@@ -59,11 +60,15 @@
           ],
           [
             "15 e 16/12",
-            "Provas da reaplicação."
+            "Provas da reaplicação, já aplicadas."
           ],
           [
             "18/01/2027",
             "Divulgação das notas, na Página do Participante."
+          ],
+          [
+            "19 a 23/01/2027",
+            "Inscrições no Sisu 2027, até as 23h59 do último dia."
           ]
         ]
       }
@@ -72,9 +77,9 @@
       "id": "o-que-fazer",
       "titulo": "O que fazer agora",
       "lista": [
-        "**Quem tem reaplicação** faz a prova hoje e amanhã. Na dúvida sobre local e horário, consulte a Página do Participante.",
-        "**Quem fez a prova em novembro** pode comparar as respostas com o gabarito oficial e refazer as questões que deixaram dúvida.",
-        "**Em 18 de janeiro**, entre na Página do Participante para ver a sua nota. As datas de inscrição do Sisu, do Prouni e do Fies são divulgadas pelo MEC, em edital próprio."
+        "**Quem fez a prova** pode comparar as respostas com o gabarito oficial e refazer as questões que deixaram dúvida.",
+        "**Em 18 de janeiro**, entre na Página do Participante para ver a sua nota.",
+        "**De 19 a 23 de janeiro**, faça a inscrição no Sisu, se quiser concorrer a uma vaga em instituição pública. As datas do Prouni e do Fies saem em editais próprios do MEC."
       ]
     },
     {
@@ -107,6 +112,11 @@
       "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/resultados-do-enem-serao-divulgados-em-18-de-janeiro"
     },
     {
+      "nome": "Edital nº 98/2026 do Sisu 2027",
+      "desc": "Diário Oficial da União de 18 de dezembro, seção 3",
+      "url": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=530&pagina=64&data=18%2F12%2F2026&captchafield=firstAccess"
+    },
+    {
       "nome": "Provas e gabaritos do Enem",
       "desc": "Página do Inep",
       "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos"
@@ -118,7 +128,11 @@
     }
   ],
   "fonte": {
-    "nome": "Inep, comunicados e página de Provas e Gabaritos do Enem",
+    "nome": "Inep, comunicados e página de Provas e Gabaritos do Enem; MEC, Edital nº 98/2026 do Sisu",
     "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/resultados-do-enem-serao-divulgados-em-18-de-janeiro"
+  },
+  "atualizado": {
+    "data": "2026-12-20",
+    "texto": "A reaplicação foi nos dias 15 e 16 de dezembro. Em 18 de dezembro, o MEC publicou o edital do **Sisu 2027**, com inscrições de **19 a 23 de janeiro**."
   }
 }

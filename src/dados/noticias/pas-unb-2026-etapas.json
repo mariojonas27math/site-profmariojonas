@@ -1,18 +1,23 @@
 {
   "id": "pas-unb-2026-etapas",
   "data": "2026-12-15",
-  "conferido": "2026-12-15",
+  "conferido": "2026-12-20",
   "orgao": "UnB",
   "uf": "DF",
-  "titulo": "PAS/UnB: saiu o gabarito preliminar do PAS 1; veja as datas de cada etapa",
-  "lide": "O gabarito preliminar da prova do PAS 1 foi publicado em 11 de dezembro. O PAS 2 tinha prova marcada para 13 de dezembro, e o PAS 3 teve prova em 29 de novembro, com resultado final previsto para 17 de fevereiro de 2027.",
+  "titulo": "PAS/UnB: saiu o gabarito preliminar do PAS 2; veja as datas de cada etapa",
+  "lide": "O gabarito preliminar da prova de conhecimentos do PAS 2 foi publicado em 18 de dezembro, às 19h. O PAS 1 tem gabarito preliminar desde 11 de dezembro, e o PAS 3 tem resultado final e 1ª chamada previstos para 17 de fevereiro de 2027.",
   "resumo": [
-    "**PAS 1** (subprograma 2026-2028): a prova foi em **6 de dezembro**, e o **gabarito preliminar** saiu em **11 de dezembro**, às 19h.",
-    "**PAS 2** (subprograma 2025-2027): a prova estava marcada para **13 de dezembro**, no Distrito Federal e em Anápolis, Formosa, Goiânia e Valparaíso de Goiás. Quando conferimos, o gabarito ainda não estava na página do subprograma.",
+    "**PAS 1** (subprograma 2026-2028): a prova foi em **6 de dezembro**, e o **gabarito preliminar** saiu em **11 de dezembro**. O cronograma foi retificado em **15 de dezembro** pelo Edital nº 5.",
+    "**PAS 2** (subprograma 2025-2027): a prova foi em **13 de dezembro**. Os padrões preliminares de resposta da redação e do item tipo D saíram em **15 de dezembro**, e o **gabarito preliminar** da prova de conhecimentos, em **18 de dezembro**.",
     "**PAS 3** (subprograma 2024-2026): a prova foi em **29 de novembro**. O resultado final e a 1ª chamada estão previstos para **17 de fevereiro de 2027**.",
-    "O resultado provisório dos itens de resposta construída (tipo D) e da redação do PAS 1 tem data provável de **16 de fevereiro de 2027**."
+    "No PAS 2, o resultado provisório dos itens tipo D e da redação, com os gabaritos definitivos, tem data provável de **16 de fevereiro de 2027**."
   ],
   "acessos": [
+    {
+      "texto": "Gabarito preliminar do PAS 2",
+      "desc": "Prova de conhecimentos, publicado em 18 de dezembro (PDF)",
+      "url": "https://cdn.cebraspe.org.br/pas/arquivos/AFCBF9652FB8994E316873524E7924470CFCFA049BA3C73E8C06ECE59E725EB9.pdf"
+    },
     {
       "texto": "PAS 1 (2026-2028)",
       "desc": "Editais, gabarito preliminar e avisos",
@@ -20,7 +25,7 @@
     },
     {
       "texto": "PAS 2 (2025-2027)",
-      "desc": "Editais, locais de prova e avisos",
+      "desc": "Editais, gabarito preliminar e avisos",
       "url": "https://www.cebraspe.org.br/pas/subprogramas/2025_2027/2"
     },
     {
@@ -34,7 +39,7 @@
       "id": "datas",
       "titulo": "Calendário do processo",
       "paragrafos": [
-        "As datas vêm das páginas dos subprogramas e dos editais no site do Cebraspe, conferidos em 15 de dezembro. As datas marcadas como previstas ou prováveis podem mudar. O prazo de recursos e a data do gabarito definitivo do PAS 1 não estavam confirmados na página oficial quando conferimos."
+        "As datas vêm das páginas dos subprogramas e dos editais no site do Cebraspe, conferidos em 20 de dezembro. As datas marcadas como previstas ou prováveis podem mudar. As próximas datas do PAS 1 estão no Edital nº 5, que retificou o cronograma em 15 de dezembro."
       ],
       "tabela": {
         "cab": [
@@ -56,11 +61,27 @@
           ],
           [
             "13/12",
-            "PAS 2: prova, conforme o cronograma."
+            "PAS 2: prova."
           ],
           [
             "14/12",
             "PAS 3: Edital nº 31, com a relação provisória das cotas de escola pública (EP)."
+          ],
+          [
+            "15/12",
+            "PAS 1: Edital nº 5 retifica o cronograma. PAS 2: padrões preliminares de resposta da redação e do item tipo D."
+          ],
+          [
+            "15 a 17/12",
+            "PAS 2: consulta individual aos gabaritos preliminares, com recursos em 16 e 17/12, pelo cronograma."
+          ],
+          [
+            "17/12",
+            "PAS 3: recurso contra a relação provisória das cotas EP, das 12h às 18h, prazo prorrogado pelo Edital nº 32."
+          ],
+          [
+            "18/12",
+            "PAS 2: gabarito preliminar da prova de conhecimentos, às 19h."
           ],
           [
             "29/12",
@@ -68,11 +89,19 @@
           ],
           [
             "16/02/2027",
-            "PAS 1: resultado provisório dos itens tipo D e da redação, data provável."
+            "PAS 2: resultado provisório dos itens tipo D e da redação, com gabaritos e padrões definitivos, data provável."
           ],
           [
             "17/02/2027",
             "PAS 3: resultado final e 1ª chamada, previstos."
+          ],
+          [
+            "17 e 18/02/2027",
+            "PAS 2: recursos contra o resultado provisório dos itens tipo D e da redação, data provável."
+          ],
+          [
+            "08/03/2027",
+            "PAS 2: resultado final dos itens tipo D e da redação, data provável."
           ]
         ]
       }
@@ -81,9 +110,9 @@
       "id": "o-que-fazer",
       "titulo": "O que fazer agora",
       "lista": [
-        "**PAS 1:** compare as suas respostas com o gabarito preliminar. Se discordar de algum item, o prazo e as regras do recurso ficam no edital da etapa.",
-        "**PAS 2:** acompanhe a página do subprograma, onde deve sair o gabarito.",
-        "**PAS 3:** quem concorre às vagas reservadas para escola pública acompanha os editais de cotas. A relação final está prevista para 29 de dezembro."
+        "**PAS 2:** compare as suas respostas com o gabarito preliminar publicado em 18 de dezembro. O próximo passo previsto é o resultado provisório da redação e dos itens tipo D, em 16 de fevereiro.",
+        "**PAS 1:** as próximas datas estão no Edital nº 5, que retificou o cronograma em 15 de dezembro.",
+        "**PAS 3:** quem concorre às vagas reservadas para escola pública acompanha os editais de cotas. A relação final tem data provável de 29 de dezembro."
       ]
     },
     {
@@ -121,14 +150,34 @@
       "url": "https://www.cebraspe.org.br/pas/subprogramas/2026_2028/1"
     },
     {
+      "nome": "PAS 1: Edital nº 5",
+      "desc": "Retificação do cronograma, de 15 de dezembro (PDF)",
+      "url": "https://cdn.cebraspe.org.br/pas/arquivos/DC324140E4E7371E47E14A4362B114BA67E8CF23D63D6793AB82A6C09D353439.pdf"
+    },
+    {
       "nome": "PAS 2 (2025-2027)",
       "desc": "Editais e avisos",
       "url": "https://www.cebraspe.org.br/pas/subprogramas/2025_2027/2"
     },
     {
+      "nome": "PAS 2: gabarito preliminar",
+      "desc": "Prova de conhecimentos, 18 de dezembro (PDF)",
+      "url": "https://cdn.cebraspe.org.br/pas/arquivos/AFCBF9652FB8994E316873524E7924470CFCFA049BA3C73E8C06ECE59E725EB9.pdf"
+    },
+    {
+      "nome": "PAS 2: Edital nº 7",
+      "desc": "Abertura, atualizado conforme retificações, com o cronograma (PDF)",
+      "url": "https://cdn.cebraspe.org.br/pas/arquivos/18847474FA9C557E9CEA054F0972A0F0E45B54E6C43491D82F3722B0249FDCD1.pdf"
+    },
+    {
       "nome": "PAS 3 (2024-2026)",
       "desc": "Editais e avisos",
       "url": "https://www.cebraspe.org.br/pas/subprogramas/2024_2026/3"
+    },
+    {
+      "nome": "PAS 3: Edital nº 32",
+      "desc": "Prorrogação do recurso das cotas para escola pública, 17 de dezembro (PDF)",
+      "url": "https://cdn.cebraspe.org.br/pas/arquivos/9486A157462E5444FAB23621D1BF7F9445C565151DCD72A1E8072CD927A1302F.pdf"
     },
     {
       "nome": "Guia do PAS",
@@ -139,5 +188,9 @@
   "fonte": {
     "nome": "Cebraspe, páginas dos subprogramas do PAS e Guia do PAS",
     "url": "https://www.cebraspe.org.br/pas/"
+  },
+  "atualizado": {
+    "data": "2026-12-20",
+    "texto": "O **gabarito preliminar do PAS 2** foi publicado em 18 de dezembro. O cronograma do PAS 1 foi retificado em 15 de dezembro (Edital nº 5), e o prazo de recurso das cotas para escola pública do PAS 3 foi prorrogado para 17 de dezembro (Edital nº 32)."
   }
 }

@@ -1,0 +1,114 @@
+{
+  "id": "sisu-2027-inscricoes",
+  "data": "2026-12-18",
+  "conferido": "2026-12-20",
+  "orgao": "Sisu",
+  "uf": "",
+  "titulo": "Sisu 2027: inscrições de 19 a 23 de janeiro, com notas do Enem de 2024 a 2026",
+  "lide": "O MEC publicou no Diário Oficial de 18 de dezembro o edital do Sisu 2027. As inscrições vão de 19 a 23 de janeiro, logo depois da divulgação das notas do Enem 2026, marcada para 18 de janeiro.",
+  "resumo": [
+    "As **inscrições** vão de **19 a 23 de janeiro de 2027**, até as 23h59 (horário de Brasília) do último dia, só pela internet, na página do Sisu.",
+    "Valem as notas do **Enem de 2024, 2025 e 2026**. Para cada curso escolhido, o sistema usa a edição em que você teve a melhor média.",
+    "Não contam as edições feitas como **treineiro** nem as que tiveram **nota zero na redação**.",
+    "Há uma única chamada regular, com **resultado em 29 de janeiro**. A **lista de espera** recebe manifestações de 29 de janeiro até as 23h59 de 2 de fevereiro."
+  ],
+  "acessos": [
+    {
+      "texto": "Página do Sisu",
+      "desc": "É aqui que se faz a inscrição, de 19 a 23 de janeiro",
+      "url": "https://acessounico.mec.gov.br/sisu"
+    },
+    {
+      "texto": "Página do Participante do Enem",
+      "desc": "Onde sai a nota do Enem 2026, em 18 de janeiro",
+      "url": "https://enem.inep.gov.br/participante/"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "datas",
+      "titulo": "Calendário do processo",
+      "paragrafos": [
+        "As datas vêm do Edital nº 98, de 15 de dezembro de 2026, da Secretaria de Educação Superior do MEC, publicado no Diário Oficial da União de 18 de dezembro e conferido em 20 de dezembro. A data das notas do Enem vem do Inep."
+      ],
+      "tabela": {
+        "cab": [
+          "Data",
+          "O que acontece"
+        ],
+        "linhas": [
+          [
+            "18/01/2027",
+            "Notas do Enem 2026, na Página do Participante (Inep)."
+          ],
+          [
+            "19 a 23/01/2027",
+            "Inscrições no Sisu, até as 23h59 do último dia."
+          ],
+          [
+            "29/01/2027",
+            "Resultado da chamada regular. A matrícula segue as datas de cada instituição, a partir desse dia."
+          ],
+          [
+            "29/01 a 02/02/2027",
+            "Manifestação de interesse na lista de espera, até as 23h59 do último dia."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "o-que-fazer",
+      "titulo": "O que fazer agora",
+      "lista": [
+        "**Antes das inscrições**, pesquise os cursos que interessam a você e confira os pesos que cada instituição dá às áreas do Enem.",
+        "**Em 18 de janeiro**, veja a sua nota do Enem 2026 na Página do Participante. Quem fez o Enem em 2024 ou 2025 também pode usar essas notas.",
+        "**De 19 a 23 de janeiro**, faça a inscrição na página do Sisu. O prazo termina às 23h59 do dia 23, então não deixe para a última hora.",
+        "**Em 29 de janeiro**, confira o resultado. Quem for selecionado faz a matrícula pelas regras e datas da instituição. Quem não for pode entrar na lista de espera até 2 de fevereiro."
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "titulo": "Como a nota do Enem é usada",
+      "paragrafos": [
+        "O Sisu reúne vagas de instituições públicas de ensino superior e seleciona os candidatos pela nota do Enem. Em 2027, você pode usar o resultado de qualquer uma das três últimas edições: 2024, 2025 ou 2026.",
+        "Para cada opção de curso, vale a edição com a **melhor média ponderada**, calculada com os pesos que a instituição definiu para aquele curso. Se duas edições empatarem, o edital aplica critérios de desempate e, se o empate continuar, fica a edição mais recente.",
+        "Ficam de fora as edições feitas como treineiro e as que tiveram nota zero na redação."
+      ]
+    },
+    {
+      "id": "vagas",
+      "titulo": "Lista de espera",
+      "paragrafos": [
+        "Só entra na lista de espera quem não foi selecionado na chamada regular. A manifestação de interesse vale para **um único curso**, entre os escolhidos na inscrição. As convocações seguem o edital de cada instituição, que publica as listas na própria página."
+      ]
+    },
+    {
+      "id": "universidade",
+      "titulo": "Sobre o Sisu",
+      "paragrafos": [
+        "O Sistema de Seleção Unificada (Sisu) é do Ministério da Educação. A nota usada na seleção vem do Enem, que é organizado pelo Inep."
+      ]
+    }
+  ],
+  "documentos": [
+    {
+      "nome": "Edital nº 98/2026 do Sisu 2027",
+      "desc": "Diário Oficial da União de 18 de dezembro, seção 3",
+      "url": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=530&pagina=64&data=18%2F12%2F2026&captchafield=firstAccess"
+    },
+    {
+      "nome": "Página do Sisu",
+      "desc": "Inscrição e acompanhamento do processo",
+      "url": "https://acessounico.mec.gov.br/sisu"
+    },
+    {
+      "nome": "Inep: resultados do Enem serão divulgados em 18 de janeiro",
+      "desc": "Comunicado oficial",
+      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/resultados-do-enem-serao-divulgados-em-18-de-janeiro"
+    }
+  ],
+  "fonte": {
+    "nome": "MEC, Edital nº 98/2026 da Secretaria de Educação Superior (Diário Oficial da União de 18/12/2026)",
+    "url": "https://pesquisa.in.gov.br/imprensa/servlet/INPDFViewer?jornal=530&pagina=64&data=18%2F12%2F2026&captchafield=firstAccess"
+  }
+}
