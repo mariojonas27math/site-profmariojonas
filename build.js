@@ -7,7 +7,7 @@ const crypto = require("crypto");
 const katex = require("katex");
 const { artigo, indiceDaSerie, limpo } = require("./lib/artigo");
 const { noticia } = require("./lib/noticia");
-const SERIES = [require("./src/dados/artigos/serie-produtos-notaveis")];
+const SERIES = [require("./src/dados/artigos/serie-produtos-notaveis"), require("./src/dados/artigos/serie-fatoracao")];
 
 const SRC = path.join(__dirname, "src");
 const DIST = path.join(__dirname, "dist");
@@ -152,11 +152,12 @@ function blog() {
   const corpo = `<div class="cont"><div class="titulo-pagina"><h1>Blog</h1><p>Escolha um assunto.</p></div>
 ${areas.map((a) => `<section class="area"><h2>${a.area}</h2><div class="grupos">${a.posts.map((p) => {
     const serie = SERIES.find((s) => s.slug === p.slug);
-    if (serie) return assunto(serie.nome, "posts", serie.posts.map((x) => [`/posts/${x.slug}/`, x.titulo]));
+    if (serie && !serie.parcial) return assunto(serie.nome, "posts", serie.posts.map((x) => [`/posts/${x.slug}/`, x.titulo]));
     const html = fs.readFileSync(path.join(SRC, "posts", p.slug, "index.html"), "utf8");
     const titulos = Object.fromEntries([...html.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => [m[1], m[2]]));
     for (const [id] of p.partes) if (!titulos[id] && !html.includes(`id="${id}"`)) throw new Error(`blog.json: ${p.slug} não tem #${id}`);
-    return assunto(p.titulo, "partes", p.partes.map(([id, nome]) => [`/posts/${p.slug}/#${id}`, nome]));
+    const novos = serie ? serie.posts.map((x) => [`/posts/${x.slug}/`, x.titulo]) : [];
+    return assunto(p.titulo, serie ? "itens" : "partes", [...novos, ...p.partes.map(([id, nome]) => [`/posts/${p.slug}/#${id}`, nome])]);
   }).join("")}</div></section>`).join("")}</div>`;
   escrever("blog/index.html", pagina({ titulo: "Blog · Prof. Mário Jonas", descricao: "Posts de Matemática por assunto, com exemplos resolvidos e exercícios com dicas.", atual: "Blog", corpo }));
 }
@@ -164,7 +165,7 @@ ${areas.map((a) => `<section class="area"><h2>${a.area}</h2><div class="grupos">
 // ---------- artigos em folha única ----------
 function artigos() {
   for (const serie of SERIES) {
-    escrever(`posts/${serie.slug}/index.html`, pagina({ titulo: `${serie.nome} · Prof. Mário Jonas`, descricao: serie.abertura, atual: "Blog", corpo: indiceDaSerie(serie), css: ["artigo.css"] }));
+    if (!serie.parcial) escrever(`posts/${serie.slug}/index.html`, pagina({ titulo: `${serie.nome} · Prof. Mário Jonas`, descricao: serie.abertura, atual: "Blog", corpo: indiceDaSerie(serie), css: ["artigo.css"] }));
     serie.posts.forEach((a, i) => escrever(`posts/${a.slug}/index.html`, pagina({ titulo: `${a.titulo} · Prof. Mário Jonas`, descricao: `${a.titulo}: definição, demonstração, exemplos resolvidos e exercícios com dicas.`, atual: "Blog", corpo: artigo(serie, i), css: ["artigo.css"], js: ["artigo.js"], math: true })));
   }
 }

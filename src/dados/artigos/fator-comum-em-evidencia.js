@@ -1,0 +1,86 @@
+const { m, al, p, fig, bloco } = require("./_util");
+const r = String.raw;
+module.exports = {
+  slug: "fator-comum-em-evidencia", titulo: "Fator comum em evidência",
+  chamada: "A distributiva no sentido inverso.",
+  abertura: "Fatorar é escrever uma soma ou uma diferença como um produto. O primeiro caminho é procurar o que se repete em todos os termos.",
+  definicao: p(`Sejam ${m("x")}, ${m("a")} e ${m("b")} números reais. Se ${m("x")} é fator de todos os termos, ele é o <b>fator comum</b> e pode ser colocado <b>em evidência</b>:`)
+    + `<div class="formula">${bloco("ax + bx = x(a+b)")}</div>` + p("Dentro dos parênteses fica o que resta de cada termo depois de dividi-lo pelo fator comum."),
+  antes: { enun: `Qual é o máximo divisor comum (mdc) de 12 e 18? E qual é a maior potência de ${m("x")} que divide ${m("x^{3}")} e ${m("x^{2}")}?`,
+    conta: al([[r`\text{mdc}(12,18)`, "6"], [r`x^{3}`, r`x^{2} \cdot x`], [r`x^{2}`, r`x^{2} \cdot 1`]]),
+    fim: `O mdc é 6, e a maior potência comum é ${m("x^{2}")}: a de menor expoente.` },
+  demonstracao: p("A propriedade distributiva diz que")
+    + al([["x(a+b)", "ax + bx"]])
+    + p("Uma igualdade pode ser lida nos dois sentidos. Da esquerda para a direita, desenvolvemos. Da direita para a esquerda, fatoramos.")
+    + p(`Para achar o <b>maior</b> fator comum, tomamos o mdc dos coeficientes e, de cada letra que aparece em todos os termos, a potência de menor expoente.`)
+    + p(`<b>Outra forma de olhar.</b> O fator comum não precisa ser uma letra só. Pode ser uma expressão inteira:`)
+    + al([["a(x+2) + b(x+2)", "(x+2)(a+b)"]])
+    + p("Também pode ser uma potência escondida dentro de outra:")
+    + al([[r`x^{n+2} + x^{n}`, r`x^{n} \cdot x^{2} + x^{n} \cdot 1`], ["", r`x^{n}(x^{2}+1)`]]),
+  geometria: p(`Para ${m("x")}, ${m("a")} e ${m("b")} positivos, dois retângulos de mesma altura ${m("x")} podem ser encostados e formar um só.`)
+    + fig("fator-comum", 240, "Dois retângulos de altura x e bases a e b unidos em um retângulo de base a mais b")
+    + p(`A área continua a mesma: ${m("ax + bx = x(a+b)")}.`),
+  atencao: `Quando um termo é igual ao fator comum, resta 1 no lugar dele: ${m("3x^{2}+3x = 3x(x+1)")}.`,
+  exemplos: [
+    { enun: `Fatore ${m("12x^{3}-18x^{2}")}.`,
+      intro: "Procuramos o maior fator comum aos dois termos.",
+      agora: { enun: `Fatore ${m("15x^{4}+10x^{2}")} do mesmo jeito.`, intro: `O mdc de 15 e 10 é 5, e a menor potência é ${m("x^{2}")}:`,
+        conta: al([["15x^{4}+10x^{2}", r`5x^{2} \cdot 3x^{2} + 5x^{2} \cdot 2`], ["", "5x^{2}(3x^{2}+2)"]]), fim: `a forma fatorada é ${m("5x^{2}(3x^{2}+2)")}.` },
+      passos: [["Achar o fator comum", p(`O mdc de 12 e 18 é 6. A menor potência de ${m("x")} é ${m("x^{2}")}. O fator comum é ${m("6x^{2}")}.`)],
+        ["Colocar em evidência", al([["12x^{3}-18x^{2}", r`6x^{2} \cdot 2x - 6x^{2} \cdot 3`], ["", "6x^{2}(2x-3)"]])]],
+      fim: `a forma fatorada é ${m("6x^{2}(2x-3)")}.` },
+    { enun: `Fatore ${m("8a^{2}b - 12ab^{2} + 4ab")}.`,
+      intro: "Agora são três termos e duas letras.",
+      agora: { enun: `Fatore ${m("9a^{3}b + 6a^{2}b^{2} - 3a^{2}b")} do mesmo jeito.`, intro: `O fator comum é ${m("3a^{2}b")}. O último termo é igual a ele, então resta 1. Chamando a expressão de ${m("E")}:`,
+        conta: al([["E", r`3a^{2}b \cdot 3a + 3a^{2}b \cdot 2b - 3a^{2}b \cdot 1`], ["", "3a^{2}b(3a+2b-1)"]]), fim: `a forma fatorada é ${m("3a^{2}b(3a+2b-1)")}.` },
+      passos: [["Achar o fator comum", p(`O mdc de 8, 12 e 4 é 4. As menores potências são ${m("a")} e ${m("b")}. O fator comum é ${m("4ab")}.`)],
+        ["Colocar em evidência", p(`Chamamos a expressão de ${m("E")}:`) + al([["E", r`4ab \cdot 2a - 4ab \cdot 3b + 4ab \cdot 1`], ["", "4ab(2a-3b+1)"]])]],
+      fim: `a forma fatorada é ${m("4ab(2a-3b+1)")}.` },
+  ],
+  exercicios: [
+    { enun: `A forma fatorada de ${m("8x^{2}-12x")}, com o maior fator comum, é`,
+      alts: [m("4x(2x+3)"), m("4x(2x-3)"), m("4(2x^{2}-3x)"), m("4x(2x-12)"), m("4x^{2}(2-3x)")], certa: "B",
+      retorno: ["Desenvolva o produto e confira o sinal do segundo termo.", null, "A igualdade vale, mas ainda há um fator comum dentro dos parênteses.", "Divida o segundo termo pelo fator que foi colocado em evidência.", "Compare o menor expoente do enunciado com o do fator escolhido."],
+      dicas: ["Comece pelo mdc de 8 e 12.", "Os dois termos têm x.", "Divida cada termo por 4x."],
+      intro: "O mdc de 8 e 12 é 4, e a menor potência é x.",
+      passos: [["Colocar em evidência", al([["8x^{2}-12x", r`4x \cdot 2x - 4x \cdot 3`], ["", "4x(2x-3)"]])]],
+      fim: `a forma fatorada é ${m("4x(2x-3)")}.` },
+    { enun: `A forma fatorada de ${m("5a^{2}b+10ab^{2}")} é`,
+      alts: [m("5ab(a+2)"), m("5a(ab+2b^{2})"), m("15a^{3}b^{3}"), m("5ab(a+2b)"), m("10ab(a+b)")], certa: "D",
+      retorno: [`No segundo termo, o ${m("b")} está ao quadrado. O que sobra dele?`, "Ainda há uma letra comum dentro dos parênteses.", "Os termos não são semelhantes, então não podem ser somados.", null, "O 10 divide o primeiro coeficiente?"],
+      dicas: ["O mdc de 5 e 10 é 5.", "As duas letras aparecem nos dois termos.", "O fator comum é 5ab."],
+      intro: "O fator comum tem o número e as duas letras.",
+      passos: [["Colocar em evidência", al([["5a^{2}b+10ab^{2}", r`5ab \cdot a + 5ab \cdot 2b`], ["", "5ab(a+2b)"]])]],
+      fim: `a forma fatorada é ${m("5ab(a+2b)")}.` },
+    { enun: `A forma fatorada de ${m("14x^{3}-7x^{2}")} é`,
+      alts: [m("7x^{2}(2x-1)"), m("7x^{2} \\cdot 2x"), m("7x^{2}(2x-7)"), m("14x^{2}(x-1)"), m("7x(2x^{2}-1)")], certa: "A",
+      retorno: [null, "Um termo igual ao fator comum não desaparece.", "Qual é o resultado de um termo dividido por ele mesmo?", "O 14 divide o segundo coeficiente?", "Desenvolva o produto e compare os expoentes."],
+      dicas: ["O fator comum é 7x².", "Divida os dois termos por 7x².", "Uma expressão dividida por ela mesma dá 1, se não for zero."],
+      intro: "O segundo termo é o próprio fator comum.",
+      passos: [["Colocar em evidência", al([["14x^{3}-7x^{2}", r`7x^{2} \cdot 2x - 7x^{2} \cdot 1`], ["", "7x^{2}(2x-1)"]])]],
+      fim: `a forma fatorada é ${m("7x^{2}(2x-1)")}.` },
+    { enun: `A forma fatorada de ${m("x(a-3)+5(a-3)")} é`,
+      alts: [m("(a-3)(x-5)"), m("5x(a-3)"), m("(a-3)^{2}(x+5)"), m("(a+3)(x+5)"), m("(a-3)(x+5)")], certa: "E",
+      retorno: ["Confira o sinal entre os dois termos do enunciado.", "Os dois termos são somados, não multiplicados.", "O fator comum é escrito uma vez só.", "O fator comum é copiado como está.", null],
+      dicas: ["Há uma expressão que aparece nos dois termos.", `Trate ${m("(a-3)")} como um só número.`, "Dentro dos outros parênteses ficam x e 5."],
+      intro: "O fator comum é a expressão entre parênteses.",
+      passos: [["Colocar o binômio em evidência", al([["x(a-3)+5(a-3)", "(a-3)(x+5)"]])]],
+      fim: `a forma fatorada é ${m("(a-3)(x+5)")}.` },
+    { enun: `Se ${m("ab=12")} e ${m("a+b=7")}, o valor de ${m("a^{2}b+ab^{2}")} é`,
+      alts: ["19", "49", "84", "144", "588"], certa: "C",
+      retorno: ["Depois de fatorar, que operação liga os dois fatores?", "Fatore a expressão pedida antes de substituir.", null, "A expressão usa o produto e a soma, um de cada.", "Confira o fator comum: qual é o menor expoente de cada letra?"],
+      dicas: ["Não é preciso descobrir a e b.", "Fatore a expressão pedida.", "O fator comum é ab."],
+      intro: "Fatoramos primeiro e substituímos depois.",
+      passos: [["Fatorar", al([["a^{2}b+ab^{2}", "ab(a+b)"]])], ["Substituir", al([["ab(a+b)", r`12 \cdot 7`], ["", "84"]])]],
+      fim: `o valor da expressão é 84.` },
+    { enun: `<b class="lab">Desafio.</b> Para todo número natural ${m("n")}, o valor da expressão abaixo é` + bloco(r`\dfrac{3^{n+2}+3^{n}}{3^{n+1}-3^{n}}`),
+      alts: ["1", "3", m(r`\dfrac{10}{3}`), "5", "10"], certa: "D",
+      retorno: ["Potências somadas não se cancelam termo a termo. Fatore antes.", "O numerador é uma soma. Os expoentes não podem ser somados.", "No denominador também há um fator comum, e uma subtração.", null, "O denominador também deixa um número depois de fatorado."],
+      dicas: [`Escreva ${m(r`3^{n+2} = 3^{n} \cdot 3^{2}`)}.`, `Coloque ${m("3^{n}")} em evidência no numerador e no denominador.`, `${m("3^{n}")} nunca é zero, então pode ser simplificado.`],
+      intro: "Colocamos a mesma potência em evidência em cima e embaixo.",
+      passos: [["Fatorar o numerador", al([[r`3^{n+2}+3^{n}`, r`3^{n}(3^{2}+1)`], ["", r`3^{n} \cdot 10`]])],
+        ["Fatorar o denominador", al([[r`3^{n+1}-3^{n}`, r`3^{n}(3-1)`], ["", r`3^{n} \cdot 2`]])],
+        ["Simplificar", al([[r`\dfrac{3^{n} \cdot 10}{3^{n} \cdot 2}`, "5"]])]],
+      fim: `o valor da expressão é 5.` },
+  ],
+};
