@@ -30,6 +30,8 @@ document.querySelectorAll(".q").forEach((q) => {
     const ok = b.dataset.l === certa;
     ops.forEach((x) => x.classList.remove("errada"));
     b.classList.add(ok ? "certa" : "errada");
+    const t = q.querySelector(`template[data-k="${b.dataset.r}"]`);
+    if (!ok && t) erro.innerHTML = "Ainda não. " + t.innerHTML;
     erro.hidden = ok; certo.hidden = !ok;
     if (ok) { ops.forEach((x) => (x.disabled = true)); pedir.hidden = true; abrir(); }
   }));

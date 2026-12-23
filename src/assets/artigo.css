@@ -71,3 +71,8 @@
 .artigo .q .enun{text-align:left}
 /* no celular a linha é curta: justificar abre buracos entre as palavras */
 @media(max-width:599px){.artigo{text-align:left}}
+
+.antes,.agora{border:1px dashed var(--marinho);border-radius:8px;padding:14px 16px}
+.agora .nota{color:var(--cinza);font-size:16px}
+.antes summary,.agora summary{cursor:pointer;font:700 14px var(--t);min-height:44px;display:flex;align-items:center;text-decoration:underline}
+.artigo p.aten{margin-top:20px}

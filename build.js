@@ -163,7 +163,7 @@ ${areas.map((a) => `<section class="area"><h2>${a.area}</h2><div class="grupos">
 function artigos() {
   for (const serie of SERIES) {
     escrever(`posts/${serie.slug}/index.html`, pagina({ titulo: `${serie.nome} · Prof. Mário Jonas`, descricao: serie.abertura, atual: "Blog", corpo: indiceDaSerie(serie), css: ["artigo.css"] }));
-    serie.posts.forEach((a, i) => escrever(`posts/${a.slug}/index.html`, pagina({ titulo: `${a.titulo} · Prof. Mário Jonas`, descricao: `${a.titulo}: definição, demonstração, exemplos resolvidos e cinco exercícios com dicas.`, atual: "Blog", corpo: artigo(serie, i), css: ["artigo.css"], js: ["artigo.js"], math: true })));
+    serie.posts.forEach((a, i) => escrever(`posts/${a.slug}/index.html`, pagina({ titulo: `${a.titulo} · Prof. Mário Jonas`, descricao: `${a.titulo}: definição, demonstração, exemplos resolvidos e exercícios com dicas.`, atual: "Blog", corpo: artigo(serie, i), css: ["artigo.css"], js: ["artigo.js"], math: true })));
   }
 }
 
