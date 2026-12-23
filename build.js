@@ -146,15 +146,17 @@ function noticias() {
 
 // ---------- blog por assunto ----------
 function blog() {
+  // cada assunto abre ao toque; só um fica aberto por vez
+  const assunto = (nome, unidade, itens) => `<details class="assunto" name="assunto"><summary><h3>${nome}</h3><small>${itens.length} ${unidade}</small></summary><ol>${itens.map(([url, t]) => `<li><a href="${url}">${t}</a></li>`).join("")}</ol></details>`;
   const areas = ler("blog.json");
-  const corpo = `<div class="cont"><div class="titulo-pagina"><h1>Blog</h1><p>Um assunto de cada vez: a definição, exemplos e exercícios. Sem propaganda.</p></div>
+  const corpo = `<div class="cont"><div class="titulo-pagina"><h1>Blog</h1><p>Escolha um assunto.</p></div>
 ${areas.map((a) => `<section class="area"><h2>${a.area}</h2><div class="grupos">${a.posts.map((p) => {
     const serie = SERIES.find((s) => s.slug === p.slug);
-    if (serie) return `<div><h3><a href="/posts/${serie.slug}/">${serie.nome}</a></h3><ul>${serie.posts.map((x) => `<li><a href="/posts/${x.slug}/">${x.titulo}</a></li>`).join("")}</ul></div>`;
+    if (serie) return assunto(serie.nome, "posts", serie.posts.map((x) => [`/posts/${x.slug}/`, x.titulo]));
     const html = fs.readFileSync(path.join(SRC, "posts", p.slug, "index.html"), "utf8");
     const titulos = Object.fromEntries([...html.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => [m[1], m[2]]));
     for (const [id] of p.partes) if (!titulos[id] && !html.includes(`id="${id}"`)) throw new Error(`blog.json: ${p.slug} não tem #${id}`);
-    return `<div><h3><a href="/posts/${p.slug}/">${p.titulo}</a></h3><ul>${p.partes.map(([id, nome]) => `<li><a href="/posts/${p.slug}/#${id}">${nome}</a></li>`).join("")}</ul></div>`;
+    return assunto(p.titulo, "partes", p.partes.map(([id, nome]) => [`/posts/${p.slug}/#${id}`, nome]));
   }).join("")}</div></section>`).join("")}</div>`;
   escrever("blog/index.html", pagina({ titulo: "Blog · Prof. Mário Jonas", descricao: "Posts de Matemática por assunto, com exemplos resolvidos e exercícios com dicas.", atual: "Blog", corpo }));
 }

@@ -58,7 +58,22 @@
 .proximos a{display:block;text-decoration:none;border-top:1px solid var(--linha);padding:12px 0;text-align:left}
 .proximos b{display:block;font:700 17px var(--t)}
 .proximos span{display:block;font-size:16px;color:var(--cinza)}
+.onde{display:none}
 @media(max-width:899px){
+  .onde{display:block;position:sticky;top:0;z-index:5;background:var(--branco);border-bottom:1px solid var(--linha);margin:-24px -16px 16px;text-align:left}
+  .onde summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px;cursor:pointer;list-style:none;font:700 15px var(--t)}
+  .onde summary::-webkit-details-marker{display:none}
+  .onde summary b{flex:1}
+  .onde summary small{font:500 14px var(--t);color:var(--cinza)}
+  .onde summary::after{content:"+";font-size:18px}
+  .onde[open] summary::after{content:"−"}
+  .onde nav{max-height:70vh;overflow:auto;padding:0 16px 8px;border-top:1px solid var(--linha)}
+  .onde ol{margin:0;padding-left:22px}
+  .onde a{display:flex;align-items:center;min-height:44px;text-decoration:none;font:500 15px/1.3 var(--t)}
+  .onde li{font:800 14px var(--t)}
+  .onde a[aria-current]{font-weight:800;color:var(--lt)}
+  .onde a.todos{border-top:1px solid var(--linha);font-weight:700}
+  .artigo [id]{scroll-margin-top:60px}
   .artigo-grade{flex-direction:column;align-items:stretch;gap:28px;padding:16px 12px 0}
   .artigo-lado{order:2;max-width:none;flex:none}
   .artigo-lado>nav:first-child{display:none}

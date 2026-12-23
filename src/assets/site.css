@@ -85,9 +85,18 @@ img,svg{max-width:100%}
 
 /* blog */
 .area{padding:28px 0;border-top:3px solid var(--marinho)}
-.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 40px;margin-top:16px}
-.grupos ul{list-style:none;margin:8px 0 0;padding:0}
-.grupos li a{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--linha);text-decoration:none;font-size:16px}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start;gap:8px 16px;margin-top:16px}
+.assunto{background:var(--branco);border:1px solid var(--linha);border-radius:6px}
+.assunto summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;cursor:pointer;list-style:none}
+.assunto summary::-webkit-details-marker{display:none}
+.assunto summary h3{margin:0;flex:1;font-size:18px}
+.assunto summary small{font:500 14px var(--t);color:var(--cinza);white-space:nowrap}
+.assunto summary::after{content:"+";font:700 18px var(--t)}
+.assunto[open] summary::after{content:"−"}
+.assunto ol{margin:0;padding:0 14px;border-top:1px solid var(--linha);counter-reset:n;list-style:none}
+.assunto li+li a{border-top:1px solid var(--linha)}
+.assunto li a{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-size:16px;counter-increment:n}
+.assunto li a::before{content:counter(n);font:800 15px var(--t);color:var(--lt);min-width:16px}
 
 /* post */
 .faixa{padding:32px 0 8px}
