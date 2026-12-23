@@ -4,8 +4,9 @@ module.exports = {
   slug: "propriedade-distributiva", titulo: "Propriedade distributiva",
   chamada: "A regra por trás de todos os produtos notáveis.",
   abertura: `O fator de fora multiplica cada parcela de dentro dos parênteses. Se você já domina essa ideia, vá direto aos <a href="#exercicios">exercícios</a>.`,
+  rotulo: "Propriedade",
   definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais. A <b>propriedade distributiva</b> da multiplicação em relação à adição diz que:`)
-    + `<div class="formula">${bloco("a(b+c) = ab + ac")}</div>` + p(`Ela também vale para a subtração: ${m("a(b-c) = ab - ac")}.`),
+    + `<div class="formula">${bloco("a(b+c) = ab + ac.")}</div>` + p(`Ela também vale para a subtração: ${m("a(b-c) = ab - ac")}.`),
   antes: { enun: `Calcule ${m(r`3 \cdot (4+5)`)} de duas formas: somando primeiro e multiplicando o 3 por cada parcela.`,
     conta: al([[r`3 \cdot (4+5)`, r`3 \cdot 9 = 27`]]) + al([[r`3 \cdot 4 + 3 \cdot 5`, "12 + 15 = 27"]]),
     fim: "Os dois caminhos dão o mesmo resultado. Com letras, nem sempre dá para somar primeiro, e aí usamos o segundo." },
@@ -16,7 +17,7 @@ module.exports = {
     + fig("distributiva-dois", 300, "Retângulo de altura a e base b mais c, dividido em duas partes de áreas ab e ac")
     + p(`Com as duas medidas divididas, aparecem quatro retângulos.`)
     + fig("distributiva-quatro", 270, "Retângulo de lados a mais b e c mais d, dividido em quatro partes de áreas ac, ad, bc e bd"),
-  atencao: `${m(r`a(b+c) \neq ab + c`)}. Por exemplo, ${m("2(x+3) = 2x+6")}, pois o 2 multiplica também o 3.`,
+  atencao: `Em geral, ${m(r`a(b+c) \neq ab + c`)}. Por exemplo, ${m("2(x+3) = 2x+6")}, pois o 2 multiplica também o 3.`,
   exemplos: [
     { enun: `Desenvolva ${m("-2(x-3)")}.`,
       intro: "O sinal de menos faz parte do fator que será distribuído.",
@@ -37,7 +38,7 @@ module.exports = {
     { enun: `Desenvolvendo ${m("4(x+3)")}, obtemos`,
       alts: [m("4x+3"), m("x+12"), m("4x+12"), m("4x+7"), m("12x")], certa: "C",
       retorno: ["O 4 multiplicou só a primeira parcela. E a segunda?", "O 4 multiplicou só a segunda parcela. E a primeira?", null, "Entre o 4 e o 3 há uma multiplicação, não uma soma.", "As parcelas x e 3 não são semelhantes."],
-      dicas: ["O fator de fora multiplica cada parcela.", `Calcule ${m(r`4 \cdot x`)} e ${m(r`4 \cdot 3`)}.`, `${m(r`4(x+3) = 4 \cdot x + 4 \cdot 3`)}.`],
+      dicas: ["O fator de fora multiplica cada parcela.", `Calcule ${m(r`4 \cdot x`)} e ${m(r`4 \cdot 3`)}.`, `Temos ${m(r`4(x+3) = 4 \cdot x + 4 \cdot 3`)}.`],
       intro: "Distribuímos o 4 pelas duas parcelas.",
       passos: [["Multiplicar", al([["4(x+3)", r`4 \cdot x + 4 \cdot 3`], ["", "4x + 12"]])]],
       fim: `${m("4(x+3) = 4x+12")}.` },
@@ -67,7 +68,7 @@ module.exports = {
     { enun: `<b class="lab">Desafio.</b> Sem calcular os produtos grandes, determine o valor de ${m(r`2\,027 \cdot 2\,030 - 2\,028 \cdot 2\,029`)}.`,
       alts: [m("0"), m("2"), m(r`6\,079`), m("-2"), m(r`12\,164`)], certa: "D",
       retorno: ["As somas dos fatores são iguais, mas isso não garante que os produtos sejam iguais. Chame um dos números de x.",
-        "O número que sobra vem de dentro dos parênteses subtraídos. Qual é o sinal dele?",
+        "O número que resta vem de dentro dos parênteses subtraídos. Qual é o sinal dele?",
         "Confira o desenvolvimento do segundo produto: são quatro multiplicações.",
         null,
         "O sinal de menos vale para o segundo produto inteiro, não só para o primeiro termo dele."],
