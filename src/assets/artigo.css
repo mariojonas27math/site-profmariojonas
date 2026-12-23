@@ -59,6 +59,11 @@
 .proximos b{display:block;font:700 17px var(--t)}
 .proximos span{display:block;font-size:16px;color:var(--cinza)}
 .onde{display:none}
+.vizinhos{display:grid;gap:8px}
+.vizinhos a{display:block;min-height:44px;text-decoration:none;text-align:left;border:1px solid var(--marinho);border-radius:8px;padding:10px 16px}
+.vizinhos span{display:block;font:500 14px var(--t)}
+.vizinhos b{display:block;font:700 17px var(--t)}
+.vizinhos a.prox{background:var(--marinho);color:var(--branco)}
 @media(max-width:899px){
   .onde{display:block;position:sticky;top:0;z-index:5;background:var(--branco);border-bottom:1px solid var(--linha);margin:-24px -16px 16px;text-align:left}
   .onde summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px;cursor:pointer;list-style:none;font:700 15px var(--t)}
