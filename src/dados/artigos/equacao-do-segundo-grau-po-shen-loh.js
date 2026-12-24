@@ -9,39 +9,39 @@ module.exports = {
   chamada: "Como encontrar as raízes a partir da média delas.",
   abertura: "O matemático Po-Shen Loh divulgou uma maneira de resolver a equação do 2º grau que parte da média das raízes.",
   rotulo: "Método",
-  definicao: p(`Sejam ${m("b")} e ${m("c")} números reais. Considere a equação ${m("x^{2}+bx+c = 0")}. Se ela tem raízes reais, então podemos escrevê-las assim:`)
-    + `<div class="formula">${bloco(r`x_{1} = -\dfrac{b}{2}+d \quad \text{e} \quad x_{2} = -\dfrac{b}{2}-d.`)}</div>`
+  definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. Considere a equação ${m("ax^{2}+bx+c = 0")}. Se ela tem raízes reais, então podemos escrevê-las assim:`)
+    + `<div class="formula">${bloco(r`x_{1} = -\dfrac{b}{2a}+d \quad \text{e} \quad x_{2} = -\dfrac{b}{2a}-d.`)}</div>`
     + p(`O número ${m("d")} é a distância de cada raiz até a média, e satisfaz`)
-    + `<div class="formula">${bloco(r`d^{2} = \dfrac{b^{2}}{4}-c.`)}</div>`
-    + p(`Se ${m(r`\dfrac{b^{2}}{4}-c < 0`)}, então a equação não tem raízes reais.`),
+    + `<div class="formula">${bloco(r`d^{2} = \left(-\dfrac{b}{2a}\right)^{2}-\dfrac{c}{a}.`)}</div>`
+    + p(`Se ${m(r`\left(-\dfrac{b}{2a}\right)^{2}-\dfrac{c}{a} < 0`)}, então a equação não tem raízes reais.`),
   antes: { enun: `Desenvolva o produto ${m("(5+d)(5-d)")}.`,
     conta: al([["(5+d)(5-d)", "5^{2}-d^{2}"], ["", "25-d^{2}"]]),
     fim: "O produto da soma pela diferença é a diferença dos quadrados." },
-  demonstracao: p(`Sejam ${m("x_{1}")} e ${m("x_{2}")} as raízes reais de ${m("x^{2}+bx+c = 0")}.`)
+  demonstracao: p(`Sejam ${m("x_{1}")} e ${m("x_{2}")} as raízes reais de ${m("ax^{2}+bx+c = 0")}, com ${m(r`a \neq 0`)}.`)
     + etapa("I", "Calcular a média das raízes")
-    + p(`A soma das raízes é ${m("-b")}. Dividimos a soma por 2.`)
-    + al([[r`\dfrac{x_{1}+x_{2}}{2}`, r`-\dfrac{b}{2}`]])
+    + p(`A soma das raízes é ${m(r`-\dfrac{b}{a}`)}. Dividimos a soma por 2.`)
+    + al([[r`\dfrac{x_{1}+x_{2}}{2}`, r`\left(-\dfrac{b}{a}\right) \cdot \dfrac{1}{2}`], ["", r`-\dfrac{b}{2a}`]])
     + etapa("II", "Escrever as raízes a partir da média")
     + p(`A média fica no meio das duas raízes. Chamamos de ${m("d")} a distância de cada raiz até a média.`)
     + fig("media-distancia", 300, "Reta numérica com as raízes x1 e x2 à mesma distância d da média")
-    + al([["x_{1}", r`-\dfrac{b}{2}+d`], ["x_{2}", r`-\dfrac{b}{2}-d`]])
+    + al([["x_{1}", r`-\dfrac{b}{2a}+d`], ["x_{2}", r`-\dfrac{b}{2a}-d`]])
     + etapa("III", "Usar o produto das raízes")
-    + p(`O produto das raízes é ${m("c")}.`)
-    + al([[r`\left(-\dfrac{b}{2}+d\right)\left(-\dfrac{b}{2}-d\right)`, "c"]])
+    + p(`O produto das raízes é ${m(r`\dfrac{c}{a}`)}.`)
+    + al([[r`\left(-\dfrac{b}{2a}+d\right)\left(-\dfrac{b}{2a}-d\right)`, r`\dfrac{c}{a}`]])
     + etapa("IV", "Desenvolver o produto")
     + p("Temos um produto da soma pela diferença.")
-    + al([[r`\left(-\dfrac{b}{2}\right)^{2}-d^{2}`, "c"], [r`\dfrac{b^{2}}{4}-d^{2}`, "c"]])
+    + al([[r`\left(-\dfrac{b}{2a}\right)^{2}-d^{2}`, r`\dfrac{c}{a}`], [r`\dfrac{b^{2}}{4a^{2}}-d^{2}`, r`\dfrac{c}{a}`]])
     + etapa("V", "Isolar o quadrado da distância")
-    + p(`Somamos ${m("d^{2}")} aos dois membros e depois subtraímos ${m("c")} dos dois membros.`)
-    + al([[r`\dfrac{b^{2}}{4}`, "c+d^{2}"], [r`\dfrac{b^{2}}{4}-c`, "d^{2}"]])
+    + p(`Somamos ${m("d^{2}")} aos dois membros e depois subtraímos ${m(r`\dfrac{c}{a}`)} dos dois membros.`)
+    + al([[r`\dfrac{b^{2}}{4a^{2}}`, r`\dfrac{c}{a}+d^{2}`], [r`\dfrac{b^{2}}{4a^{2}}-\dfrac{c}{a}`, "d^{2}"]])
     + etapa("VI", "Comparar com a fórmula de Bháskara")
-    + p(`Aqui ${m("a = 1")}, e por isso ${m(r`\Delta = b^{2}-4c`)}.`)
-    + al([["d^{2}", r`\dfrac{b^{2}-4c}{4}`], ["", r`\dfrac{\Delta}{4}`]])
-    + p(`Tomando ${m(r`d = \dfrac{\sqrt{\Delta}}{2}`)}, obtemos a fórmula de Bháskara.`)
-    + al([["x", r`-\dfrac{b}{2} \pm \dfrac{\sqrt{\Delta}}{2}`], ["", r`\dfrac{-b \pm \sqrt{\Delta}}{2}`]]),
-  atencao: `Antes de usar o método, o coeficiente de ${m("x^{2}")} precisa ser 1. Observe também que a média é ${m(r`-\dfrac{b}{2}`)}, com o sinal trocado.`,
+    + p(`Escrevemos as duas frações com o denominador ${m("4a^{2}")}.`)
+    + al([["d^{2}", r`\dfrac{b^{2}}{4a^{2}}-\dfrac{c}{a}`], ["", r`\dfrac{b^{2}}{4a^{2}}-\dfrac{4ac}{4a^{2}}`], ["", r`\dfrac{b^{2}-4ac}{4a^{2}}`], ["", r`\dfrac{\Delta}{4a^{2}}`]])
+    + p(`Trocar o sinal de ${m("d")} apenas troca as raízes de posição. Por isso, se ${m(r`\Delta \geq 0`)}, podemos tomar ${m(r`d = \dfrac{\sqrt{\Delta}}{2a}`)}. Assim, obtemos a fórmula de Bháskara.`)
+    + al([["x", r`-\dfrac{b}{2a} \pm \dfrac{\sqrt{\Delta}}{2a}`], ["", r`\dfrac{-b \pm \sqrt{\Delta}}{2a}`]]),
+  atencao: `A média é ${m(r`-\dfrac{b}{2a}`)} e o produto é ${m(r`\dfrac{c}{a}`)}. Se ${m(r`a \neq 1`)}, então não use ${m(r`-\dfrac{b}{2}`)} nem ${m("c")} no lugar deles.`,
   exemplos: [
-    { enun: `Resolva a equação ${m("x^{2}-12x+32 = 0")}.`, intro: "Começamos pela média das raízes.",
+    { enun: `Resolva a equação ${m("x^{2}-12x+32 = 0")}.`, intro: `Como ${m("a = 1")}, a média é ${m(r`-\dfrac{b}{2}`)} e o produto é ${m("c")}.`,
       passos: [["Calcular a média", al([[r`-\dfrac{b}{2}`, r`-\dfrac{(-12)}{2} = 6`]])],
         ["Calcular a distância", al([["(6+d)(6-d)", "32"], ["36-d^{2}", "32"], ["d^{2}", "4"], ["d", "2"]])],
         ["Obter as raízes", al([["x_{1}", "6+2 = 8"], ["x_{2}", "6-2 = 4"]])]],
@@ -55,14 +55,14 @@ module.exports = {
       fim: `${S(`4-${q(5)},\\ 4+${q(5)}`)}.`,
       agora: { enun: `Resolva a equação ${m("x^{2}-6x+7 = 0")}.`, intro: "A média das raízes é 3.",
         conta: al([["9-d^{2}", "7"], ["d^{2}", "2"], ["d", q(2)]]), fim: `${S(`3-${q(2)},\\ 3+${q(2)}`)}.` } },
-    { enun: `Resolva a equação ${m("2x^{2}-12x+10 = 0")}.`, intro: "O coeficiente a é 2. Primeiro, o transformamos em 1.",
-      passos: [["Dividir por 2", al([["x^{2}-6x+5", "0"]])],
-        ["Calcular a média", al([[r`-\dfrac{b}{2}`, "3"]])],
-        ["Calcular a distância", al([["9-d^{2}", "5"], ["d^{2}", "4"], ["d", "2"]])],
-        ["Obter as raízes", al([["x_{1}", "3+2 = 5"], ["x_{2}", "3-2 = 1"]])]],
-      fim: `${S("1,\\ 5")}.`,
-      agora: { enun: `Resolva a equação ${m("3x^{2}+6x-24 = 0")}.`, intro: "Dividimos todos os termos por 3.",
-        conta: al([["x^{2}+2x-8", "0"], [r`-\dfrac{b}{2}`, "-1"], ["1-d^{2}", "-8"], ["d^{2}", "9"], ["d", "3"]]), fim: `${S("-4,\\ 2")}.` } },
+    { enun: `Resolva a equação ${m("3x^{2}-10x+3 = 0")}.`, intro: `Temos ${m("a = 3")}, ${m("b = -10")} e ${m("c = 3")}.`,
+      passos: [["Calcular a média", al([[r`-\dfrac{b}{2a}`, r`-\dfrac{(-10)}{2 \cdot 3}`], ["", r`\dfrac{5}{3}`]])],
+        ["Calcular o produto", al([[r`\dfrac{c}{a}`, r`\dfrac{3}{3} = 1`]])],
+        ["Calcular a distância", al([[r`\left(\dfrac{5}{3}+d\right)\left(\dfrac{5}{3}-d\right)`, "1"], [r`\dfrac{25}{9}-d^{2}`, "1"], ["d^{2}", r`\dfrac{25}{9}-1`], ["d^{2}", r`\dfrac{16}{9}`], ["d", r`\dfrac{4}{3}`]])],
+        ["Obter as raízes", al([["x_{1}", r`\dfrac{5}{3}+\dfrac{4}{3} = 3`], ["x_{2}", r`\dfrac{5}{3}-\dfrac{4}{3} = \dfrac{1}{3}`]])]],
+      fim: `${S(r`\dfrac{1}{3},\ 3`)}.`,
+      agora: { enun: `Resolva a equação ${m("2x^{2}-7x+3 = 0")}.`, intro: "Calculamos a média e o produto das raízes.",
+        conta: al([[r`-\dfrac{b}{2a}`, r`\dfrac{7}{4}`], [r`\dfrac{c}{a}`, r`\dfrac{3}{2}`], [r`\dfrac{49}{16}-d^{2}`, r`\dfrac{3}{2}`], ["d^{2}", r`\dfrac{25}{16}`], ["d", r`\dfrac{5}{4}`], ["x_{1}", r`\dfrac{7}{4}+\dfrac{5}{4} = 3`], ["x_{2}", r`\dfrac{7}{4}-\dfrac{5}{4} = \dfrac{1}{2}`]]), fim: `${S(r`\dfrac{1}{2},\ 3`)}.` } },
   ],
   exercicios: [
     { enun: `A média das raízes de ${m("x^{2}-14x+40 = 0")} é`,
@@ -97,10 +97,10 @@ module.exports = {
       passos: [["Calcular", al([["9-d^{2}", "12"], ["d^{2}", "-3"]])], ["Concluir", p("Nenhum número real tem quadrado negativo.")]], fim: "a equação não tem raízes reais." },
     { enun: `<b class="lab">Desafio.</b> As raízes de ${m("4x^{2}-12x+7 = 0")} são`,
       alts: [m(`\\dfrac{-3 \\pm ${q(2)}}{2}`), m(`\\dfrac{3 \\pm ${q(2)}}{4}`), m(`\\dfrac{3 \\pm 2${q(2)}}{2}`), m(`3 \\pm ${q(2)}`), m(`\\dfrac{3 \\pm ${q(2)}}{2}`)], certa: "E",
-      retorno: ["Confira o sinal da média.", "Confira o denominador da média.", "Observe a raiz quadrada do denominador de d².", "Antes de calcular a média, o coeficiente de x² precisa ser 1.", null],
-      dicas: ["Divida todos os termos por 4.", "A média é 3 sobre 2.", "Calcule d² com o produto, que é 7 sobre 4."],
-      intro: "Dividimos todos os termos por 4.",
-      passos: [["Transformar a em 1", al([[r`x^{2}-3x+\dfrac{7}{4}`, "0"]])],
+      retorno: ["Confira o sinal da média.", "Confira o denominador da média.", "Observe a raiz quadrada do denominador de d².", "Nesta equação, a não é 1. Confira a média e o produto.", null],
+      dicas: ["A média é −b sobre 2a, e o produto é c sobre a.", "A média é 3 sobre 2.", "Calcule d² com o produto, que é 7 sobre 4."],
+      intro: `Temos ${m("a = 4")}, ${m("b = -12")} e ${m("c = 7")}.`,
+      passos: [["Calcular a média e o produto", al([[r`-\dfrac{b}{2a}`, r`\dfrac{12}{8} = \dfrac{3}{2}`], [r`\dfrac{c}{a}`, r`\dfrac{7}{4}`]])],
         ["Calcular a distância", al([[r`\dfrac{9}{4}-d^{2}`, r`\dfrac{7}{4}`], ["d^{2}", r`\dfrac{2}{4}`], ["d", `\\dfrac{${q(2)}}{2}`]])],
         ["Obter as raízes", al([["x", `\\dfrac{3}{2} \\pm \\dfrac{${q(2)}}{2}`], ["", `\\dfrac{3 \\pm ${q(2)}}{2}`]])]], fim: `as raízes são ${m(`\\dfrac{3 \\pm ${q(2)}}{2}`)}.` },
   ],
