@@ -3,5 +3,5 @@ module.exports = {
   abertura: "Cada post trata de uma ideia sobre as equações do 2º grau, com exemplos e exercícios.",
   // enquanto a série não está completa, o post antigo continua no endereço da série
   parcial: true,
-  posts: ["equacao-do-segundo-grau-o-que-e", "equacao-do-segundo-grau-sem-termo-em-x"].map((s) => require("./" + s)),
+  posts: ["equacao-do-segundo-grau-o-que-e", "equacao-do-segundo-grau-sem-termo-em-x", "equacao-do-segundo-grau-sem-termo-independente"].map((s) => require("./" + s)),
 };

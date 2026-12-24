@@ -5,7 +5,7 @@ const c = (a, b) => S(r`\{${a},\ ${b}\}`);
 module.exports = {
   slug: "equacao-do-segundo-grau-sem-termo-em-x", titulo: "Equações sem o termo em x",
   chamada: "Isolar o quadrado e usar o módulo.",
-  abertura: `Quando a equação do 2º grau não tem o termo em ${m("x")}, basta isolar o quadrado da incógnita.`,
+  abertura: `Quando a equação do 2º grau não tem o termo em ${m("x")}, basta isolar o quadrado da incógnita. As soluções formam o conjunto solução, indicado por ${m("S")}.`,
   rotulo: "Método",
   definicao: p(`Sejam ${m("a")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. Para resolver a equação ${m("ax^{2}+c = 0")}, isolamos ${m("x^{2}")} e, se o outro membro for um número ${m("k")} não negativo, usamos`)
     + `<div class="formula">${bloco(r`x^{2} = k \;\Rightarrow\; |x| = \sqrt{k} \;\Rightarrow\; x = \pm\sqrt{k}.`)}</div>`
