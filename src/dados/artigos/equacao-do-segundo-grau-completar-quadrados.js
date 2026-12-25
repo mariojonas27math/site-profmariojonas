@@ -9,7 +9,7 @@ module.exports = {
   abertura: `Toda equação do 2º grau pode ser escrita com a incógnita dentro de um quadrado. Esse é o método de completar quadrados.`,
   rotulo: "Método",
   definicao: p(`Sejam ${m("b")} e ${m("c")} números reais. Para resolver a equação ${m("x^{2}+bx+c = 0")}, passamos ${m("c")} para o segundo membro e somamos ${m(r`\left(\dfrac{b}{2}\right)^{2}`)} aos dois membros:`)
-    + `<div class="formula">${bloco(r`\left(x+\dfrac{b}{2}\right)^{2} = \left(\dfrac{b}{2}\right)^{2}-c.`)}</div>`
+    + `<div class="formula">${bloco(r`\left(x+\dfrac{b}{2}\right)^{2} = \left(\dfrac{b}{2}\right)^{2}-c`)}</div>`
     + p(`Se o coeficiente de ${m("x^{2}")} for diferente de 1, então antes dividimos todos os termos por ele.`),
   antes: { enun: `Desenvolva ${m("(x+3)^{2}")}.`,
     conta: al([["(x+3)^{2}", r`x^{2}+2 \cdot x \cdot 3+3^{2}`], ["", "x^{2}+6x+9"]]),

@@ -6,7 +6,7 @@ module.exports = {
   abertura: `O fator de fora multiplica cada parcela de dentro dos parênteses. Se você já domina essa ideia, vá direto aos <a href="#exercicios">exercícios</a>.`,
   rotulo: "Propriedade",
   definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais. A <b>propriedade distributiva</b> da multiplicação em relação à adição diz que:`)
-    + `<div class="formula">${bloco("a(b+c) = ab + ac.")}</div>` + p(`Ela também vale para a subtração: ${m("a(b-c) = ab - ac")}.`),
+    + `<div class="formula">${bloco("a(b+c) = ab + ac")}</div>` + p(`Ela também vale para a subtração: ${m("a(b-c) = ab - ac")}.`),
   antes: { enun: `Calcule ${m(r`3 \cdot (4+5)`)} de duas formas: somando primeiro e multiplicando o 3 por cada parcela.`,
     conta: al([[r`3 \cdot (4+5)`, r`3 \cdot 9 = 27`]]) + al([[r`3 \cdot 4 + 3 \cdot 5`, "12 + 15 = 27"]]),
     fim: "Os dois caminhos dão o mesmo resultado. Com letras, nem sempre é possível somar primeiro. Nesse caso, usamos o segundo caminho." },

@@ -6,7 +6,7 @@ module.exports = {
   abertura: "São os binômios com um termo comum: dois fatores que começam igual e têm um desenvolvimento fácil de montar.",
   rotulo: "Identidade",
   definicao: p(`Sejam ${m("x")}, ${m("a")} e ${m("b")} números reais. No produto dos binômios ${m("x+a")} e ${m("x+b")}, o termo ${m("x")} é o <b>termo comum</b>:`)
-    + `<div class="formula">${bloco(r`(x+a)(x+b) = x^{2} + (a+b)x + ab.`)}</div>` + p(`O coeficiente de ${m("x")} é a soma de ${m("a")} e ${m("b")}. O termo sem ${m("x")} é o produto deles.`),
+    + `<div class="formula">${bloco(r`(x+a)(x+b) = x^{2} + (a+b)x + ab`)}</div>` + p(`O coeficiente de ${m("x")} é a soma de ${m("a")} e ${m("b")}. O termo sem ${m("x")} é o produto deles.`),
   antes: { enun: `Calcule a soma e o produto de ${m("-8")} e ${m("3")} no caderno.`,
     conta: al([["-8+3", "-5"], [r`(-8) \cdot 3`, "-24"]]),
     fim: "Na soma de números com sinais diferentes, subtraímos os valores absolutos. No produto, sinais diferentes dão resultado negativo." },

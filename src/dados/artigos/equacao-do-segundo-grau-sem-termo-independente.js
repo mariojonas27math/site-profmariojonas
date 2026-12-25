@@ -9,7 +9,7 @@ module.exports = {
   abertura: `Quando a equação do 2º grau não tem o termo independente, a incógnita é um fator comum. As soluções formam o conjunto solução, indicado por ${m("S")}.`,
   rotulo: "Método",
   definicao: p(`Sejam ${m("a")} e ${m("b")} números reais, com ${m(r`a \neq 0`)}. Para resolver a equação ${m("ax^{2}+bx = 0")}, colocamos ${m("x")} em evidência:`)
-    + `<div class="formula">${bloco(r`x(ax+b) = 0 \;\Rightarrow\; x = 0 \ \text{ou}\ ax+b = 0.`)}</div>`
+    + `<div class="formula">${bloco(r`x(ax+b) = 0 \;\Rightarrow\; x = 0 \ \text{ou}\ ax+b = 0`)}</div>`
     + p(`Assim, as raízes são ${m("0")} e ${m(r`-\dfrac{b}{a}`)}.`),
   antes: { enun: `Calcule ${m(r`0 \cdot 37`)} e ${m(r`(8-8) \cdot 5`)}.`,
     conta: al([[r`0 \cdot 37`, "0"], [r`(8-8) \cdot 5`, r`0 \cdot 5 = 0`]]),

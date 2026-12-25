@@ -15,7 +15,7 @@ module.exports = {
   abertura: "Conhecidas as raízes de uma equação do 2º grau, podemos escrever o trinômio como um produto.",
   rotulo: "Propriedade",
   definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. Se ${m("x_{1}")} e ${m("x_{2}")} são as raízes reais da equação ${m("ax^{2}+bx+c = 0")}, então, para todo número real ${m("x")},`)
-    + `<div class="formula">${bloco(r`ax^{2}+bx+c = a(x-x_{1})(x-x_{2}).`)}</div>`
+    + `<div class="formula">${bloco(r`ax^{2}+bx+c = a(x-x_{1})(x-x_{2})`)}</div>`
     + p(`Quando ${m(r`\Delta = 0`)}, temos ${m("x_{1} = x_{2}")}, e a forma fatorada é ${m("a(x-x_{1})^{2}")}. Quando ${m(r`\Delta < 0`)}, o trinômio não pode ser fatorado desse modo com números reais.`),
   antes: { enun: `Desenvolva o produto ${m("(x-2)(x-5)")}.`,
     conta: al([["(x-2)(x-5)", "x^{2}-5x-2x+10"], ["", "x^{2}-7x+10"]]),

@@ -6,7 +6,7 @@ module.exports = {
   abertura: "Elevar uma diferença ao quadrado é multiplicá-la por ela mesma. O cuidado está nos sinais.",
   rotulo: "Identidade",
   definicao: p(`Sejam ${m("a")} e ${m("b")} números reais. O <b>quadrado da diferença</b> ${m("a-b")} é igual ao quadrado de ${m("a")}, menos o dobro do produto de ${m("a")} por ${m("b")}, mais o quadrado de ${m("b")}:`)
-    + `<div class="formula">${bloco(r`(a-b)^{2} = a^{2} - 2ab + b^{2}.`)}</div>` + p(`O termo do meio é negativo, mas o último é positivo, pois ${m("(-b)^{2} = b^{2}")}.`),
+    + `<div class="formula">${bloco(r`(a-b)^{2} = a^{2} - 2ab + b^{2}`)}</div>` + p(`O termo do meio é negativo, mas o último é positivo, pois ${m("(-b)^{2} = b^{2}")}.`),
   antes: { enun: `Desenvolva ${m("(x-2)(x-5)")} no caderno. Atenção ao sinal de cada produto.`,
     conta: al([["(x-2)(x-5)", "x^{2} - 5x - 2x + 10"], ["", "x^{2} - 7x + 10"]]),
     fim: `Repare que ${m(r`(-2)\cdot(-5) = +10`)}: o produto de dois números negativos é positivo.` },

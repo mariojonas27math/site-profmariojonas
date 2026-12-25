@@ -5,7 +5,7 @@ module.exports = {
   chamada: "A distributiva no sentido inverso.",
   abertura: "Fatorar é escrever uma soma ou uma diferença como um produto. O primeiro caminho é procurar o que se repete em todos os termos.",
   definicao: p(`Sejam ${m("x")}, ${m("a")} e ${m("b")} números reais. Se ${m("x")} é fator de todos os termos, ele é o <b>fator comum</b> e pode ser colocado <b>em evidência</b>:`)
-    + `<div class="formula">${bloco("ax + bx = x(a+b).")}</div>` + p("Dentro dos parênteses fica o que resta de cada termo depois de dividi-lo pelo fator comum."),
+    + `<div class="formula">${bloco("ax + bx = x(a+b)")}</div>` + p("Dentro dos parênteses fica o que resta de cada termo depois de dividi-lo pelo fator comum."),
   antes: { enun: `Qual é o máximo divisor comum (mdc) de 12 e 18? E qual é a maior potência de ${m("x")} que divide ${m("x^{3}")} e ${m("x^{2}")}?`,
     conta: al([[r`\text{mdc}(12,18)`, "6"], [r`x^{3}`, r`x^{2} \cdot x`], [r`x^{2}`, r`x^{2} \cdot 1`]]),
     fim: `O mdc é 6, e a maior potência comum é ${m("x^{2}")}: a de menor expoente.` },

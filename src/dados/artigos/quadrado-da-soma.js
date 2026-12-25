@@ -6,7 +6,7 @@ module.exports = {
   abertura: "Elevar uma soma ao quadrado é multiplicá-la por ela mesma.",
   rotulo: "Identidade",
   definicao: p(`Sejam ${m("a")} e ${m("b")} números reais. O <b>quadrado da soma</b> ${m("a+b")} é igual ao quadrado de ${m("a")}, mais o dobro do produto de ${m("a")} por ${m("b")}, mais o quadrado de ${m("b")}:`)
-    + `<div class="formula">${bloco(r`(a+b)^{2} = a^{2} + 2ab + b^{2}.`)}</div>` + p(`Nessa identidade, ${m("a")} é o primeiro termo e ${m("b")} é o segundo termo.`),
+    + `<div class="formula">${bloco(r`(a+b)^{2} = a^{2} + 2ab + b^{2}`)}</div>` + p(`Nessa identidade, ${m("a")} é o primeiro termo e ${m("b")} é o segundo termo.`),
   antes: { enun: `Desenvolva ${m("(x+2)(x+3)")} no caderno. Cada termo do primeiro fator multiplica cada termo do segundo.`,
     conta: al([["(x+2)(x+3)", "x^{2} + 3x + 2x + 6"], ["", "x^{2} + 5x + 6"]]),
     fim: "Se o seu resultado foi outro, reveja a propriedade distributiva antes de continuar." },

@@ -21,9 +21,9 @@ module.exports = {
   chamada: "Como resolver equações do 4º grau com uma troca de incógnita.",
   abertura: "Algumas equações não são do 2º grau, mas podem ser resolvidas com uma equação do 2º grau. A biquadrada é a mais conhecida delas.",
   definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. Chamamos de equação biquadrada, na incógnita ${m("x")}, toda equação que pode ser escrita na forma`)
-    + `<div class="formula">${bloco(r`ax^{4}+bx^{2}+c = 0.`)}</div>`
+    + `<div class="formula">${bloco(r`ax^{4}+bx^{2}+c = 0`)}</div>`
     + p(`Os expoentes da incógnita são pares. Para resolvê-la, fazemos a troca ${m("y = x^{2}")} e obtemos a equação do 2º grau`)
-    + `<div class="formula">${bloco(r`ay^{2}+by+c = 0.`)}</div>`,
+    + `<div class="formula">${bloco(r`ay^{2}+by+c = 0`)}</div>`,
   antes: { enun: `Resolva a equação ${m("x^{2} = 9")}.`, conta: modulo(9), fim: `${S("-3,\\ 3")}.` },
   demonstracao: p(`Vejamos por que a troca funciona e quantas raízes reais podem aparecer.`)
     + etapa("I", "Escrever a quarta potência como um quadrado")

@@ -19,7 +19,7 @@ module.exports = {
   abertura: "Ao completar quadrados em uma equação com coeficientes quaisquer, obtemos uma fórmula que vale para todas as equações do 2º grau.",
   rotulo: "Fórmula",
   definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. O número ${m(r`\Delta = b^{2}-4ac`)} é o discriminante da equação ${m("ax^{2}+bx+c = 0")}. Se ${m(r`\Delta \geq 0`)}, então as raízes reais são dadas por`)
-    + `<div class="formula">${bloco(r`x = \dfrac{-b \pm \sqrt{\Delta}}{2a}.`)}</div>`
+    + `<div class="formula">${bloco(r`x = \dfrac{-b \pm \sqrt{\Delta}}{2a}`)}</div>`
     + p(`Se ${m(r`\Delta < 0`)}, então a equação não tem raiz real.`),
   antes: { enun: `Na equação ${m("2x^{2}-7x+3 = 0")}, identifique ${m("a")}, ${m("b")} e ${m("c")}.`,
     conta: al([["a", "2"], ["b", "-7"], ["c", "3"]]),

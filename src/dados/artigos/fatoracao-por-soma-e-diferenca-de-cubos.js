@@ -7,7 +7,7 @@ module.exports = {
   abertura: `Quando uma expressão é a soma ou a diferença de dois cubos, podemos escrevê-la como um produto de dois fatores.`,
   rotulo: "Identidades",
   definicao: p(`Sejam ${m("a")} e ${m("b")} números reais. A soma e a diferença dos cubos de ${m("a")} e ${m("b")} são fatoradas assim:`)
-    + `<div class="formula">${bloco("a^{3}+b^{3} = (a+b)(a^{2}-ab+b^{2}),")}${bloco("a^{3}-b^{3} = (a-b)(a^{2}+ab+b^{2}).")}</div>`
+    + `<div class="formula">${bloco("a^{3}+b^{3} = (a+b)(a^{2}-ab+b^{2}),")}${bloco("a^{3}-b^{3} = (a-b)(a^{2}+ab+b^{2})")}</div>`
     + p("O primeiro fator tem o mesmo sinal da expressão. No segundo fator, o termo do meio tem o sinal contrário."),
   antes: { enun: `Desenvolva ${m("(x-1)(x^{2}+x+1)")} no caderno.`,
     conta: al([["(x-1)(x^{2}+x+1)", "x^{3}+x^{2}+x-x^{2}-x-1"], ["", "x^{3}-1"]]),

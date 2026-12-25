@@ -7,7 +7,7 @@ module.exports = {
   abertura: "Quando uma expressão é a diferença entre dois quadrados, podemos escrevê-la como um produto.",
   rotulo: "Método",
   definicao: p(`Sejam ${m("a")} e ${m("b")} números reais. Fatoramos a <b>diferença de quadrados</b> ${m("a^{2}-b^{2}")} escrevendo-a como o <a href="/posts/produto-da-soma-pela-diferenca/">produto da soma pela diferença</a>:`)
-    + `<div class="formula">${bloco("a^{2}-b^{2} = (a+b)(a-b).")}</div>`,
+    + `<div class="formula">${bloco("a^{2}-b^{2} = (a+b)(a-b)")}</div>`,
   antes: { enun: `Desenvolva ${m("(x+3)(x-3)")} no caderno.`,
     conta: al([["(x+3)(x-3)", "x^{2}-3x+3x-9"], ["", "x^{2}-9"]]),
     fim: `Os termos com ${m("x")} são opostos. Agora faremos o caminho contrário: partiremos de ${m("x^{2}-9")}.` },

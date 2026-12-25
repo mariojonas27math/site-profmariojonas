@@ -6,7 +6,7 @@ module.exports = {
   abertura: "Elevar uma soma ao cubo é multiplicar três fatores iguais a ela.",
   rotulo: "Identidade",
   definicao: p(`Sejam ${m("a")} e ${m("b")} números reais. O <b>cubo da soma</b> ${m("a+b")} é igual ao cubo de ${m("a")}, mais três vezes o quadrado de ${m("a")} por ${m("b")}, mais três vezes ${m("a")} pelo quadrado de ${m("b")}, mais o cubo de ${m("b")}:`)
-    + `<div class="formula">${bloco(r`(a+b)^{3} = a^{3} + 3a^{2}b + 3ab^{2} + b^{3}.`)}</div>`,
+    + `<div class="formula">${bloco(r`(a+b)^{3} = a^{3} + 3a^{2}b + 3ab^{2} + b^{3}`)}</div>`,
   antes: { enun: `Desenvolva ${m("(x+2)(x^{2}+3x+1)")} no caderno. Cada termo do primeiro fator multiplica cada termo do segundo.`,
     conta: al([["(x+2)(x^{2}+3x+1)", "x^{3} + 3x^{2} + x + 2x^{2} + 6x + 2"], ["", "x^{3} + 5x^{2} + 7x + 2"]]),
     fim: "Se o seu resultado foi outro, reveja a propriedade distributiva antes de continuar." },

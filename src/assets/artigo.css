@@ -31,7 +31,7 @@
 .passo{display:flex;gap:11px;align-items:center;margin:18px 0 6px!important;font:800 16px/1.3 var(--t);text-align:left}
 .rom{flex:none;min-width:29px;height:29px;border-radius:6px;background:var(--marinho);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 13px var(--t)}
 .exemplo-a{border-top:1px solid var(--linha);padding-top:18px}
-.aten{background:var(--mc);border-radius:6px;padding:11px 16px;text-align:left}
+.aten{background:var(--mc);border-radius:6px;padding:11px 16px;text-align:justify}
 .aten b{font:800 15px var(--t)}
 .q{display:flex;gap:11px;border-top:1px solid var(--linha);padding-top:24px}
 .artigo>div>section.q,.artigo>section.q{margin-top:28px}
@@ -88,12 +88,24 @@
 /* fórmula no meio da frase não se parte em duas linhas */
 .artigo p .katex,.artigo .enun .katex{white-space:nowrap;display:inline-block}
 .artigo .conta .katex,.artigo .formula .katex{display:block}
-.artigo .q .enun{text-align:left}
+.artigo .q .enun{text-align:justify}
 /* no celular a linha é curta: justificar abre buracos entre as palavras */
-@media(max-width:599px){.artigo{text-align:left}}
+.artigo p,.artigo .enun,.artigo li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.artigo .passo,.artigo p.fecho-estuda,.artigo .alt-final{hyphens:manual}
+.artigo .passo,.artigo p.fecho-estuda{text-align:left}
+.artigo p.alt-final{text-align:right}
 
 .antes,.agora{border:1px dashed var(--marinho);border-radius:8px;padding:14px 16px}
 .agora .nota{color:var(--cinza);font-size:16px}
 .antes summary,.agora summary{cursor:pointer;font:700 14px var(--t);min-height:44px;display:flex;align-items:center;text-decoration:underline}
 .artigo p.aten{margin-top:20px}
 .artigo .exemplo-a .agora{margin-top:20px}
+
+/* vagas da contagem: espaço desenhado, opções dentro e o que é embaixo */
+.vagas{display:flex;justify-content:center;align-items:flex-start;gap:10px;margin:12px 0;text-align:center}
+.vagas span:not(.vz){display:flex;flex-direction:column;align-items:center;gap:4px;min-width:74px}
+.vagas b{display:flex;align-items:center;justify-content:center;width:52px;height:44px;border-bottom:2px solid var(--marinho);font:700 22px Caladea,Cambria,serif}
+.vagas small{font:400 14px/1.25 Carlito,Calibri,sans-serif;max-width:92px}
+.vagas .vz{line-height:44px;font-size:22px}
+.artigo .solta{display:block;text-align:center;margin:6px 0;overflow-x:auto;overflow-y:hidden}
+.antes .lab{display:block}

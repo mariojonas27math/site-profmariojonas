@@ -20,9 +20,9 @@ module.exports = {
   chamada: "Como resolver equações com a incógnita no denominador.",
   abertura: "Algumas equações têm a incógnita no denominador. Depois de eliminar os denominadores, muitas delas se tornam equações do 2º grau.",
   definicao: p(`Chamamos de equação fracionária toda equação em que a incógnita aparece em pelo menos um denominador. Por exemplo,`)
-    + `<div class="formula">${bloco(r`x+\dfrac{6}{x} = 5.`)}</div>`
+    + `<div class="formula">${bloco(r`x+\dfrac{6}{x} = 5`)}</div>`
     + p(`Não existe divisão por zero. Por isso, cada denominador deve ser diferente de zero. Essa exigência é a condição de existência. No exemplo, ela é`)
-    + `<div class="formula">${bloco(r`x \neq 0.`)}</div>`,
+    + `<div class="formula">${bloco(r`x \neq 0`)}</div>`,
   antes: { enun: `Para quais valores de ${m("x")} existe a fração ${m(r`\dfrac{1}{x-3}`)}?`,
     conta: al([["x-3", r`\neq 0`]]).replace("&=", "&") + al([["x", r`\neq 3`]]).replace("&=", "&"), fim: `a fração existe para todo ${m("x")} real diferente de 3.` },
   demonstracao: p(`Sejam ${m("A")}, ${m("B")} e ${m("D")} expressões na incógnita ${m("x")}. Vejamos por que podemos eliminar um denominador ${m(r`D \neq 0`)}.`)

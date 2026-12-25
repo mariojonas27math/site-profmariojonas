@@ -7,7 +7,7 @@ const crypto = require("crypto");
 const katex = require("katex");
 const { artigo, indiceDaSerie, limpo } = require("./lib/artigo");
 const { noticia } = require("./lib/noticia");
-const SERIES = [require("./src/dados/artigos/serie-produtos-notaveis"), require("./src/dados/artigos/serie-fatoracao"), require("./src/dados/artigos/serie-equacao")];
+const SERIES = [require("./src/dados/artigos/serie-produtos-notaveis"), require("./src/dados/artigos/serie-fatoracao"), require("./src/dados/artigos/serie-equacao"), require("./src/dados/artigos/serie-pitagoras"), require("./src/dados/artigos/serie-razao"), require("./src/dados/artigos/serie-contagem")];
 
 const SRC = path.join(__dirname, "src");
 const DIST = path.join(__dirname, "dist");
@@ -152,7 +152,7 @@ function blog() {
   const corpo = `<div class="cont"><div class="titulo-pagina"><h1>Blog</h1><p>Escolha um assunto.</p></div>
 ${areas.map((a) => `<section class="area"><h2>${a.area}</h2><div class="grupos">${a.posts.map((p) => {
     const serie = SERIES.find((s) => s.slug === p.slug);
-    if (serie && !serie.parcial) return assunto(serie.nome, "posts", serie.posts.map((x) => [`/posts/${x.slug}/`, x.titulo]));
+    if (serie && !serie.parcial) return assunto(serie.nome, serie.posts.length > 1 ? "posts" : "post", serie.posts.map((x) => [`/posts/${x.slug}/`, x.titulo]));
     const html = fs.readFileSync(path.join(SRC, "posts", p.slug, "index.html"), "utf8");
     const titulos = Object.fromEntries([...html.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => [m[1], m[2]]));
     for (const [id] of p.partes) if (!titulos[id] && !html.includes(`id="${id}"`)) throw new Error(`blog.json: ${p.slug} não tem #${id}`);

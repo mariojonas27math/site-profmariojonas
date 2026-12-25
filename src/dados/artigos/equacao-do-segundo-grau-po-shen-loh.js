@@ -10,9 +10,9 @@ module.exports = {
   abertura: "O matemático Po-Shen Loh divulgou uma maneira de resolver a equação do 2º grau que parte da média das raízes.",
   rotulo: "Método",
   definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. Considere a equação ${m("ax^{2}+bx+c = 0")}. Se ela tem raízes reais, então podemos escrevê-las assim:`)
-    + `<div class="formula">${bloco(r`x_{1} = -\dfrac{b}{2a}+d \quad \text{e} \quad x_{2} = -\dfrac{b}{2a}-d.`)}</div>`
+    + `<div class="formula">${bloco(r`x_{1} = -\dfrac{b}{2a}+d \quad \text{e} \quad x_{2} = -\dfrac{b}{2a}-d`)}</div>`
     + p(`O número ${m("d")} é a distância de cada raiz até a média, e satisfaz`)
-    + `<div class="formula">${bloco(r`d^{2} = \left(-\dfrac{b}{2a}\right)^{2}-\dfrac{c}{a}.`)}</div>`
+    + `<div class="formula">${bloco(r`d^{2} = \left(-\dfrac{b}{2a}\right)^{2}-\dfrac{c}{a}`)}</div>`
     + p(`Se ${m(r`\left(-\dfrac{b}{2a}\right)^{2}-\dfrac{c}{a} < 0`)}, então a equação não tem raízes reais.`),
   antes: { enun: `Desenvolva o produto ${m("(5+d)(5-d)")}.`,
     conta: al([["(5+d)(5-d)", "5^{2}-d^{2}"], ["", "25-d^{2}"]]),

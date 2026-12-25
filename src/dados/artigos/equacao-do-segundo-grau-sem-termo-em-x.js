@@ -8,7 +8,7 @@ module.exports = {
   abertura: `Quando a equação do 2º grau não tem o termo em ${m("x")}, basta isolar o quadrado da incógnita. As soluções formam o conjunto solução, indicado por ${m("S")}.`,
   rotulo: "Método",
   definicao: p(`Sejam ${m("a")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. Para resolver a equação ${m("ax^{2}+c = 0")}, isolamos ${m("x^{2}")} e, se o outro membro for um número ${m("k")} não negativo, usamos`)
-    + `<div class="formula">${bloco(r`x^{2} = k \;\Rightarrow\; |x| = \sqrt{k} \;\Rightarrow\; x = \pm\sqrt{k}.`)}</div>`
+    + `<div class="formula">${bloco(r`x^{2} = k \;\Rightarrow\; |x| = \sqrt{k} \;\Rightarrow\; x = \pm\sqrt{k}`)}</div>`
     + p(`O símbolo ${m(r`\pm`)} indica os dois números: ${m(r`\sqrt{k}`)} e ${m(r`-\sqrt{k}`)}.`),
   antes: { enun: `Calcule ${m("7^{2}")} e ${m("(-7)^{2}")}.`,
     conta: al([["7^{2}", r`7 \cdot 7 = 49`], ["(-7)^{2}", r`(-7) \cdot (-7) = 49`]]),

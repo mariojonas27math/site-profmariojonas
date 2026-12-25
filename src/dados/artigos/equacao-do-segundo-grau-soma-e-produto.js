@@ -26,7 +26,7 @@ module.exports = {
   abertura: "A soma e o produto das raízes podem ser obtidos diretamente dos coeficientes, sem resolver a equação.",
   rotulo: "Propriedade",
   definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. Se a equação ${m("ax^{2}+bx+c = 0")} tem raízes reais ${m("x_{1}")} e ${m("x_{2}")}, então`)
-    + `<div class="formula">${bloco(r`x_{1}+x_{2} = -\dfrac{b}{a} \qquad \text{e} \qquad x_{1} \cdot x_{2} = \dfrac{c}{a}.`)}</div>`
+    + `<div class="formula">${bloco(r`x_{1}+x_{2} = -\dfrac{b}{a} \qquad \text{e} \qquad x_{1} \cdot x_{2} = \dfrac{c}{a}`)}</div>`
     + p(`Quando ${m(r`\Delta = 0`)}, as duas raízes são iguais, ou seja, ${m("x_{1} = x_{2}")}.`),
   antes: { enun: `Calcule o produto ${m(r`(3+\sqrt{2})(3-\sqrt{2})`)}.`,
     conta: al([[r`(3+\sqrt{2})(3-\sqrt{2})`, r`3^{2}-(\sqrt{2})^{2}`], ["", "9-2"], ["", "7"]]),

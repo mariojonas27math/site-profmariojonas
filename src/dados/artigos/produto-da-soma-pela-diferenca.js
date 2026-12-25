@@ -6,7 +6,7 @@ module.exports = {
   abertura: "Quando os dois fatores só se diferenciam por um sinal, os termos do meio se anulam.",
   rotulo: "Identidade",
   definicao: p(`Sejam ${m("a")} e ${m("b")} números reais. O <b>produto da soma pela diferença</b> de ${m("a")} e ${m("b")} é igual à diferença entre os quadrados deles:`)
-    + `<div class="formula">${bloco(r`(a+b)(a-b) = a^{2} - b^{2}.`)}</div>` + p(`A expressão ${m("a^{2}-b^{2}")} é chamada de diferença de quadrados.`),
+    + `<div class="formula">${bloco(r`(a+b)(a-b) = a^{2} - b^{2}`)}</div>` + p(`A expressão ${m("a^{2}-b^{2}")} é chamada de diferença de quadrados.`),
   antes: { enun: `Desenvolva ${m("(x+3)(x-2)")} no caderno. Cada termo do primeiro fator multiplica cada termo do segundo.`,
     conta: al([["(x+3)(x-2)", "x^{2} - 2x + 3x - 6"], ["", "x^{2} + x - 6"]]),
     fim: "Nesse produto, resta um termo com \\(x\\). Veja o que acontece quando os dois fatores só se diferenciam pelo sinal." },

@@ -24,7 +24,7 @@ module.exports = {
   chamada: "Como resolver equações com a incógnita dentro de uma raiz.",
   abertura: "Algumas equações têm a incógnita dentro de uma raiz quadrada. Para resolvê-las, eliminamos a raiz e conferimos o resultado.",
   definicao: p("Chamamos de equação irracional toda equação em que a incógnita aparece no radicando. Por exemplo,")
-    + `<div class="formula">${bloco(r`\sqrt{x+3} = x-3.`)}</div>`
+    + `<div class="formula">${bloco(r`\sqrt{x+3} = x-3`)}</div>`
     + p("Nos números reais, o radicando de uma raiz quadrada não pode ser negativo, e o resultado da raiz também não é negativo.")
     + p("Para resolver, isolamos a raiz, elevamos os dois membros ao quadrado e verificamos cada valor encontrado na equação original."),
   antes: { enun: `Desenvolva ${m("(x-3)^{2}")}.`, conta: quadrado(-3), fim: `o resultado é ${m("x^{2}-6x+9")}.` },

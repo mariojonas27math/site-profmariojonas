@@ -6,7 +6,7 @@ module.exports = {
   abertura: "No cubo da diferença aparecem os mesmos quatro termos do cubo da soma, com sinais alternados.",
   rotulo: "Identidade",
   definicao: p(`Sejam ${m("a")} e ${m("b")} números reais. O <b>cubo da diferença</b> ${m("a-b")} é igual ao cubo de ${m("a")}, menos três vezes o quadrado de ${m("a")} por ${m("b")}, mais três vezes ${m("a")} pelo quadrado de ${m("b")}, menos o cubo de ${m("b")}:`)
-    + `<div class="formula">${bloco(r`(a-b)^{3} = a^{3} - 3a^{2}b + 3ab^{2} - b^{3}.`)}</div>` + p("Os sinais seguem a ordem: mais, menos, mais, menos."),
+    + `<div class="formula">${bloco(r`(a-b)^{3} = a^{3} - 3a^{2}b + 3ab^{2} - b^{3}`)}</div>` + p("Os sinais seguem a ordem: mais, menos, mais, menos."),
   antes: { enun: `Desenvolva ${m("(x-2)(x^{2}+3x-1)")} no caderno. Atenção ao sinal de cada produto.`,
     conta: al([["(x-2)(x^{2}+3x-1)", "x^{3} + 3x^{2} - x - 2x^{2} - 6x + 2"], ["", "x^{3} + x^{2} - 7x + 2"]]),
     fim: "Se o seu resultado foi outro, reveja os sinais da propriedade distributiva antes de continuar." },

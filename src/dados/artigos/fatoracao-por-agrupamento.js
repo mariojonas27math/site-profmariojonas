@@ -6,7 +6,7 @@ module.exports = {
   abertura: "Às vezes não existe um fator comum a todos os termos, mas existe um em cada grupo deles.",
   rotulo: "Método",
   definicao: p(`Sejam ${m("a")}, ${m("b")}, ${m("x")} e ${m("y")} números reais. Na <b>fatoração por agrupamento</b>, separamos os termos em grupos, colocamos o fator comum de cada grupo em evidência e, depois, o fator que se repete:`)
-    + `<div class="formula">${bloco("ax+ay+bx+by = (a+b)(x+y).")}</div>`,
+    + `<div class="formula">${bloco("ax+ay+bx+by = (a+b)(x+y)")}</div>`,
   antes: { enun: `Fatore ${m("x(a-3)+5(a-3)")} no caderno.`,
     conta: al([["x(a-3)+5(a-3)", "(a-3)(x+5)"]]),
     fim: `O fator comum é a expressão inteira ${m("(a-3)")}.` },

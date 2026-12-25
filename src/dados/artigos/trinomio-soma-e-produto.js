@@ -7,7 +7,7 @@ module.exports = {
   abertura: `Alguns trinômios podem ser escritos como o produto de dois binômios que têm o termo ${m("x")} em comum.`,
   rotulo: "Método",
   definicao: p(`Sejam ${m("S")} e ${m("P")} números reais. Para fatorar o trinômio ${m("x^{2}+Sx+P")}, procuramos dois números reais ${m("a")} e ${m("b")} tais que ${m("a+b=S")} e ${m("ab=P")}. Quando esses números existem, temos:`)
-    + `<div class="formula">${bloco("x^{2}+Sx+P = (x+a)(x+b).")}</div>`
+    + `<div class="formula">${bloco("x^{2}+Sx+P = (x+a)(x+b)")}</div>`
     + p(`A identidade é o <a href="/posts/binomios-com-termo-comum/">produto de Stevin</a> lido no sentido contrário.`),
   antes: { enun: `Desenvolva ${m("(x+2)(x+5)")} no caderno.`,
     conta: al([["(x+2)(x+5)", "x^{2}+5x+2x+10"], ["", "x^{2}+7x+10"]]),

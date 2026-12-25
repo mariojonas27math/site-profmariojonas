@@ -12,9 +12,9 @@ module.exports = {
   rotulo: "Propriedade",
   definicao: p(`Sejam ${m("a")}, ${m("b")} e ${m("c")} números reais, com ${m(r`a \neq 0`)}. Considere a equação ${m("ax^{2}+bx+c = 0")}.`)
     + p(`Se ${m("a+b+c = 0")}, então as raízes são`)
-    + `<div class="formula">${bloco(r`x_{1} = 1 \quad \text{e} \quad x_{2} = \dfrac{c}{a}.`)}</div>`
+    + `<div class="formula">${bloco(r`x_{1} = 1 \quad \text{e} \quad x_{2} = \dfrac{c}{a}`)}</div>`
     + p(`Se ${m("a-b+c = 0")}, então as raízes são`)
-    + `<div class="formula">${bloco(r`x_{1} = -1 \quad \text{e} \quad x_{2} = -\dfrac{c}{a}.`)}</div>`
+    + `<div class="formula">${bloco(r`x_{1} = -1 \quad \text{e} \quad x_{2} = -\dfrac{c}{a}`)}</div>`
     + p(`Se ${m("a = 1")}, também vale procurar dois números inteiros com soma ${m("-b")} e produto ${m("c")}. Eles são as raízes.`)
     + p("Quando nenhum atalho se aplica, usamos a fórmula de Bháskara, que resolve qualquer equação do 2º grau."),
   antes: { enun: `Na equação ${m("2x^{2}-7x+5 = 0")}, calcule ${m("a+b+c")}.`,
