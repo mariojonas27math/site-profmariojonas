@@ -7,7 +7,7 @@ const crypto = require("crypto");
 const katex = require("katex");
 const { artigo, indiceDaSerie, limpo } = require("./lib/artigo");
 const { noticia } = require("./lib/noticia");
-const SERIES = [require("./src/dados/artigos/serie-produtos-notaveis"), require("./src/dados/artigos/serie-fatoracao"), require("./src/dados/artigos/serie-equacao"), require("./src/dados/artigos/serie-pitagoras"), require("./src/dados/artigos/serie-razao"), require("./src/dados/artigos/serie-contagem")];
+const SERIES = [require("./src/dados/artigos/serie-produtos-notaveis"), require("./src/dados/artigos/serie-fatoracao"), require("./src/dados/artigos/serie-equacao"), require("./src/dados/artigos/serie-pitagoras"), require("./src/dados/artigos/serie-razao"), require("./src/dados/artigos/serie-contagem"), require("./src/dados/artigos/serie-contagem-desafios")];
 
 const SRC = path.join(__dirname, "src");
 const DIST = path.join(__dirname, "dist");
