@@ -42,7 +42,10 @@ function matematica(html, arquivo) {
       throw new Error(`${arquivo}: erro no LaTeX "${tex}": ${e.message}`);
     }
   };
+  // contas em sequência, sem texto no meio, viram um bloco só, para os sinais de igual ficarem alinhados
+  const EMENDA = /\\end\{aligned\}\\\]<\/div>\s*<div class="conta">\\\[\\begin\{aligned\}/g;
   return html
+    .replace(EMENDA, () => "\\\\[11pt]")
     .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => render(t.trim(), true))
     // pontuação colada na fórmula não pode cair sozinha na linha de baixo
     .replace(/\\\(([\s\S]+?)\\\)([.,;:?!)]*)/g, (_, t, p) => p ? `<span style="white-space:nowrap">${render(t.trim(), false)}${p}</span>` : render(t.trim(), false));
