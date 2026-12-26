@@ -59,7 +59,7 @@ module.exports = {
         conta: al([[q("3x+4"), "x+2"], ["3x+4", "x^{2}+4x+4"], ["x^{2}+x", "0"], ["x_{1}", "0"], ["x_{2}", "-1"]]) + p("Na verificação, os dois valores satisfazem a equação."), fim: `${S("-1,\\ 0")}.` } },
     { enun: `Resolva a equação ${m(r`\sqrt{2x+3}-\sqrt{x+1} = 1`)}.`, intro: "Há duas raízes. Eliminamos uma de cada vez.",
       passos: [["Isolar uma raiz", al([[q("2x+3"), `1+${q("x+1")}`]])],
-        ["Elevar ao quadrado", al([["2x+3", `1^{2}+2 \\cdot 1 \\cdot ${q("x+1")}`], [null, `+\\left(${q("x+1")}\\right)^{2}`], ["2x+3", `1+2${q("x+1")}+x+1`], ["2x+3-x-2", `2${q("x+1")}`], ["x+1", `2${q("x+1")}`]])],
+        ["Elevar ao quadrado", al([["2x+3", `1^{2}+2 \\cdot 1 \\cdot ${q("x+1")}+\\left(${q("x+1")}\\right)^{2}`], ["2x+3", `1+2${q("x+1")}+x+1`], ["2x+3-x-2", `2${q("x+1")}`], ["x+1", `2${q("x+1")}`]])],
         ["Elevar ao quadrado outra vez", al([["(x+1)^{2}", `\\left(2${q("x+1")}\\right)^{2}`], ["x^{2}+2x+1", "4(x+1)"], ["x^{2}+2x+1", "4x+4"], ["x^{2}-2x-3", "0"]])],
         ...bhaskara(1, -2, -3),
         ["Verificar os valores", ver("3") + al([[`${q("2 \\cdot 3+3")}-${q("3+1")}`, `${q("9")}-${q("4")}`], ["", "3-2 = 1"]]) + ver("-1") + al([[`${q("2 \\cdot (-1)+3")}-${q("-1+1")}`, `${q("1")}-${q("0")}`], ["", "1-0 = 1"]]) + p("Os dois valores são soluções.")]],
