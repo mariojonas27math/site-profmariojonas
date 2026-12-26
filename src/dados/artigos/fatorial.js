@@ -1,4 +1,4 @@
-const { m, p, bloco } = require("./_util");
+const { m, p, fig, bloco } = require("./_util");
 const r = String.raw;
 // contas alinhadas, com mais espaço entre as linhas que têm fração
 const al = (linhas) => bloco(`\\begin{aligned}${linhas.map(([e, d]) => `${e} &= ${d}`).join(linhas.some((l) => l.join("").includes("frac")) ? "\\\\[11pt]" : "\\\\[4pt]")}\\end{aligned}`);
@@ -27,6 +27,17 @@ module.exports = {
     + al([[r`5!`, r`5 \cdot 4!`], ["", r`5 \cdot 24`], ["", "120"]])
     + p(`Para a propriedade valer também quando ${m("n = 1")}, precisamos de ${m(r`1! = 1 \cdot 0!`)}, ou seja, ${m("0! = 1")}. Essa é a razão da definição.`),
   atencao: `O fatorial não se distribui em somas, produtos ou quocientes. Em geral, ${m(r`(a+b)! \neq a! + b!`)}. Também ${m(r`\dfrac{8!}{4!}`)} não é igual a ${m("2!")}.`,
+  curiosidade: p(`Existe uma notação parecida com o fatorial, em que somamos em vez de multiplicar. É o <b>termial</b>, indicado por ${m("n?")} e apresentado por Donald Knuth no livro <i>The Art of Computer Programming</i>. Para ${m("n")} natural, com ${m(r`n \geq 1`)}:`)
+    + caixa(r`n? = 1 + 2 + 3 + \ldots + n`)
+    + p("Por exemplo, compare o termial e o fatorial de 5:")
+    + al([["5?", "1+2+3+4+5"], ["", "15"]]) + al([["5!", r`5 \cdot 4 \cdot 3 \cdot 2 \cdot 1`], ["", "120"]])
+    + p(`Para obter uma fórmula, chamamos a soma de ${m("S")} e a escrevemos duas vezes, a segunda em ordem contrária:`)
+    + al([["S", r`1 + 2 + \ldots + (n-1) + n`], ["S", r`n + (n-1) + \ldots + 2 + 1`]])
+    + p(`Somando termo a termo, cada uma das ${m("n")} parcelas vale ${m("n+1")}:`)
+    + al([["2S", r`(n+1) + (n+1) + \ldots + (n+1)`], ["2S", r`n \cdot (n+1)`], ["S", r`\dfrac{n(n+1)}{2}`]])
+    + p("Portanto:") + caixa(r`n? = \dfrac{n(n+1)}{2}`)
+    + p("Os termiais 1, 3, 6, 10 são chamados <b>números triangulares</b>, pois essas quantidades de pontos formam triângulos:")
+    + fig("fat-triangulares", 210, "Quatro triângulos de pontos, com 1, 3, 6 e 10 pontos."),
   exemplos: [
     { enun: `Calcule ${m("6!")}.`, intro: "Multiplicamos os naturais de 6 até 1.",
       passos: [["Desenvolver o fatorial", conta([["6!", r`6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1`], ["", r`30 \cdot 4 \cdot 3 \cdot 2`], ["", r`120 \cdot 6`], ["", "720"]])]],
