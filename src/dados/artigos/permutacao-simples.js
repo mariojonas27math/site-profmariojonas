@@ -46,7 +46,7 @@ module.exports = {
       retorno: ["Há mais de uma escolha a fazer: uma para cada posição.", "As opções de cada posição são multiplicadas, e não somadas.", "As opções diminuem a cada posição preenchida.", null, "Uma pessoa não pode ocupar duas posições."],
       dicas: ["Desenhe as posições da fila.", "Há 4 opções para a 1ª posição e 3 para a 2ª.", `Calcule ${m(r`4 \cdot 3 \cdot 2 \cdot 1`)}.`],
       intro: "Preenchemos as 4 posições.", passos: [["Preencher as posições", posicoes([4, 3, 2, 1])], ["Multiplicar", conta(r`4 \cdot 3 \cdot 2 \cdot 1`, "24")]], fim: "há 24 filas." },
-    { enun: "O número de anagramas da palavra BRASIL é", alts: ["21", "720", "1440", "5040", "46656"], certa: "B",
+    { enun: "O número de anagramas da palavra BRASIL é", alts: ["21", "720", "1 440", "5 040", "46 656"], certa: "B",
       retorno: ["As opções de cada posição são multiplicadas, e não somadas.", null, "Não há duas ordens a considerar além das posições.", "Conte novamente as letras da palavra.", "Cada letra é usada uma única vez."],
       dicas: ["Verifique se há letras repetidas.", "São 6 letras distintas.", `Calcule ${m("6!")}.`],
       intro: "As 6 letras são distintas.", passos: [["Contar as permutações", al([["P_{6}", "6!"], ["", "720"]])]], fim: "há 720 anagramas." },

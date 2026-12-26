@@ -46,7 +46,7 @@ module.exports = {
       agora: { enun: "Quantos anagramas da palavra BANANA começam pela letra N?", intro: "Fixado um N, restam as letras B, A, A, A, N:", conta: al([["P", frac("5!", "3!")], ["", "20"]]), fim: "há 20 anagramas que começam por N." } },
     { enun: "Na malha a seguir, um caminho vai de A até B andando uma unidade de cada vez, apenas para a direita (D) ou para cima (C). Quantos caminhos existem? A figura mostra um deles." + caminho, intro: "Cada caminho corresponde a uma palavra formada com as letras D e C.",
       passos: [["Escrever o caminho como palavra", p("Todo caminho tem 3 passos para a direita e 2 para cima. O caminho da figura é:") + fila(["D", "C", "D", "D", "C"])], ["Contar as palavras", p("Contar os caminhos é contar os anagramas de DDDCC.") + repetidas("", "5!", r`3! \cdot 2!`, frac("120", "12"), "10")]], fim: "existem 10 caminhos.",
-      agora: { enun: "Em uma malha com 4 unidades na horizontal e 3 na vertical, quantos caminhos desse tipo existem de um canto ao canto oposto?", intro: "São anagramas de DDDDCCC:", conta: repetidas("", "7!", r`4! \cdot 3!`, frac("5040", r`24 \cdot 6`), "35"), fim: "existem 35 caminhos." } },
+      agora: { enun: "Em uma malha com 4 unidades na horizontal e 3 na vertical, quantos caminhos desse tipo existem de um canto ao canto oposto?", intro: "São anagramas de DDDDCCC:", conta: repetidas("", "7!", r`4! \cdot 3!`, frac(r`5\,040`, r`24 \cdot 6`), "35"), fim: "existem 35 caminhos." } },
   ],
   exercicios: [
     { enun: "O número de anagramas da palavra OVO é", alts: ["2", "3", "6", "8", "9"], certa: "B",
