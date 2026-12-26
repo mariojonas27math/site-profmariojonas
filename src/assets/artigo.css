@@ -119,3 +119,4 @@
 .fila i{font-style:normal;display:flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 6px;border:1.5px solid var(--marinho);border-radius:6px;font:700 16px Carlito,Calibri,sans-serif}
 .fila i.bloco{gap:4px;border-width:2.5px}
 .lista-perm{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;max-width:300px;margin:0 auto}
+.lista-perm.uma{grid-template-columns:1fr}
